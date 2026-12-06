@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabang;
+use App\Models\Customer;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -61,6 +62,34 @@ class DashboardController extends Controller
                 ->get()
             : collect();
 
+        $startMonth = now()->subMonths(5)->startOfMonth();
+        $rawMonthly = (clone $baseQuery)
+            ->whereDate('tanggal_pesan', '>=', $startMonth->toDateString())
+            ->get(['tanggal_pesan', 'total_harga']);
+
+        $byMonth = $rawMonthly->groupBy(fn ($o) => \Carbon\Carbon::parse($o->tanggal_pesan)->format('Y-m'))
+            ->map(fn ($rows) => (int) $rows->sum('total_harga'));
+
+        $omzetBulanan = collect(range(5, 0))->map(function ($i) use ($byMonth) {
+            $dt = now()->subMonths($i);
+            $key = $dt->format('Y-m');
+            return [
+                'key'    => $key,
+                'label'  => $dt->translatedFormat('M'),
+                'full'   => $dt->translatedFormat('M Y'),
+                'omzet'  => (int) ($byMonth[$key] ?? 0),
+                'active' => $i === 0,
+            ];
+        });
+
+        $pelangganTeratas = Customer::query()
+            ->withCount(['pesanan' => fn ($q) => $cabangId ? $q->where('id_cabang', $cabangId) : $q])
+            ->withSum(['pesanan' => fn ($q) => $cabangId ? $q->where('id_cabang', $cabangId) : $q], 'total_harga')
+            ->orderByDesc('pesanan_count')
+            ->orderByDesc('pesanan_sum_total_harga')
+            ->limit(5)
+            ->get();
+
         return view('dashboard.index', compact(
             'user',
             'totalOmset',
@@ -73,7 +102,9 @@ class DashboardController extends Controller
             'pesananAktif',
             'cabangs',
             'bebanCabang',
-            'cabangId'
+            'cabangId',
+            'omzetBulanan',
+            'pelangganTeratas'
         ));
     }
 }

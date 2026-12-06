@@ -70,7 +70,7 @@ class AuthController extends Controller
             : route('dashboard');
 
         return redirect($target)
-            ->with('success', "Selamat datang kembali, {$akun->nama}!");
+            ->with('success', "Masuk sebagai {$akun->nama}");
     }
 
     public function logout(Request $request): RedirectResponse

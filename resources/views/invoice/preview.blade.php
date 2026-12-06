@@ -6,10 +6,10 @@
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     {{-- Dokumen Invoice --}}
-    <div class="lg:col-span-2 bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8">
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/duta-media-logo.png') }}" alt="Duta Media" width="40" height="40" class="w-10 h-10 rounded-lg object-contain">
+                <img src="{{ asset('images/duta-media-logo.png') }}" alt="Duta Media" width="40" height="40" class="w-10 h-10 rounded-xl object-contain">
                 <div>
                     <h2 class="text-base font-semibold text-[#0F172A]">Duta Media Sablon &amp; Konveksi</h2>
                     <p class="text-xs text-[#64748B]">{{ $pesanan->cabang->nama_cabang }} &middot; {{ $pesanan->cabang->alamat }}</p>
@@ -22,7 +22,7 @@
                     <span class="h-1.5 w-1.5 rounded-full {{ $pesanan->status_pembayaran === 'Lunas' ? 'bg-emerald-600' : 'bg-amber-600' }}"></span>
                     {{ $pesanan->status_pembayaran }}
                 </span>
-                <p class="font-mono text-base font-semibold text-[#6D28D9] mt-1 tabular-nums">{{ $invoice->nomor_invoice }}</p>
+                <p class="font-mono text-base font-semibold text-[#1D4ED8] mt-1 tabular-nums">{{ $invoice->nomor_invoice }}</p>
                 <p class="text-xs text-[#64748B] font-mono tabular-nums">Tanggal: {{ $invoice->tanggal_invoice->format('d M Y') }}</p>
             </div>
         </div>
@@ -54,17 +54,17 @@
                         <th class="py-2.5 text-right">Subtotal</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#F1F5F9]">
+                <tbody class="divide-y divide-[#E2E8F0]">
                     <tr>
                         <td class="py-3.5">
                             <p class="font-medium text-[#0F172A]">Kaos sablon custom — {{ $pesanan->bahan->nama_bahan }}</p>
                             <p class="text-xs text-[#64748B]">Ukuran: {{ $pesanan->ukuran->nama_ukuran }} &middot; Sablon: {{ $pesanan->jenisSablon->nama_sablon }} ({{ $pesanan->titik_sablon }} titik)</p>
                         </td>
-                        <td class="py-3.5 text-center font-mono tabular-nums">{{ $pesanan->jumlah }} pcs</td>
-                        <td class="py-3.5 text-right font-mono tabular-nums">
+                        <td class="py-3.5 text-center font-mono tabular-nums text-[#0F172A]">{{ $pesanan->jumlah }} pcs</td>
+                        <td class="py-3.5 text-right font-mono tabular-nums text-[#0F172A]">
                             Rp {{ number_format((int) round(($pesanan->total_harga + $pesanan->potongan) / max(1, $pesanan->jumlah)), 0, ',', '.') }}
                         </td>
-                        <td class="py-3.5 text-right font-mono font-medium tabular-nums">
+                        <td class="py-3.5 text-right font-mono font-medium tabular-nums text-[#0F172A]">
                             Rp {{ number_format($pesanan->total_harga + $pesanan->potongan, 0, ',', '.') }}
                         </td>
                     </tr>
@@ -86,7 +86,7 @@
                     <span>Total terbayar</span>
                     <span class="font-mono tabular-nums">Rp {{ number_format($pesanan->total_harga - $pesanan->sisa_piutang, 0, ',', '.') }}</span>
                 </div>
-                <div class="flex justify-between font-medium {{ $pesanan->sisa_piutang > 0 ? 'text-[#DC2626]' : 'text-emerald-700' }} pt-1 border-t border-[#F1F5F9]">
+                <div class="flex justify-between font-medium {{ $pesanan->sisa_piutang > 0 ? 'text-[#DC2626]' : 'text-emerald-700' }} pt-1 border-t border-[#E2E8F0]">
                     <span>Sisa piutang</span>
                     <span class="font-mono tabular-nums">Rp {{ number_format($pesanan->sisa_piutang, 0, ',', '.') }}</span>
                 </div>
@@ -110,37 +110,37 @@
 
     {{-- Panel Aksi Unduh & Kirim --}}
     <div class="space-y-4">
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-5 space-y-2.5">
-            <h3 class="text-sm font-medium text-[#0F172A]">Aksi dokumen</h3>
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 space-y-2.5">
+            <h3 class="text-sm font-semibold text-[#0F172A]">Aksi dokumen</h3>
             <a href="{{ route('invoice.pdf', $pesanan->id_pesanan) }}"
-                class="w-full h-9 inline-flex items-center justify-center rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-medium transition-colors">
+                class="w-full h-9 inline-flex items-center justify-center rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors">
                 Unduh invoice PDF
             </a>
             <a href="{{ route('invoice.index') }}"
-                class="w-full h-9 inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] text-[#334155] hover:bg-slate-50 text-xs font-medium transition-colors">
+                class="w-full h-9 inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] text-[#334155] hover:bg-[#F8FAFC] text-xs font-semibold transition-colors">
                 Kembali ke daftar
             </a>
         </div>
 
-        <div class="bg-white rounded-xl border border-[#E2E8F0] p-5">
-            <h3 class="text-sm font-medium text-[#0F172A] mb-1">Kirim invoice</h3>
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5">
+            <h3 class="text-sm font-semibold text-[#0F172A] mb-1">Kirim invoice</h3>
             <p class="text-xs text-[#64748B] mb-4">Batas waktu gateway 10 detik. Jika gagal, gunakan tombol unduh PDF untuk kirim manual.</p>
             <form method="POST" action="{{ route('invoice.kirim', $invoice->id_invoice) }}" class="space-y-3">
                 @csrf
                 <div>
-                    <label class="block text-xs font-medium text-[#334155] mb-1">Channel pengiriman</label>
+                    <label class="block text-xs font-semibold text-[#475569] mb-1">Channel pengiriman</label>
                     <select name="channel" id="channelSelect" onchange="updateTujuan()"
-                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                        class="w-full h-9 px-3 text-[13px] text-[#0F172A] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:outline-none focus:bg-white focus:border-[#2563EB] transition-colors">
                         <option value="WhatsApp">WhatsApp</option>
                         <option value="Email">Email</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-[#334155] mb-1">Tujuan</label>
+                    <label class="block text-xs font-semibold text-[#475569] mb-1">Tujuan</label>
                     <input type="text" name="tujuan" id="tujuanInput" value="{{ $pesanan->customer->no_whatsapp }}" required
-                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                        class="w-full h-9 px-3 text-[13px] text-[#0F172A] bg-[#F8FAFC] border border-[#CBD5E1] rounded-xl focus:outline-none focus:bg-white focus:border-[#2563EB] transition-colors">
                 </div>
-                <button type="submit" class="w-full h-9 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-medium transition-colors">
+                <button type="submit" class="w-full h-9 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold transition-colors cursor-pointer">
                     Kirim sekarang
                 </button>
             </form>
@@ -150,8 +150,8 @@
                     <p class="text-xs font-medium text-[#64748B] mb-2">Log pengiriman</p>
                     <div class="space-y-2 max-h-48 overflow-y-auto">
                         @foreach($invoice->pengiriman->sortByDesc('id_pengiriman') as $log)
-                            <div class="text-xs p-2.5 rounded-lg bg-[#F7F8FA] border border-[#F1F5F9]">
-                                <div class="flex justify-between font-medium">
+                            <div class="text-xs p-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                                <div class="flex justify-between font-medium text-[#0F172A]">
                                     <span>{{ $log->channel }} &rarr; {{ $log->tujuan }}</span>
                                     <span class="{{ $log->status_kirim === 'Terkirim' ? 'text-emerald-700' : 'text-[#DC2626]' }}">{{ $log->status_kirim }}</span>
                                 </div>

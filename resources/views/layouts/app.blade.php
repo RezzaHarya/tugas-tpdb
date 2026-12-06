@@ -7,7 +7,7 @@
     <title>@yield('title', 'Ringkasan') — PrintCraft</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script>
         if (window.innerWidth >= 1024 && localStorage.getItem('pc_sidebar_collapsed') === '1') {
@@ -63,11 +63,10 @@
 {{-- Toast Notification --}}
 @if(session('success') || session('error'))
     <div id="pc-toast"
-         class="fixed top-4 right-4 z-50 flex items-center gap-3 text-white text-[13px] font-medium px-4 py-3 rounded-xl shadow-lg animate-slide-up"
-         style="background:var(--color-surface-inverse); border:1px solid rgba(167, 139, 250, 0.35)">
-        <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ session('success') ? '#34d399' : '#fb7185' }}"></span>
+         class="fixed top-4 right-4 z-50 flex items-center gap-3 bg-white text-[#0F172A] text-[13px] font-medium px-4 py-3 rounded-xl border border-[#CBD5E1] shadow-sm">
+        <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ session('success') ? 'var(--color-status-success)' : 'var(--color-status-danger)' }}"></span>
         <span>{{ session('success') ?? session('error') }}</span>
-        <button type="button" onclick="this.closest('#pc-toast').remove()" class="ml-1 text-white/60 hover:text-white text-base leading-none cursor-pointer">&times;</button>
+        <button type="button" onclick="this.closest('#pc-toast').remove()" class="ml-1 text-[#64748B] hover:text-[#0F172A] text-base leading-none cursor-pointer">&times;</button>
     </div>
     <script>setTimeout(() => document.getElementById('pc-toast')?.remove(), 4500)</script>
 @endif
@@ -76,12 +75,12 @@
 
     {{-- Mobile Backdrop --}}
     <div id="sidebar-backdrop" onclick="closeSidebar()"
-         class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+         class="fixed inset-0 bg-[#14141b]/50 z-30 hidden lg:hidden"></div>
 
     {{-- Sidebar (256px expanded, 72px icon-only rail when collapsed) --}}
     <aside id="app-sidebar"
-           class="fixed lg:static inset-y-0 left-0 z-40 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:transition-none shrink-0"
-           style="width:256px; min-width:256px; background:var(--color-sidebar-bg)">
+           class="fixed lg:static inset-y-0 left-0 z-40 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:transition-none shrink-0 border-r overflow-hidden"
+           style="width:256px; min-width:256px; background:var(--color-sidebar-bg); border-color:var(--color-border);">
 
         {{-- Brand Header + Collapse Toggle --}}
         <div class="sb-brand-wrap flex items-center justify-between gap-2 px-4 shrink-0" style="height:64px">
@@ -96,7 +95,7 @@
                     </svg>
                 </div>
                 <div class="sb-text min-w-0">
-                    <div class="font-display font-bold text-[15px] text-white leading-tight">PrintCraft</div>
+                    <div class="font-display font-bold text-[15px] leading-tight" style="color:var(--color-text-primary)">PrintCraft</div>
                     <div class="text-[11px] leading-none mt-0.5 truncate" style="color:var(--color-sidebar-muted)">Duta Media Konveksi</div>
                 </div>
             </div>
@@ -104,8 +103,8 @@
             {{-- Desktop Collapse / Expand Icon Button --}}
             <button type="button" onclick="toggleSidebarCollapse()" title="Sembunyikan / tampilkan sidebar"
                     aria-label="Sembunyikan atau tampilkan sidebar"
-                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center hover:bg-white/15 shrink-0 cursor-pointer"
-                    style="color:var(--color-sidebar-text)">
+                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center hover:bg-[#F8FAFC] shrink-0 cursor-pointer"
+                    style="color:var(--color-sidebar-muted)">
                 {{-- Panel-left-close icon (when expanded) --}}
                 <svg class="sb-icon-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="18" height="18" x="3" y="3" rx="2"/>
@@ -121,7 +120,7 @@
             </button>
 
             {{-- Mobile Close Button --}}
-            <button type="button" onclick="closeSidebar()" class="lg:hidden ml-auto p-1 rounded-lg" style="color:var(--color-sidebar-muted)">
+            <button type="button" onclick="closeSidebar()" class="cursor-pointer lg:hidden ml-auto p-1 rounded-lg" style="color:var(--color-sidebar-muted)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
         </div>
@@ -152,12 +151,12 @@
 
             @foreach($navItems as $item)
                 @php $active = request()->routeIs($item['match']); @endphp
-                <a href="{{ route($item['route']) }}" title="{{ $item['label'] }}"
+                <a href="{{ route($item['route']) }}" data-sb-label="{{ $item['label'] }}"
                    class="sb-nav-link group flex items-center gap-2.5 px-3 rounded-xl text-[13px] transition-colors {{ $active ? 'font-semibold' : 'font-medium' }}"
                    style="height:38px; color:{{ $active ? 'var(--color-sidebar-active-text)' : 'var(--color-sidebar-text)' }};
                           background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};"
                    @if(!$active)
-                   onmouseover="this.style.background='var(--color-sidebar-hover)'; this.style.color='#ffffff'"
+                   onmouseover="this.style.background='var(--color-sidebar-hover)'; this.style.color='var(--color-text-primary)'"
                    onmouseout="this.style.background='transparent'; this.style.color='var(--color-sidebar-text)'"
                    @endif>
                     <svg class="shrink-0" width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -184,12 +183,12 @@
                     @endphp
                     @foreach($sysItems as $item)
                         @php $active = request()->routeIs($item['match']); @endphp
-                        <a href="{{ route($item['route']) }}" title="{{ $item['label'] }}"
+                        <a href="{{ route($item['route']) }}" data-sb-label="{{ $item['label'] }}"
                            class="sb-nav-link group flex items-center gap-2.5 px-3 rounded-xl text-[13px] transition-colors {{ $active ? 'font-semibold' : 'font-medium' }}"
                            style="height:38px; color:{{ $active ? 'var(--color-sidebar-active-text)' : 'var(--color-sidebar-text)' }};
                                   background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};"
                            @if(!$active)
-                           onmouseover="this.style.background='var(--color-sidebar-hover)'; this.style.color='#ffffff'"
+                           onmouseover="this.style.background='var(--color-sidebar-hover)'; this.style.color='var(--color-text-primary)'"
                            onmouseout="this.style.background='transparent'; this.style.color='var(--color-sidebar-text)'"
                            @endif>
                             <svg class="shrink-0" width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -209,11 +208,11 @@
             $authUser = auth()->user();
             $initials = collect(explode(' ', $authUser->nama))->take(2)->map(fn($w) => strtoupper(substr($w,0,1)))->implode('');
         @endphp
-        <div class="shrink-0 p-3 space-y-2 border-t border-white/10">
-            <div class="sb-status-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl" style="background:var(--color-sidebar-card)">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <div class="shrink-0 p-3 space-y-2 border-t" style="border-color:var(--color-border)">
+            <div class="sb-status-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl border" style="background:var(--color-sidebar-card); border-color:var(--color-border)">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:#16A34A"></span>
                 <div class="min-w-0 flex-1">
-                    <div class="text-[12px] font-semibold text-white leading-tight">Workshop aktif</div>
+                    <div class="text-[12px] font-semibold leading-tight" style="color:var(--color-text-primary)">Workshop aktif</div>
                     <div class="text-[11px] truncate mt-0.5" style="color:var(--color-sidebar-muted)">
                         {{ $authUser->isOwner() ? 'Semua cabang terhubung' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}
                     </div>
@@ -225,13 +224,13 @@
                      title="{{ $authUser->nama }}"
                      style="background:var(--color-sidebar-active); color:var(--color-sidebar-active-text)">{{ $initials }}</div>
                 <div class="sb-user-meta min-w-0 flex-1">
-                    <div class="text-[13px] font-medium text-white truncate leading-tight">{{ $authUser->nama }}</div>
+                    <div class="text-[13px] font-medium truncate leading-tight" style="color:var(--color-text-primary)">{{ $authUser->nama }}</div>
                     <div class="text-[11px] truncate leading-none mt-0.5" style="color:var(--color-sidebar-muted)">
                         {{ $authUser->isOwner() ? 'Owner' : ($authUser->cabang->nama_cabang ?? 'Admin') }}
                     </div>
                 </div>
                 <button type="button" onclick="openLogoutModal()" title="Keluar"
-                        class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer" style="color:var(--color-sidebar-muted)">
+                        class="p-1.5 rounded-lg hover:bg-[#F8FAFC] cursor-pointer" style="color:var(--color-sidebar-muted)">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
                     </svg>
@@ -243,20 +242,20 @@
     {{-- Main Shell --}}
     <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
 
-        {{-- Topbar (64px) --}}
+        {{-- Topbar (72px) --}}
         <header class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 border-b shrink-0"
-                style="height:64px; background:var(--color-surface-base); border-color:var(--color-border)">
+                style="height:72px; background:var(--color-surface-base); border-color:var(--color-border)">
 
-            {{-- Left: Hamburger + Command Palette Search --}}
+            {{-- Left: Mobile Hamburger + Search Bar --}}
             <div class="flex items-center gap-3 flex-1 min-w-0">
-                <button type="button" onclick="openSidebar()" class="lg:hidden w-9 h-9 rounded-lg border flex items-center justify-center"
+                <button type="button" onclick="openSidebar()" class="cursor-pointer lg:hidden w-9 h-9 rounded-lg border flex items-center justify-center shrink-0"
                         style="border-color:var(--color-border); color:var(--color-text-secondary)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                 </button>
 
                 <button type="button" onclick="openCommandPalette()"
-                        class="hidden sm:flex items-center justify-between gap-3 rounded-full border px-3.5 h-9 text-left cursor-pointer hover:border-purple-400"
-                        style="width:340px; background:var(--color-surface-subtle); border-color:var(--color-border)">
+                        class="hidden sm:flex items-center justify-between gap-3 rounded-xl border px-3.5 h-9 w-full max-w-[340px] text-left cursor-pointer hover:border-[#2563EB]/40"
+                        style="background:var(--color-surface-subtle); border-color:var(--color-border)">
                     <span class="flex items-center gap-2 min-w-0">
                         <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-muted)">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -270,17 +269,17 @@
 
             {{-- Right: Real-time Clock + Notifications + "+ Baru" --}}
             <div class="flex items-center gap-2.5 shrink-0">
-                <div class="hidden md:flex items-center gap-2 h-8 px-3 rounded-full border text-[12px]"
+                <div class="hidden md:flex items-center gap-2 h-8 px-3 rounded-xl border text-[12px]"
                      style="background:var(--color-surface-subtle); border-color:var(--color-border); color:var(--color-text-secondary)">
-                    <span class="w-2 h-2 rounded-full" style="background:var(--color-status-success)"></span>
-                    <span id="live-clock" class="font-mono font-semibold tabular-nums" style="color:var(--color-text-primary)">{{ now()->format('H:i:s') }}</span>
-                    <span>WIB</span>
+                    <span class="w-2 h-2 rounded-full animate-pulse" style="background:#34D399"></span>
+                    <span id="live-clock" class="font-mono font-semibold tabular-nums" style="font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; color:var(--color-text-primary)">{{ now()->format('H:i:s') }}</span>
+                    <span style="font-family:'IBM Plex Mono', monospace">WIB</span>
                 </div>
 
                 {{-- Notifications Popover --}}
                 <div class="relative" id="notif-menu-wrap">
                     <button type="button" onclick="toggleNotifMenu()" title="Notifikasi"
-                            class="relative w-9 h-9 rounded-full border flex items-center justify-center hover:bg-purple-50/50 cursor-pointer"
+                            class="relative w-9 h-9 rounded-full border flex items-center justify-center hover:bg-[#EFF6FF] cursor-pointer"
                             style="border-color:var(--color-border); color:var(--color-text-secondary)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
                         <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background:var(--color-status-danger)"></span>
@@ -292,25 +291,25 @@
                         <div class="flex items-center justify-between px-4 py-3 border-b" style="border-color:var(--color-border)">
                             <span class="font-semibold text-[13px]" style="color:var(--color-text-primary)">Notifikasi</span>
                             <button type="button" id="notif-mark-btn" onclick="markAllNotifRead()"
-                                    class="text-[11px] font-semibold px-2.5 py-1 rounded-full border hover:bg-purple-50 cursor-pointer"
+                                    class="text-[11px] font-semibold px-2.5 py-1 rounded-full border hover:bg-[#EFF6FF] cursor-pointer"
                                     style="border-color:var(--color-border); color:var(--color-text-brand)">Tandai dibaca</button>
                         </div>
                         <div id="notif-items" class="divide-y" style="border-color:var(--color-border)">
-                            <a href="{{ route('pesanan.index', ['filter' => 'deadline']) }}" class="flex items-start gap-3 px-4 py-3 hover:bg-purple-50/40" data-notif-age="1">
+                            <a href="{{ route('pesanan.index', ['filter' => 'deadline']) }}" class="flex items-start gap-3 px-4 py-3 hover:bg-[#F8FAFC]" data-notif-age="1">
                                 <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:var(--color-status-danger)"></span>
                                 <div class="min-w-0">
                                     <div class="text-[12px] font-semibold" style="color:var(--color-text-primary)">Cek pesanan deadline kritis</div>
                                     <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">Pantau pesanan dengan tenggat ≤ 3 hari</div>
                                 </div>
                             </a>
-                            <a href="{{ route('pengadaan.index') }}" class="flex items-start gap-3 px-4 py-3 hover:bg-purple-50/40" data-notif-age="2">
+                            <a href="{{ route('pengadaan.index') }}" class="flex items-start gap-3 px-4 py-3 hover:bg-[#F8FAFC]" data-notif-age="2">
                                 <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:var(--color-brand)"></span>
                                 <div class="min-w-0">
                                     <div class="text-[12px] font-semibold" style="color:var(--color-text-primary)">Status pengadaan kaos</div>
                                     <div class="text-[11px] mt-0.5" style="color:var(--color-text-secondary)">Periksa PO bahan yang sedang dikirim pemasok</div>
                                 </div>
                             </a>
-                            <a href="{{ route('invoice.index') }}" class="flex items-start gap-3 px-4 py-3 hover:bg-purple-50/40" data-notif-age="3">
+                            <a href="{{ route('invoice.index') }}" class="flex items-start gap-3 px-4 py-3 hover:bg-[#F8FAFC]" data-notif-age="3">
                                 <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" style="background:var(--color-status-warning)"></span>
                                 <div class="min-w-0">
                                     <div class="text-[12px] font-semibold" style="color:var(--color-text-primary)">Tagihan &amp; pelunasan</div>
@@ -327,7 +326,7 @@
                 {{-- "+ Baru" Dropdown --}}
                 <div class="relative" id="new-menu-wrap">
                     <button type="button" onclick="toggleNewMenu()"
-                            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-white text-[13px] font-semibold cursor-pointer"
+                            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-white text-[13px] font-semibold cursor-pointer"
                             style="background:var(--color-surface-brand)"
                             onmouseover="this.style.background='var(--color-surface-brand-hover)'"
                             onmouseout="this.style.background='var(--color-surface-brand)'">
@@ -337,20 +336,20 @@
                     <div id="new-menu"
                          class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 py-1.5 overflow-hidden"
                          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
-                        <a href="{{ route('pesanan.create') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-purple-50/60" style="color:var(--color-text-primary)">
+                        <a href="{{ route('pesanan.create') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-[#F8FAFC]" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-brand)"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
                             <span>Buat pesanan baru</span>
                         </a>
-                        <a href="{{ route('customer.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-purple-50/60" style="color:var(--color-text-primary)">
+                        <a href="{{ route('customer.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-[#F8FAFC]" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
                             <span>Tambah pelanggan</span>
                         </a>
-                        <a href="{{ route('pengadaan.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-purple-50/60" style="color:var(--color-text-primary)">
+                        <a href="{{ route('pengadaan.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-[#F8FAFC]" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
                             <span>PO pengadaan kaos</span>
                         </a>
                         <div class="my-1 border-t" style="border-color:var(--color-border)"></div>
-                        <a href="{{ route('kalkulator.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-purple-50/60" style="color:var(--color-text-primary)">
+                        <a href="{{ route('kalkulator.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-[#F8FAFC]" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm2.498-2.25h.008v.008h-.008v-.008zM8.25 6h7.5v2.25h-7.5V6zM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.613 4.5 4.698V18a2.25 2.25 0 002.25 2.25h10.5A2.25 2.25 0 0019.5 18V4.698c0-1.085-.807-1.998-1.907-2.126A48.507 48.507 0 0012 2.25z"/></svg>
                             <span>Kalkulator estimasi</span>
                         </a>
@@ -363,7 +362,7 @@
         <main class="flex-1 overflow-y-auto">
             <div class="px-6 py-6 max-w-[1400px] mx-auto">
                 @if($errors->any())
-                    <div class="mb-5 rounded-xl border px-4 py-3 text-[13px] animate-slide-up"
+                    <div class="mb-5 rounded-xl border px-4 py-3 text-[13px]"
                          style="background:#fef2f2; border-color:#fecaca; color:#991b1b">
                         <div class="font-semibold mb-1">Periksa kembali isian berikut</div>
                         <ul class="list-disc list-inside space-y-0.5 text-[12px]" style="color:#dc2626">
@@ -378,7 +377,7 @@
 </div>
 
 {{-- Command Palette Modal (Ctrl+K) --}}
-<div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-[12vh] bg-black/45 p-4" onclick="if(event.target===this) closeCommandPalette()">
+<div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-[12vh] bg-[#14141b]/45 p-4" onclick="if(event.target===this) closeCommandPalette()">
     <div id="cmd-palette-box" class="w-full max-w-lg rounded-2xl border shadow-xl overflow-hidden"
          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
         <form action="{{ route('pesanan.index') }}" method="GET" class="flex items-center gap-3 px-4 h-12 border-b" style="border-color:var(--color-border)">
@@ -387,11 +386,11 @@
                    placeholder="Cari nomor pesanan, nama pelanggan, atau lompat ke halaman..."
                    class="flex-1 bg-transparent text-[14px] focus:outline-none"
                    style="color:var(--color-text-primary)">
-            <button type="button" onclick="closeCommandPalette()" class="px-2 py-0.5 text-[11px] font-mono rounded border"
+            <button type="button" onclick="closeCommandPalette()" class="cursor-pointer px-2 py-0.5 text-[11px] font-mono rounded border"
                     style="border-color:var(--color-border); color:var(--color-text-muted)">ESC</button>
         </form>
         <div class="max-h-80 overflow-y-auto p-2" id="cmd-list">
-            <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style="color:var(--color-text-muted)">Halaman</div>
+            <div class="px-3 py-1.5 text-[11px] font-semibold" style="color:var(--color-text-muted)">Halaman</div>
             @php
                 $cmdPages = [
                     ['label'=>'Ringkasan operasional', 'sub'=>'Halaman utama', 'url'=>route('dashboard')],
@@ -412,7 +411,7 @@
             @endphp
             @foreach($cmdPages as $cp)
                 <a href="{{ $cp['url'] }}" data-cmd-item="{{ strtolower($cp['label'].' '.$cp['sub']) }}"
-                   class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-purple-50/70 transition-colors">
+                   class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#EFF6FF] transition-colors">
                     <div>
                         <div class="text-[13px] font-medium" style="color:var(--color-text-primary)">{{ $cp['label'] }}</div>
                         <div class="text-[11px]" style="color:var(--color-text-muted)">{{ $cp['sub'] }}</div>
@@ -425,7 +424,7 @@
 </div>
 
 {{-- Modal Logout --}}
-<div id="logout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+<div id="logout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#14141b]/50 p-4">
     <div class="w-full max-w-sm rounded-2xl p-6 shadow-xl animate-slide-up" style="background:var(--color-surface-base)">
         <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">Keluar dari sesi?</h3>
         <p class="mt-2 text-[13px]" style="color:var(--color-text-secondary)">Anda harus masuk kembali untuk mengakses data workshop.</p>
@@ -439,6 +438,11 @@
     </div>
 </div>
 
+{{-- Sidebar Collapsed Floating Tooltip --}}
+<div id="sb-floating-tooltip"
+     class="fixed z-50 pointer-events-none hidden px-3 py-1.5 rounded-xl text-[12px] font-medium whitespace-nowrap shadow-md"
+     style="background:#0F172A; color:#F8FAFC; border:1px solid rgba(255,255,255,0.12); transform:translateY(-50%);"></div>
+
 <script>
 // Real-time WIB clock
 (function startLiveClock() {
@@ -450,15 +454,17 @@
     });
     const tick = () => { el.textContent = fmt.format(new Date()).replace(/\./g, ':'); };
     tick();
-    setInterval(tick, 1000);
+    const timerId = setInterval(tick, 1000);
+    window.addEventListener('pagehide', () => clearInterval(timerId), { once: true });
 })();
 
 function openSidebar()     { document.getElementById('app-sidebar').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); }
 function closeSidebar()    { document.getElementById('app-sidebar').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); }
 function toggleSidebarCollapse() {
-    const sb = document.getElementById('app-sidebar');
-    sb.classList.toggle('is-collapsed');
-    localStorage.setItem('pc_sidebar_collapsed', sb.classList.contains('is-collapsed') ? '1' : '0');
+    const root = document.documentElement;
+    root.classList.add('sb-ready');
+    root.classList.toggle('sb-collapsed');
+    localStorage.setItem('pc_sidebar_collapsed', root.classList.contains('sb-collapsed') ? '1' : '0');
 }
 
 function openLogoutModal() { const m=document.getElementById('logout-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -536,6 +542,24 @@ document.getElementById('cmd-input')?.addEventListener('input', (e) => {
         el.style.display = !q || el.dataset.cmdItem.includes(q) ? 'flex' : 'none';
     });
 });
+
+(function initSidebarTooltips() {
+    const tip = document.getElementById('sb-floating-tooltip');
+    if (!tip) return;
+    document.querySelectorAll('.sb-nav-link[data-sb-label]').forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+            if (window.innerWidth < 1024 || !document.documentElement.classList.contains('sb-collapsed')) return;
+            const rect = link.getBoundingClientRect();
+            tip.textContent = link.dataset.sbLabel || '';
+            tip.style.left = (rect.right + 12) + 'px';
+            tip.style.top = (rect.top + rect.height / 2) + 'px';
+            tip.classList.remove('hidden');
+        });
+        link.addEventListener('mouseleave', () => {
+            tip.classList.add('hidden');
+        });
+    });
+})();
 </script>
 @stack('scripts')
 </body>

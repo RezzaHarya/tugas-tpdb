@@ -6,7 +6,7 @@
     <title>Masuk — PrintCraft</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans antialiased flex items-center justify-center p-6"
@@ -14,16 +14,15 @@
 
     @if(session('success') || session('error'))
         <div id="login-toast"
-             class="fixed top-4 right-4 z-50 flex items-center gap-3 rounded-xl px-4 py-3 text-[13px] font-medium text-white shadow-lg animate-slide-up"
-             style="background:var(--color-surface-inverse); border:1px solid rgba(167, 139, 250, 0.35)">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ session('success') ? '#34d399' : '#fb7185' }}"></span>
+             class="fixed top-4 right-4 z-50 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-[13px] font-medium text-[#0F172A] border border-[#CBD5E1] shadow-sm">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ session('success') ? 'var(--color-status-success)' : 'var(--color-status-danger)' }}"></span>
             <span>{{ session('success') ?? session('error') }}</span>
-            <button type="button" onclick="this.closest('#login-toast').remove()" class="ml-1 text-white/60 hover:text-white text-base leading-none cursor-pointer">&times;</button>
+            <button type="button" onclick="this.closest('#login-toast').remove()" class="ml-1 text-[#64748B] hover:text-[#0F172A] text-base leading-none cursor-pointer">&times;</button>
         </div>
         <script>setTimeout(() => document.getElementById('login-toast')?.remove(), 4500)</script>
     @endif
 
-    <div class="w-full max-w-sm rounded-2xl border p-7 animate-slide-up"
+    <div class="w-full max-w-sm rounded-2xl border p-7"
          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
 
         {{-- Brand (Centered) --}}
@@ -103,14 +102,14 @@
 
             <div class="flex items-center gap-2">
                 <input type="checkbox" id="remember" name="remember"
-                       class="w-4 h-4 rounded border-purple-300 text-purple-600 focus:ring-purple-600">
+                       class="w-4 h-4 rounded border-[#2563EB]/30 text-[#0F172A] focus:ring-[#2563EB]">
                 <label for="remember" class="text-[12px] cursor-pointer select-none" style="color:var(--color-text-secondary)">
                     Ingat perangkat ini
                 </label>
             </div>
 
             <button type="submit"
-                    class="w-full h-10 rounded-full text-white text-[13px] font-semibold cursor-pointer transition-colors"
+                    class="w-full h-10 rounded-xl text-white text-[13px] font-semibold cursor-pointer transition-colors"
                     style="background:var(--color-surface-brand)"
                     onmouseover="this.style.background='var(--color-surface-brand-hover)'"
                     onmouseout="this.style.background='var(--color-surface-brand)'">
