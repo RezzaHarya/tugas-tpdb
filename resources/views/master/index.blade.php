@@ -13,7 +13,7 @@
             <a href="{{ route('master.index', ['tab' => $key]) }}"
                class="h-8 px-4 inline-flex items-center rounded-full text-[13px] font-semibold transition-all
                       {{ $tab === $key
-                          ? 'bg-[#7c3aed] text-white'
+                          ? 'bg-[#e5253b] text-white'
                           : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50' }}">
                 {{ $label }}
             </a>
@@ -46,12 +46,10 @@
                             </td>
                             <td class="px-5 py-3.5">
                                 <form action="{{ route('master.bahan.destroy', $b->id_bahan) }}" method="POST"
-                                      onsubmit="return confirm('Hapus bahan ini?')" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                      onsubmit="return confirm('Hapus bahan ini?')" class="">
                                     @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600 text-[12px] font-semibold hover:bg-rose-50 transition-colors">
-                                        Hapus
-                                    </button>
+                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                 </form>
                             </td>
                         </tr>
@@ -82,16 +80,16 @@
                 @csrf
                 <input name="nama_bahan" type="text" required placeholder="Cotton Combed 20s"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="gramasi" type="text" placeholder="190-200 gsm"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="nilai_harga" type="number" min="1000" required placeholder="HPP (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold
-                               shadow-md shadow-violet-500/25 transition-all">
+                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                               shadow-md shadow-accent-500/25 transition-all">
                     Simpan bahan
                 </button>
             </form>
@@ -116,10 +114,10 @@
                             <td class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($u->biaya_tambahan, 0, ',', '.') }}</td>
                             <td class="px-5 py-3.5">
                                 <form action="{{ route('master.ukuran.destroy', $u->id_ukuran) }}" method="POST"
-                                      onsubmit="return confirm('Hapus ukuran ini?')" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                      onsubmit="return confirm('Hapus ukuran ini?')" class="">
                                     @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600 text-[12px] font-semibold hover:bg-rose-50 transition-colors">Hapus</button>
+                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                 </form>
                             </td>
                         </tr>
@@ -133,13 +131,13 @@
                 @csrf
                 <input name="nama_ukuran" type="text" required placeholder="Nama ukuran (mis. 4XL)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="biaya_tambahan" type="number" min="0" value="0" required placeholder="Biaya tambahan (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold
-                               shadow-md shadow-violet-500/25 transition-all">
+                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                               shadow-md shadow-accent-500/25 transition-all">
                     Simpan ukuran
                 </button>
             </form>
@@ -166,10 +164,10 @@
                             <td class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($s->tarif, 0, ',', '.') }}</td>
                             <td class="px-5 py-3.5">
                                 <form action="{{ route('master.sablon.destroy', $s->id_jenis_sablon) }}" method="POST"
-                                      onsubmit="return confirm('Hapus jenis sablon?')" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                      onsubmit="return confirm('Hapus jenis sablon?')" class="">
                                     @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600 text-[12px] font-semibold hover:bg-rose-50 transition-colors">Hapus</button>
+                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                 </form>
                             </td>
                         </tr>
@@ -183,16 +181,16 @@
                 @csrf
                 <input name="nama_sablon" type="text" required placeholder="Nama teknik sablon"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="area_cetak" type="text" placeholder="Area cetak (A3 / A4 / Logo)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="tarif" type="number" min="1000" required placeholder="Tarif (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold
-                               shadow-md shadow-violet-500/25 transition-all">
+                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                               shadow-md shadow-accent-500/25 transition-all">
                     Simpan sablon
                 </button>
             </form>
@@ -215,16 +213,16 @@
                     @foreach($potongans as $pt)
                         <tr class="hover:bg-gray-50/60 transition-colors group">
                             <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($pt->batas_min_nilai_pesanan, 0, ',', '.') }}</td>
-                            <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-[#7c3aed] tabular-nums">{{ $pt->persentase_potongan }}%</td>
+                            <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-[#e5253b] tabular-nums">{{ $pt->persentase_potongan }}%</td>
                             <td class="px-5 py-3.5 font-mono text-[12px] text-gray-500 tabular-nums">
                                 {{ $pt->tanggal_mulai->format('d-m-Y') }} s/d {{ $pt->tanggal_akhir ? $pt->tanggal_akhir->format('d-m-Y') : 'Aktif terus' }}
                             </td>
                             <td class="px-5 py-3.5">
                                 <form action="{{ route('master.potongan.destroy', $pt->id_potongan) }}" method="POST"
-                                      onsubmit="return confirm('Hapus aturan potongan?')" class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                      onsubmit="return confirm('Hapus aturan potongan?')" class="">
                                     @csrf @method('DELETE')
                                     <button type="submit"
-                                            class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600 text-[12px] font-semibold hover:bg-rose-50 transition-colors">Hapus</button>
+                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                 </form>
                             </td>
                         </tr>
@@ -238,27 +236,27 @@
                 @csrf
                 <input name="batas_min_nilai_pesanan" type="number" min="0" required placeholder="Batas minimal nilai (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <input name="persentase_potongan" type="number" min="1" max="50" required placeholder="Diskon (%)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[12px] font-semibold text-gray-600 mb-1">Mulai</label>
                         <input name="tanggal_mulai" type="date" value="{{ date('Y-m-d') }}" required
                                class="w-full h-9 px-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[12px]
-                                      focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                     </div>
                     <div>
                         <label class="block text-[12px] font-semibold text-gray-600 mb-1">Akhir (opsional)</label>
                         <input name="tanggal_akhir" type="date"
                                class="w-full h-9 px-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[12px]
-                                      focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                     </div>
                 </div>
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold
-                               shadow-md shadow-violet-500/25 transition-all">
+                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                               shadow-md shadow-accent-500/25 transition-all">
                     Simpan aturan
                 </button>
             </form>

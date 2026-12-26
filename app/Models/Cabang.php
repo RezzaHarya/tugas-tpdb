@@ -15,6 +15,8 @@ class Cabang extends Model
         'alamat',
         'no_telp',
         'status_aktif',
+        'latitude',
+        'longitude',
     ];
 
     protected $casts = [

@@ -21,7 +21,7 @@
         <form method="GET" action="{{ route('laporan.index') }}" class="flex flex-wrap items-center gap-3">
             <select name="bulan"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 focus:outline-none cursor-pointer">
+                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 @for($m = 1; $m <= 12; $m++)
                     <option value="{{ $m }}" @selected($bulan === $m)>
                         {{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}
@@ -31,7 +31,7 @@
 
             <select name="tahun"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 focus:outline-none cursor-pointer">
+                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 @for($y = now()->year; $y >= now()->year - 3; $y--)
                     <option value="{{ $y }}" @selected($tahun === $y)>{{ $y }}</option>
                 @endfor
@@ -40,7 +40,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 focus:outline-none cursor-pointer">
+                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang (konsolidasi)</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected($cabangId == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -49,7 +49,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold shadow-md shadow-violet-500/25">
+                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Tampilkan
             </button>
 
@@ -69,8 +69,8 @@
         <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm p-5 animate-slide-up stagger-1">
             <div class="flex items-center justify-between">
                 <p class="text-[12px] font-semibold text-gray-400 uppercase tracking-wide">Total pesanan &amp; qty</p>
-                <div class="w-8 h-8 rounded-xl bg-violet-50 flex items-center justify-center">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <div class="w-8 h-8 rounded-xl bg-accent-50 flex items-center justify-center">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5253b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M8.25 6h7.5v2.25h-7.5V6zM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.613 4.5 4.698V18a2.25 2.25 0 002.25 2.25h10.5A2.25 2.25 0 0019.5 18V4.698c0-1.085-.807-1.998-1.907-2.126A48.507 48.507 0 0012 2.25z"/>
                     </svg>
                 </div>
@@ -155,7 +155,7 @@
                     @forelse($pesananList as $p)
                         <tr class="hover:bg-gray-50/60 transition-colors">
                             <td class="px-5 py-4">
-                                <div class="font-mono font-bold tabular-nums text-[12.5px] text-[#7c3aed]">{{ $p->nomor_pesanan }}</div>
+                                <div class="font-mono font-bold tabular-nums text-[12.5px] text-[#e5253b]">{{ $p->nomor_pesanan }}</div>
                                 <div class="text-[11px] text-gray-400 font-mono tabular-nums mt-0.5">{{ $p->tanggal_pesan->format('d M Y') }}</div>
                             </td>
                             <td class="px-5 py-4">
@@ -188,7 +188,7 @@
                                 @php
                                     $statusWarna = match($p->status_pesanan) {
                                         'Menunggu Bahan'  => ['bg-amber-50', 'text-amber-700', 'bg-amber-500'],
-                                        'Produksi Sablon' => ['bg-violet-50', 'text-violet-700', 'bg-violet-500'],
+                                        'Produksi Sablon' => ['bg-accent-50', 'text-accent-700', 'bg-accent-500'],
                                         'Selesai Sablon'  => ['bg-blue-50', 'text-blue-700', 'bg-blue-500'],
                                         'Siap Diambil'    => ['bg-emerald-50', 'text-emerald-700', 'bg-emerald-500'],
                                         'Selesai'         => ['bg-gray-100', 'text-gray-600', 'bg-gray-400'],

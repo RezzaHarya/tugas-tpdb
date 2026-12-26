@@ -38,7 +38,9 @@ class PesananController extends Controller
                         ->orWhereHas('customer', fn ($c) => $c->where('nama', 'like', "%{$q}%"));
                 });
             })
-            ->orderBy('deadline')
+            ->when($request->query('urut') === 'terbaru',
+                fn ($qr) => $qr->orderByDesc('created_at')->orderByDesc('id_pesanan'),
+                fn ($qr) => $qr->orderBy('deadline')->orderBy('id_pesanan'))
             ->paginate(25)
             ->withQueryString();
 
@@ -184,7 +186,7 @@ class PesananController extends Controller
         return view('pesanan.show', compact('pesanan', 'user'));
     }
 
-    public function updateStatus(Request $request, int $id): RedirectResponse
+    public function updateStatus(Request $request, int $id): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $user = Auth::user();
         $pesanan = Pesanan::findOrFail($id);
@@ -196,6 +198,26 @@ class PesananController extends Controller
         $validated = $request->validate([
             'status_pesanan' => ['required', Rule::in(['Menunggu Bahan', 'Produksi Sablon', 'Selesai Sablon', 'Siap Diambil', 'Selesai'])],
         ]);
+
+        if ($request->expectsJson() && $request->has('current_status')) {
+            $next = [
+                'Menunggu Bahan' => 'Produksi Sablon',
+                'Produksi Sablon' => 'Selesai Sablon',
+                'Selesai Sablon' => 'Siap Diambil',
+                'Siap Diambil' => 'Selesai',
+            ];
+            $current = $request->input('current_status');
+            if (! is_string($current) || ($next[$current] ?? null) !== $validated['status_pesanan']) {
+                return response()->json(['message' => 'Pindahkan ke tahap berikutnya.'], 422);
+            }
+            $updated = Pesanan::whereKey($id)->where('status_pesanan', $current)
+                ->update(['status_pesanan' => $validated['status_pesanan']]);
+            if (! $updated) {
+                return response()->json(['message' => 'Status sudah berubah. Muat ulang dashboard.'], 409);
+            }
+
+            return response()->json(['message' => 'Status produksi diperbarui.']);
+        }
 
         $pesanan->update(['status_pesanan' => $validated['status_pesanan']]);
 

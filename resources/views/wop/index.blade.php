@@ -17,7 +17,7 @@
     </div>
 
     {{-- ═══ Catatan keamanan dokumen (tanpa nominal harga) ═══ --}}
-    <div class="bg-violet-50/60 border border-violet-100 rounded-2xl px-4 py-3 text-[12.5px] text-violet-700 animate-slide-up stagger-1">
+    <div class="bg-accent-50/60 border border-accent-100 rounded-2xl px-4 py-3 text-[12.5px] text-accent-700 animate-slide-up stagger-1">
         <span class="font-semibold">Keamanan dokumen WOP:</span>
         Work order hanya memuat spesifikasi teknis produksi — bahan, ukuran, jenis sablon, titik sablon, dan deadline —
         <span class="font-semibold">tanpa nominal harga, HPP, atau margin</span>.
@@ -28,7 +28,7 @@
         <form method="GET" action="{{ route('wop.index') }}" class="flex flex-wrap items-center gap-3">
             {{-- Search pill --}}
             <div class="flex-1 min-w-[240px] flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-10
-                        focus-within:border-[#7c3aed] focus-within:ring-2 focus-within:ring-violet-500/15 transition-all">
+                        focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
                 <svg class="text-gray-400 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
@@ -39,7 +39,7 @@
             {{-- Filter status produksi --}}
             <select name="status"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 focus:outline-none cursor-pointer">
+                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 <option value="">Semua status produksi</option>
                 @foreach(['Menunggu Bahan', 'Produksi Sablon', 'Selesai Sablon', 'Siap Diambil', 'Selesai'] as $st)
                     <option value="{{ $st }}" @selected(request('status') === $st)>{{ $st }}</option>
@@ -50,7 +50,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 focus:outline-none cursor-pointer">
+                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected(request('cabang') == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -59,7 +59,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold shadow-md shadow-violet-500/25">
+                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Filter
             </button>
             @if(request()->hasAny(['search', 'cabang', 'status']))
@@ -91,7 +91,7 @@
                             $nomorWop = str_replace('ORD-', 'WOP-', $p->nomor_pesanan);
                             $statusWarna = match($p->status_pesanan) {
                                 'Menunggu Bahan'  => ['bg-amber-50', 'text-amber-700', 'bg-amber-500'],
-                                'Produksi Sablon' => ['bg-violet-50', 'text-violet-700', 'bg-violet-500'],
+                                'Produksi Sablon' => ['bg-accent-50', 'text-accent-700', 'bg-accent-500'],
                                 'Selesai Sablon'  => ['bg-blue-50', 'text-blue-700', 'bg-blue-500'],
                                 'Siap Diambil'    => ['bg-emerald-50', 'text-emerald-700', 'bg-emerald-500'],
                                 'Selesai'         => ['bg-gray-100', 'text-gray-600', 'bg-gray-400'],
@@ -101,7 +101,7 @@
                         @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors">
                             <td class="px-5 py-4">
-                                <div class="font-mono font-bold tabular-nums text-[13px] text-[#7c3aed]">{{ $nomorWop }}</div>
+                                <div class="font-mono font-bold tabular-nums text-[13px] text-[#e5253b]">{{ $nomorWop }}</div>
                                 <div class="font-mono text-[11px] text-gray-400 tabular-nums mt-0.5">{{ $p->nomor_pesanan }}</div>
                             </td>
                             <td class="px-5 py-4">
@@ -132,7 +132,7 @@
                                         Lihat WOP
                                     </a>
                                     <a href="{{ route('wop.pdf', $p->id_pesanan) }}"
-                                        class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[12px] font-semibold shadow-md shadow-violet-500/25">
+                                        class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
                                         </svg>

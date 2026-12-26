@@ -19,7 +19,11 @@ class CabangController extends Controller
             ->paginate(25)
             ->withQueryString();
 
-        return view('cabang.index', compact('cabangs', 'q'));
+        $mapBranches = Cabang::orderBy('id_cabang')->get([
+            'id_cabang', 'nama_cabang', 'alamat', 'no_telp', 'latitude', 'longitude',
+        ]);
+
+        return view('cabang.index', compact('cabangs', 'q', 'mapBranches'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -28,6 +32,8 @@ class CabangController extends Controller
             'nama_cabang' => ['required', 'string', 'max:100'],
             'alamat' => ['required', 'string', 'max:500'],
             'no_telp' => ['required', 'regex:/^[0-9]{10,15}$/'],
+            'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
         ], [
             'no_telp.regex' => 'Nomor telepon cabang harus berupa 10-15 digit angka.',
         ]);
@@ -37,6 +43,8 @@ class CabangController extends Controller
             'alamat' => $validated['alamat'],
             'no_telp' => $validated['no_telp'],
             'status_aktif' => true,
+            'latitude' => $validated['latitude'] ?? null,
+            'longitude' => $validated['longitude'] ?? null,
         ]);
 
         return redirect()->route('cabang.index')->with('success', 'Data cabang berhasil ditambahkan.');
@@ -51,14 +59,15 @@ class CabangController extends Controller
             'alamat' => ['required', 'string', 'max:500'],
             'no_telp' => ['required', 'regex:/^[0-9]{10,15}$/'],
             'status_aktif' => ['nullable', 'boolean'],
+            'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
         ]);
 
         $cabang->update([
             'nama_cabang' => $validated['nama_cabang'],
             'alamat' => $validated['alamat'],
             'no_telp' => $validated['no_telp'],
-            'status_aktif' => $request->boolean('status_aktif', true),
-        ]);
+        ] + \Illuminate\Support\Arr::only($validated, ['status_aktif', 'latitude', 'longitude']));
 
         return redirect()->route('cabang.index')->with('success', 'Data cabang berhasil diubah.');
     }

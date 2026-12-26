@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk — PrintCraft</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @include('components.poppins-font')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen font-sans antialiased flex items-center justify-center p-6"
@@ -103,7 +101,7 @@
 
             <div class="flex items-center gap-2">
                 <input type="checkbox" id="remember" name="remember"
-                       class="w-4 h-4 rounded border-purple-300 text-purple-600 focus:ring-purple-600">
+                       class="w-4 h-4 rounded border-accent-300 text-accent-600 focus:ring-accent-600">
                 <label for="remember" class="text-[12px] cursor-pointer select-none" style="color:var(--color-text-secondary)">
                     Ingat perangkat ini
                 </label>

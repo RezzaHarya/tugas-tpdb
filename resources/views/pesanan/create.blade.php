@@ -15,7 +15,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1.5">Pelanggan</label>
-                    <select name="id_customer" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                    <select name="id_customer" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#e5253b]">
                         <option value="">Pilih pelanggan</option>
                         @foreach($customers as $c)
                             <option value="{{ $c->id_customer }}" {{ old('id_customer') == $c->id_customer ? 'selected' : '' }}>
@@ -28,7 +28,7 @@
                 @if($user->isOwner())
                     <div>
                         <label class="block text-xs font-medium text-[#334155] mb-1.5">Cabang workshop</label>
-                        <select name="id_cabang" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                        <select name="id_cabang" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#e5253b]">
                             @foreach($cabangs as $cb)
                                 <option value="{{ $cb->id_cabang }}" {{ old('id_cabang') == $cb->id_cabang ? 'selected' : '' }}>{{ $cb->nama_cabang }}</option>
                             @endforeach
@@ -40,7 +40,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1.5">Bahan kain</label>
-                    <select name="id_bahan" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                    <select name="id_bahan" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#e5253b]">
                         @foreach($bahans as $b)
                             <option value="{{ $b->id_bahan }}" {{ old('id_bahan', $prefill['id_bahan'] ?? '') == $b->id_bahan ? 'selected' : '' }}>{{ $b->nama_bahan }}</option>
                         @endforeach
@@ -48,7 +48,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1.5">Ukuran acuan</label>
-                    <select name="id_ukuran" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                    <select name="id_ukuran" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#e5253b]">
                         @foreach($ukurans as $u)
                             <option value="{{ $u->id_ukuran }}" {{ old('id_ukuran', $prefill['id_ukuran'] ?? '') == $u->id_ukuran ? 'selected' : '' }}>{{ $u->nama_ukuran }}</option>
                         @endforeach
@@ -56,7 +56,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1.5">Jenis sablon</label>
-                    <select name="id_jenis_sablon" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#7C3AED]">
+                    <select name="id_jenis_sablon" required class="w-full h-10 px-3 rounded-lg bg-[#F7F8FA] border border-[#CBD5E1] text-[13px] focus:outline-none focus:bg-white focus:border-[#e5253b]">
                         @foreach($sablons as $s)
                             <option value="{{ $s->id_jenis_sablon }}" {{ old('id_jenis_sablon', $prefill['id_jenis_sablon'] ?? '') == $s->id_jenis_sablon ? 'selected' : '' }}>{{ $s->nama_sablon }}</option>
                         @endforeach
@@ -117,7 +117,7 @@
 
             <div class="flex justify-end gap-2 pt-2">
                 <a href="{{ route('pesanan.index') }}" class="h-9 px-4 rounded-lg bg-white border border-[#E2E8F0] text-[13px] font-medium text-[#334155] inline-flex items-center hover:bg-slate-50 transition-colors">Batal</a>
-                <button type="submit" class="h-9 px-5 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-[13px] font-medium transition-colors">Simpan pesanan</button>
+                <button type="submit" class="h-9 px-5 rounded-lg bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-medium transition-colors">Simpan pesanan</button>
             </div>
         </form>
     </div>

@@ -9,8 +9,8 @@
         <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">Pelanggan</h1>
     </div>
     <button type="button" onclick="openCustomerModal()"
-            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9]
-                   text-white text-[13px] font-semibold shadow-md shadow-violet-500/25 transition-all shrink-0">
+            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+                   text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all shrink-0">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
              stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
         Tambah pelanggan
@@ -21,7 +21,7 @@
 <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm mb-4 px-4 py-3 animate-slide-up">
     <form action="{{ route('customer.index') }}" method="GET"
           class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-9 w-full sm:w-80
-                 focus-within:bg-white focus-within:border-[#7c3aed] focus-within:ring-2 focus-within:ring-violet-500/15 transition-all">
+                 focus-within:bg-white focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
         <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -53,7 +53,7 @@
                 <tbody class="divide-y divide-gray-50">
                     @foreach($customers as $c)
                         @php
-                            $avColors=['#7c3aed','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
+                            $avColors=['#e5253b','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
                             $avBg=$avColors[$c->id_customer%count($avColors)];
                             $words=explode(' ',$c->nama);
                             $av=strtoupper(substr($words[0],0,1).(isset($words[1])?substr($words[1],0,1):''));
@@ -74,8 +74,8 @@
                             <td class="px-5 py-3.5 text-[12px] text-gray-500 max-w-xs truncate">{{ $c->alamat ?? '—' }}</td>
                             <td class="px-5 py-3.5">
                                 @if($c->isMember())
-                                    <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-violet-50 text-[#7c3aed] text-[11px] font-semibold">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-[#7c3aed]"></span>Member
+                                    <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-accent-50 text-[#e5253b] text-[11px] font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#e5253b]"></span>Member
                                     </span>
                                 @else
                                     <span class="text-[12px] text-gray-400">Non-Member</span>
@@ -85,20 +85,14 @@
                                 {{ $c->pesanan_count }}
                             </td>
                             <td class="px-5 py-3.5">
-                                <div class="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="flex items-center gap-1.5 ">
                                     <button type="button" onclick='editCustomer(@json($c))'
-                                            class="h-7 px-3 rounded-xl bg-violet-50 text-[#7c3aed] text-[12px] font-semibold
-                                                   hover:bg-violet-100 transition-colors">
-                                        Ubah
-                                    </button>
+                                            class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
                                     <form action="{{ route('customer.destroy', $c->id_customer) }}" method="POST"
                                           class="inline" onsubmit="return confirm('Hapus pelanggan ini?')">
                                         @csrf @method('DELETE')
                                         <button type="submit"
-                                                class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600
-                                                       text-[12px] font-semibold hover:bg-rose-50 transition-colors">
-                                            Hapus
-                                        </button>
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                     </form>
                                 </div>
                             </td>
@@ -123,31 +117,31 @@
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Nama pelanggan</label>
                 <input id="cu-nama" name="nama" type="text" required
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Nomor WhatsApp</label>
                 <input id="cu-wa" name="no_whatsapp" type="text" required placeholder="081234567890"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Email</label>
                 <input id="cu-email" name="email" type="email"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Alamat</label>
                 <textarea id="cu-alamat" name="alamat" rows="2"
                           class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                                 focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all resize-none"></textarea>
+                                 focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all resize-none"></textarea>
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Kategori</label>
                 <select id="cu-kat" name="kategori"
                         class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                               focus:outline-none focus:bg-white focus:border-[#7c3aed] transition-all">
+                               focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
                     <option value="Non-Member">Non-Member</option>
                     <option value="Member">Member (diskon otomatis)</option>
                 </select>
@@ -158,8 +152,8 @@
                     Batal
                 </button>
                 <button type="submit"
-                        class="h-9 px-5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-[13px] font-semibold
-                               shadow-sm shadow-violet-500/20 transition-all">
+                        class="h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                               shadow-sm shadow-accent-500/20 transition-all">
                     Simpan
                 </button>
             </div>

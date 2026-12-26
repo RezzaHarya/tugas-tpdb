@@ -1,4 +1,7 @@
+import './production-board';
+import './dashboard-orders';
 import { animate, stagger, inView } from 'motion';
+import './cabang-map';
 
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

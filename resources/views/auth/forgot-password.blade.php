@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lupa Kata Sandi — PrintCraft</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    @include('components.poppins-font')
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen font-sans antialiased flex items-center justify-center p-6" style="background:var(--color-canvas); color:var(--color-text-primary)">
@@ -14,7 +12,7 @@
     <div class="w-full max-w-sm">
 
         <div class="flex items-center gap-3 mb-10">
-            <div class="w-9 h-9 rounded-xl bg-[#7c3aed] flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#e5253b] flex items-center justify-center shrink-0">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>
                 </svg>
@@ -45,12 +43,12 @@
                 <input id="username" name="username" type="text" value="{{ old('username') }}" required autofocus
                        class="w-full h-11 px-4 rounded-xl bg-white border {{ $errors->has('username') ? 'border-rose-400' : 'border-gray-200' }}
                               text-[14px] text-gray-900 placeholder-gray-400
-                              focus:outline-none focus:border-[#7c3aed] focus:ring-2 focus:ring-violet-500/15 transition-colors">
+                              focus:outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-colors">
                 @error('username')<p class="mt-1.5 text-[12px] text-rose-600">{{ $message }}</p>@enderror
             </div>
             <button type="submit"
-                    class="w-full h-11 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9]
-                           text-white text-[14px] font-semibold shadow-md shadow-violet-500/20 transition-colors">
+                    class="w-full h-11 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+                           text-white text-[14px] font-semibold shadow-md shadow-accent-500/20 transition-colors">
                 Kirim tautan reset
             </button>
         </form>

@@ -48,8 +48,34 @@ class DashboardController extends Controller
 
         $pesananAktif = Pesanan::with(['customer', 'cabang', 'bahan', 'jenisSablon'])
             ->when($cabangId, fn ($q) => $q->where('id_cabang', $cabangId))
+            ->where('status_pesanan', '!=', 'Selesai')
             ->orderBy('deadline')
-            ->limit(10)
+            ->orderBy('id_pesanan')
+            ->get();
+
+        // Order value by order month, including months without orders.
+        $firstMonth = now()->startOfMonth()->subMonths(5);
+        $monthlyTotals = (clone $baseQuery)
+            ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
+            ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
+            ->selectRaw('substr(tanggal_pesan, 1, 7) as bulan, SUM(total_harga) as total')
+            ->groupBy('bulan')
+            ->pluck('total', 'bulan');
+
+        $trenOmzet = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyTotals) {
+            $month = $firstMonth->copy()->addMonths($offset);
+            return [
+                'label' => $month->translatedFormat('M Y'),
+                'total' => (int) ($monthlyTotals[$month->format('Y-m')] ?? 0),
+            ];
+        });
+
+        $pesananTerbaru = (clone $baseQuery)
+            ->where('status_pesanan', '!=', 'Selesai')
+            ->with(['customer', 'bahan'])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id_pesanan')
+            ->limit(3)
             ->get();
 
         $cabangs = $user->isOwner() ? Cabang::where('status_aktif', true)->get() : collect();
@@ -71,6 +97,8 @@ class DashboardController extends Controller
             'tenggatKritis',
             'tahapanProduksi',
             'pesananAktif',
+            'pesananTerbaru',
+            'trenOmzet',
             'cabangs',
             'bebanCabang',
             'cabangId'

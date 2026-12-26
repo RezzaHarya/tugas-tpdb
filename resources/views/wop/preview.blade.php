@@ -9,7 +9,7 @@
         <a href="{{ route('wop.index') }}" class="h-9 px-3.5 inline-flex items-center rounded-lg bg-white border border-[#E2E8F0] text-[#334155] hover:bg-slate-50 text-xs font-medium transition-colors">
             &larr; Kembali ke daftar WOP
         </a>
-        <a href="{{ route('wop.pdf', $pesanan->id_pesanan) }}" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-medium transition-colors">
+        <a href="{{ route('wop.pdf', $pesanan->id_pesanan) }}" class="h-9 px-4 inline-flex items-center rounded-lg bg-[#e5253b] hover:bg-[#c51d31] text-white text-xs font-medium transition-colors">
             Unduh WOP PDF
         </a>
     </div>
@@ -17,13 +17,13 @@
     <div class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
             <div>
-                <p class="text-xs font-medium text-[#6D28D9]">Work order produksi (internal workshop)</p>
+                <p class="text-xs font-medium text-[#c51d31]">Work order produksi (internal workshop)</p>
                 <h2 class="text-lg font-semibold font-mono text-[#0F172A] mt-1 tabular-nums">{{ $nomorWop }}</h2>
                 <p class="text-xs text-[#64748B]">Referensi pesanan: <span class="font-mono font-medium text-[#334155] tabular-nums">{{ $pesanan->nomor_pesanan }}</span> &middot; {{ $pesanan->cabang->nama_cabang }}</p>
             </div>
             <div class="text-right">
-                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D28D9]">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#7C3AED]"></span>{{ $pesanan->status_pesanan }}
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#c51d31]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#e5253b]"></span>{{ $pesanan->status_pesanan }}
                 </span>
                 <p class="text-xs text-[#64748B] font-mono tabular-nums mt-1.5">Tgl masuk: {{ $pesanan->tanggal_pesan->format('d M Y') }}</p>
                 <p class="text-xs font-medium font-mono text-[#DC2626] tabular-nums">Deadline: {{ $pesanan->deadline->format('d M Y') }}</p>
@@ -65,7 +65,7 @@
                         <td class="px-4 py-4">{{ $pesanan->ukuran->nama_ukuran }}</td>
                         <td class="px-4 py-4">{{ $pesanan->jenisSablon->nama_sablon }}</td>
                         <td class="px-4 py-4 text-center font-mono tabular-nums">{{ $pesanan->titik_sablon }} titik</td>
-                        <td class="px-4 py-4 text-center font-mono font-semibold text-[#6D28D9] tabular-nums">{{ $pesanan->jumlah }} pcs</td>
+                        <td class="px-4 py-4 text-center font-mono font-semibold text-[#c51d31] tabular-nums">{{ $pesanan->jumlah }} pcs</td>
                     </tr>
                 </tbody>
             </table>
@@ -75,7 +75,7 @@
             <p class="text-xs font-medium text-[#64748B] mb-1.5">Catatan desain &amp; file artwork</p>
             <p class="text-[13px] text-[#0F172A]">{{ $pesanan->catatan_desain ?: 'Tidak ada catatan khusus desain.' }}</p>
             @if($pesanan->file_desain)
-                <p class="text-xs text-[#6D28D9] font-mono mt-2">File desain: {{ $pesanan->file_desain }}</p>
+                <p class="text-xs text-[#c51d31] font-mono mt-2">File desain: {{ $pesanan->file_desain }}</p>
             @endif
         </div>
     </div>

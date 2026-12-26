@@ -12,8 +12,8 @@
         <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">Pesanan</h1>
     </div>
     <a href="{{ route('pesanan.create') }}"
-       class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9]
-              text-white text-[13px] font-semibold shadow-md shadow-violet-500/25 transition-all shrink-0">
+       class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+              text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all shrink-0">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 4.5v15m7.5-7.5h-15"/>
@@ -28,8 +28,8 @@
     <div class="px-4 py-3 border-b border-gray-100 flex flex-wrap items-center gap-3">
         <form action="{{ route('pesanan.index') }}" method="GET" id="filter-form"
               class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-9
-                     w-full sm:w-72 focus-within:bg-white focus-within:border-[#7c3aed]
-                     focus-within:ring-2 focus-within:ring-violet-500/15 transition-all">
+                     w-full sm:w-72 focus-within:bg-white focus-within:border-[#e5253b]
+                     focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
             <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                  stroke-linejoin="round">
@@ -47,7 +47,7 @@
         @if($user->isOwner())
             <select onchange="document.getElementById('hidden-cabang').value=this.value;document.getElementById('filter-form').submit()"
                     class="h-9 pl-3 pr-7 rounded-full bg-gray-50 border border-gray-200
-                           text-[13px] text-gray-700 focus:outline-none focus:border-[#7c3aed] transition-all">
+                           text-[13px] text-gray-700 focus:outline-none focus:border-[#e5253b] transition-all">
                 <option value="">Semua cabang</option>
                 @foreach($cabangs as $cb)
                     <option value="{{ $cb->id_cabang }}" {{ (string)$cabangId===(string)$cb->id_cabang?'selected':'' }}>
@@ -71,7 +71,7 @@
             <a href="{{ route('pesanan.index', array_merge(request()->except('status_pembayaran','page'), ['status_pembayaran'=>$p['val']])) }}"
                class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[12px] font-semibold transition-all
                       {{ $statusBayar === $p['val']
-                          ? 'bg-[#7c3aed] text-white'
+                          ? 'bg-[#e5253b] text-white'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                 {{ $p['label'] }}
                 @if($p['val'] === '' && $pesanans->total() > 0)
@@ -120,7 +120,7 @@
                         @php
                             $near   = $p->deadline && $p->status_pesanan !== 'Selesai' && $p->deadline->lte(now()->addDays(3));
                             $overdue= $p->deadline && $p->sisa_piutang > 0 && $p->deadline->lt(now()->startOfDay());
-                            $avColors = ['#7c3aed','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
+                            $avColors = ['#e5253b','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
                             $avBg     = $avColors[$p->id_customer % count($avColors)];
                             $words    = explode(' ', $p->customer->nama);
                             $av       = strtoupper(substr($words[0],0,1).(isset($words[1])?substr($words[1],0,1):''));
@@ -128,7 +128,7 @@
                         <tr class="hover:bg-gray-50/60 transition-colors group">
                             <td class="px-5 py-3.5">
                                 <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
-                                   class="font-mono text-[12px] font-bold text-[#7c3aed] hover:underline tabular-nums">
+                                   class="font-mono text-[12px] font-bold text-[#e5253b] hover:underline tabular-nums">
                                     {{ $p->nomor_pesanan }}
                                 </a>
                             </td>
@@ -140,7 +140,7 @@
                                     <div>
                                         <div class="text-[13px] font-semibold text-gray-900">{{ $p->customer->nama }}</div>
                                         @if($p->customer->kategori === 'Member')
-                                            <span class="text-[10px] font-bold text-[#7c3aed]">Member</span>
+                                            <span class="text-[10px] font-bold text-[#e5253b]">Member</span>
                                         @endif
                                     </div>
                                 </div>
@@ -190,20 +190,17 @@
                                 <div class="text-[11px] text-gray-400 mt-0.5">{{ $p->status_pesanan }}</div>
                             </td>
                             <td class="px-5 py-3.5">
-                                <div class="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="flex items-center gap-1.5 ">
                                     <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
-                                       class="h-7 px-3 rounded-xl bg-violet-50 text-[#7c3aed] text-[12px] font-semibold
-                                              hover:bg-violet-100 transition-colors inline-flex items-center">
+                                       class="h-7 px-3 rounded-xl bg-accent-50 text-[#e5253b] text-[12px] font-semibold
+                                              hover:bg-accent-100 transition-colors inline-flex items-center">
                                         Detail
                                     </a>
                                     <form action="{{ route('pesanan.destroy', $p->id_pesanan) }}" method="POST"
                                           class="inline" onsubmit="return confirm('Hapus {{ $p->nomor_pesanan }}?')">
                                         @csrf @method('DELETE')
                                         <button type="submit"
-                                                class="h-7 px-3 rounded-xl border border-rose-200 text-rose-600
-                                                       text-[12px] font-semibold hover:bg-rose-50 transition-colors">
-                                            Hapus
-                                        </button>
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                     </form>
                                 </div>
                             </td>

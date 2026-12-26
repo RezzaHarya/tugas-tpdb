@@ -5,7 +5,7 @@
     <title>Laporan Keuangan PrintCraft {{ $tahun }}-{{ str_pad((string) $bulan, 2, '0', STR_PAD_LEFT) }}</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #0f172a; margin: 20px; }
-        .header { border-bottom: 2px solid #7c3aed; padding-bottom: 10px; margin-bottom: 14px; }
+        .header { border-bottom: 2px solid #e5253b; padding-bottom: 10px; margin-bottom: 14px; }
         .title { font-size: 16px; font-weight: bold; margin: 0; }
         .muted { font-size: 10px; color: #64748b; margin-top: 3px; }
         .kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }

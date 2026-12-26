@@ -14,8 +14,7 @@ use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Arahkan root langsung ke portal login atau dashboard (landing page dihapus sesuai permintaan)
-Route::get('/', fn () => Auth::check() ? redirect()->route('dashboard') : redirect()->route('login'))->name('home');
+Route::view('/', 'landing')->name('home');
 
 // Autentikasi Pengguna Internal (PC-001)
 Route::middleware('guest')->group(function () {
@@ -25,6 +24,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/lupa-password', [AuthController::class, 'sendResetLink'])->name('password.email');
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+});
+
+Route::middleware(['auth', 'role:Owner,Admin'])->group(function () {
+    Route::get('/notifikasi/riwayat', [\App\Http\Controllers\NotificationHistoryController::class, 'index'])->name('notifications.index');
+    Route::post('/notifikasi/baca-semua', [\App\Http\Controllers\NotificationHistoryController::class, 'readAll'])->name('notifications.read-all');
+    Route::post('/notifikasi/{id}/baca', [\App\Http\Controllers\NotificationHistoryController::class, 'read'])->whereNumber('id')->name('notifications.read');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
