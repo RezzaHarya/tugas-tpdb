@@ -196,3 +196,100 @@
         <ul>@foreach($trenOmzet as $month)<li><span>{{ $month['label'] }}</span><strong>Rp {{ number_format($month['total'], 0, ',', '.') }}</strong></li>@endforeach</ul>
     </details>
 </section>
+
+@php
+    $paymentTotal = $ringkasanPembayaran['terbayar'] + $ringkasanPembayaran['piutang'];
+    $paidShare = $paymentTotal > 0 ? round($ringkasanPembayaran['terbayar'] / $paymentTotal * 100) : 0;
+    $memberCount = (int) ($kategoriCustomer['Member'] ?? 0);
+    $nonMemberCount = (int) ($kategoriCustomer['Non-Member'] ?? 0);
+    $customerTotal = $memberCount + $nonMemberCount;
+    $memberShare = $customerTotal > 0 ? round($memberCount / $customerTotal * 100) : 0;
+    $maxMonthlyOrders = max(1, $trenPesanan->max('total'));
+    $maxMaterialUse = max(1, (int) $penggunaanBahan->max('total'));
+@endphp
+<div class="dashboard-insights-grid mb-6">
+    <section class="dashboard-chart-card insight-card" aria-labelledby="payment-chart-title">
+        <div class="chart-heading">
+            <div>
+                <h2 id="payment-chart-title">Rekap keuangan</h2>
+                <p>Terbayar dan sisa piutang</p>
+            </div>
+            <a class="chart-link" href="{{ route('laporan.index') }}" aria-label="Buka rekap keuangan">↗</a>
+        </div>
+        <div class="insight-pie-row">
+            <div class="insight-pie insight-pie-donut" role="img" aria-label="{{ $paidShare }} persen omzet terbayar"
+                 style="--pie-share:{{ $paidShare }}%; --pie-primary:#16a34a; --pie-secondary:#f59e0b">
+                <span>{{ $paidShare }}<small>%</small></span>
+            </div>
+            <ul class="insight-legend">
+                <li><i style="background:#16a34a"></i><span>Terbayar</span><strong>Rp {{ number_format($ringkasanPembayaran['terbayar'], 0, ',', '.') }}</strong></li>
+                <li><i style="background:#f59e0b"></i><span>Sisa piutang</span><strong>Rp {{ number_format($ringkasanPembayaran['piutang'], 0, ',', '.') }}</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dashboard-chart-card insight-card" aria-labelledby="orders-chart-title">
+        <div class="chart-heading">
+            <div>
+                <h2 id="orders-chart-title">Aktivitas pesanan</h2>
+                <p>Jumlah pesanan per bulan · 6 bulan</p>
+            </div>
+            <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="Buka data pesanan">↗</a>
+        </div>
+        <div class="monthly-bars" role="img" aria-label="Grafik jumlah pesanan enam bulan terakhir">
+            @foreach($trenPesanan as $month)
+                <div class="monthly-bar-column" title="{{ $month['label'] }}: {{ $month['total'] }} pesanan">
+                    <strong>{{ $month['total'] }}</strong>
+                    <div class="monthly-bar-track"><i style="height:{{ max(5, round($month['total'] / $maxMonthlyOrders * 100)) }}%"></i></div>
+                    <span>{{ $month['label'] }}</span>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    <section class="dashboard-chart-card insight-card" aria-labelledby="components-chart-title">
+        <div class="chart-heading">
+            <div>
+                <h2 id="components-chart-title">Master komponen</h2>
+                <p>Pemakaian bahan dari pesanan</p>
+            </div>
+            <a class="chart-link" href="{{ route('master.index') }}" aria-label="Buka master komponen">↗</a>
+        </div>
+        <div class="component-bars">
+            @forelse($penggunaanBahan as $material)
+                <div class="component-bar-row">
+                    <span title="{{ $material->label }}">{{ $material->label }}</span>
+                    <div class="component-bar-track"><i style="width:{{ round($material->total / $maxMaterialUse * 100) }}%"></i></div>
+                    <strong>{{ number_format($material->total) }} pcs</strong>
+                </div>
+            @empty
+                <p class="insight-empty">Belum ada pemakaian bahan.</p>
+            @endforelse
+        </div>
+        <div class="component-counts">
+            @foreach($jumlahKomponenMaster as $label => $total)
+                <span>{{ $label }} <strong>{{ $total }}</strong></span>
+            @endforeach
+        </div>
+    </section>
+
+    <section class="dashboard-chart-card insight-card" aria-labelledby="customers-chart-title">
+        <div class="chart-heading">
+            <div>
+                <h2 id="customers-chart-title">Pelanggan &amp; member</h2>
+                <p>Komposisi pelanggan dengan pesanan</p>
+            </div>
+            <a class="chart-link" href="{{ route('customer.index') }}" aria-label="Buka pelanggan dan member">↗</a>
+        </div>
+        <div class="insight-pie-row">
+            <div class="insight-pie" role="img" aria-label="{{ $memberCount }} member dan {{ $nonMemberCount }} non-member"
+                 style="--pie-share:{{ $memberShare }}%; --pie-primary:#e5253b; --pie-secondary:#2563eb">
+                <span>{{ $customerTotal }}<small>orang</small></span>
+            </div>
+            <ul class="insight-legend">
+                <li><i style="background:#e5253b"></i><span>Member</span><strong>{{ $memberCount }}</strong></li>
+                <li><i style="background:#2563eb"></i><span>Non-member</span><strong>{{ $nonMemberCount }}</strong></li>
+            </ul>
+        </div>
+    </section>
+</div>

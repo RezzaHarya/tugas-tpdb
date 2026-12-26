@@ -27,6 +27,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'role:Owner,Admin'])->group(function () {
+    Route::patch('/profil', [AkunController::class, 'updateProfile'])->name('profile.update');
     Route::get('/notifikasi/riwayat', [\App\Http\Controllers\NotificationHistoryController::class, 'index'])->name('notifications.index');
     Route::post('/notifikasi/baca-semua', [\App\Http\Controllers\NotificationHistoryController::class, 'readAll'])->name('notifications.read-all');
     Route::post('/notifikasi/{id}/baca', [\App\Http\Controllers\NotificationHistoryController::class, 'read'])->whereNumber('id')->name('notifications.read');

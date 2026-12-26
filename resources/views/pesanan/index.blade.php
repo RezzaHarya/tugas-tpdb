@@ -92,6 +92,112 @@
     </div>
 </div>
 
+@php
+    $orderChartColors = [
+        'Menunggu Bahan' => '#94a3b8', 'Produksi Sablon' => '#d97706',
+        'Selesai Sablon' => '#2563eb', 'Siap Diambil' => '#16a34a', 'Selesai' => '#e5253b',
+    ];
+    $orderChartTotal = (int) $statusPesananChart->sum();
+    $orderChartOffset = 0;
+    $orderChartSegments = [];
+    foreach ($orderChartColors as $stage => $color) {
+        $share = $orderChartTotal > 0 ? (int) ($statusPesananChart[$stage] ?? 0) / $orderChartTotal * 100 : 0;
+        if ($share > 0) $orderChartSegments[] = ['color' => $color, 'share' => $share, 'offset' => $orderChartOffset];
+        $orderChartOffset += $share;
+    }
+    $maxPaymentStatus = max(1, (int) $statusBayarChart->max());
+@endphp
+<div class="analytics-panel-grid mb-4">
+    <section class="analytics-panel-card" aria-labelledby="orders-stage-chart-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="orders-stage-chart-title">Tahap pesanan</h2><p>Komposisi seluruh hasil filter</p></div>
+            <span class="analytics-total">{{ number_format($orderChartTotal) }} order</span>
+        </div>
+        <div class="analytics-chart-content">
+            <div class="analytics-donut" role="img" aria-label="Distribusi {{ $orderChartTotal }} pesanan berdasarkan tahap">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="45" fill="none" stroke="#e5e7eb" stroke-width="16"/>
+                    @foreach($orderChartSegments as $segment)
+                        <circle cx="60" cy="60" r="45" fill="none" stroke="{{ $segment['color'] }}" stroke-width="16"
+                            pathLength="100" stroke-dasharray="{{ $segment['share'] }} {{ 100 - $segment['share'] }}"
+                            stroke-dashoffset="{{ -$segment['offset'] }}" transform="rotate(-90 60 60)"/>
+                    @endforeach
+                </svg>
+                <div><strong>{{ number_format($orderChartTotal) }}</strong><span>pesanan</span></div>
+            </div>
+            <ul class="analytics-legend">
+                @foreach($orderChartColors as $stage => $color)
+                    <li><i style="background:{{ $color }}"></i><span>{{ $stage }}</span><strong>{{ (int) ($statusPesananChart[$stage] ?? 0) }}</strong></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+
+    <section class="analytics-panel-card" aria-labelledby="orders-payment-chart-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="orders-payment-chart-title">Status pembayaran</h2><p>Jumlah order per status bayar</p></div>
+            <span class="analytics-total">{{ $statusBayar !== '' ? $statusBayar : 'Semua status' }}</span>
+        </div>
+        <div class="analytics-horizontal-bars">
+            @foreach(['Lunas' => '#16a34a', 'DP 50%' => '#f59e0b', 'Belum Bayar' => '#e5253b'] as $paymentStatus => $color)
+                @php $paymentCount = (int) ($statusBayarChart[$paymentStatus] ?? 0); @endphp
+                <div class="analytics-horizontal-row">
+                    <div><span>{{ $paymentStatus }}</span><strong>{{ $paymentCount }} order</strong></div>
+                    <div class="analytics-horizontal-track"><i style="width:{{ round($paymentCount / $maxPaymentStatus * 100) }}%; background:{{ $color }}"></i></div>
+                </div>
+            @endforeach
+            <div class="analytics-member-summary">
+                <span>Order dari member</span><strong>{{ (int) ($kategoriPesananChart['Member'] ?? 0) }}</strong>
+                <span>Non-member</span><strong>{{ (int) ($kategoriPesananChart['Non-Member'] ?? 0) }}</strong>
+            </div>
+        </div>
+    </section>
+</div>
+
+@php
+    $monthlyOrderMax = max(1, (int) $monthlyOrderTrend->max());
+    $monthlyOrderPoints = $monthlyOrderTrend->map(fn ($value, $index) => [
+        'x' => 42 + ($index * 82),
+        'y' => 198 - (($value / $monthlyOrderMax) * 150),
+        'value' => $value,
+    ]);
+    $monthlyOrderLine = $monthlyOrderPoints->map(fn ($point) => $point['x'].','.round($point['y'], 1))->implode(' ');
+    $monthlyOrderArea = '42,205 '.$monthlyOrderLine.' 944,205';
+@endphp
+<section class="report-trend-card mb-4" aria-labelledby="orders-monthly-trend-title">
+    <div class="report-visual-heading">
+        <div>
+            <h2 id="orders-monthly-trend-title">Tren pesanan {{ $trendYear }}</h2>
+            <p>Jumlah order masuk setiap bulan · {{ $user->isOwner() && !$cabangId ? 'semua cabang' : 'cabang terpilih' }}</p>
+        </div>
+        <span class="report-chart-tag">{{ number_format($ordersThisMonth) }} order bulan ini</span>
+    </div>
+    <div class="report-trend-summary">
+        <strong>{{ number_format($ordersThisMonth) }} order</strong>
+        <span class="{{ $orderTrendChange >= 0 ? 'is-up' : 'is-down' }}">
+            {{ $orderTrendChange >= 0 ? '↗' : '↘' }} {{ abs($orderTrendChange) }} order
+            @if($orderTrendChangePercent !== null) ({{ $orderTrendChange >= 0 ? '+' : '' }}{{ $orderTrendChangePercent }}%) @endif
+            dibanding bulan lalu · bulan lalu {{ number_format($ordersPreviousMonth) }}
+        </span>
+    </div>
+    <div class="report-trend-chart">
+        <svg viewBox="0 0 986 242" role="img" aria-label="Grafik jumlah pesanan setiap bulan sepanjang tahun {{ $trendYear }}">
+            <defs>
+                <linearGradient id="ordersTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e5253b" stop-opacity=".22"/><stop offset="100%" stop-color="#e5253b" stop-opacity="0"/></linearGradient>
+            </defs>
+            @foreach([48, 98, 148, 198] as $gridY)
+                <line x1="42" x2="944" y1="{{ $gridY }}" y2="{{ $gridY }}" stroke="#e7ebf0" stroke-width="1" />
+            @endforeach
+            <polygon points="{{ $monthlyOrderArea }}" fill="url(#ordersTrendFill)" />
+            <polyline points="{{ $monthlyOrderLine }}" fill="none" stroke="#e5253b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            @foreach($monthlyOrderPoints as $index => $point)
+                <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $trendMonth ? 6 : 3.5 }}" fill="{{ $index + 1 === $trendMonth ? '#e5253b' : '#fff' }}" stroke="#e5253b" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: {{ $point['value'] }} order</title></circle>
+                <text x="{{ $point['x'] }}" y="228" text-anchor="middle" class="report-trend-month">{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('M') }}</text>
+            @endforeach
+        </svg>
+    </div>
+</section>
+
 {{-- Tabel --}}
 <div class="bg-white rounded-2xl border border-black/[0.06] overflow-hidden shadow-sm animate-slide-up">
     @if($pesanans->isEmpty())

@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabang;
+use App\Models\Bahan;
+use App\Models\JenisSablon;
 use App\Models\Pesanan;
+use App\Models\Ukuran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -70,6 +73,46 @@ class DashboardController extends Controller
             ];
         });
 
+        $monthlyOrderCounts = (clone $baseQuery)
+            ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
+            ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
+            ->selectRaw('substr(tanggal_pesan, 1, 7) as bulan, COUNT(*) as total')
+            ->groupBy('bulan')
+            ->pluck('total', 'bulan');
+
+        $trenPesanan = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyOrderCounts) {
+            $month = $firstMonth->copy()->addMonths($offset);
+            return [
+                'label' => $month->translatedFormat('M'),
+                'total' => (int) ($monthlyOrderCounts[$month->format('Y-m')] ?? 0),
+            ];
+        });
+
+        $ringkasanPembayaran = [
+            'terbayar' => max(0, $totalOmset - $sisaPiutang),
+            'piutang' => $sisaPiutang,
+        ];
+
+        $kategoriCustomer = (clone $baseQuery)
+            ->join('customer', 'pesanan.id_customer', '=', 'customer.id_customer')
+            ->selectRaw('customer.kategori as kategori, COUNT(DISTINCT customer.id_customer) as total')
+            ->groupBy('customer.kategori')
+            ->pluck('total', 'kategori');
+
+        $penggunaanBahan = (clone $baseQuery)
+            ->join('bahan', 'pesanan.id_bahan', '=', 'bahan.id_bahan')
+            ->selectRaw('bahan.nama_bahan as label, SUM(pesanan.jumlah) as total')
+            ->groupBy('bahan.id_bahan', 'bahan.nama_bahan')
+            ->orderByDesc('total')
+            ->limit(5)
+            ->get();
+
+        $jumlahKomponenMaster = [
+            'Bahan' => Bahan::count(),
+            'Ukuran' => Ukuran::count(),
+            'Jenis sablon' => JenisSablon::count(),
+        ];
+
         $pesananTerbaru = (clone $baseQuery)
             ->where('status_pesanan', '!=', 'Selesai')
             ->with(['customer', 'bahan'])
@@ -99,6 +142,11 @@ class DashboardController extends Controller
             'pesananAktif',
             'pesananTerbaru',
             'trenOmzet',
+            'trenPesanan',
+            'ringkasanPembayaran',
+            'kategoriCustomer',
+            'penggunaanBahan',
+            'jumlahKomponenMaster',
             'cabangs',
             'bebanCabang',
             'cabangId'

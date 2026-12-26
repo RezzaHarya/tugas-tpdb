@@ -207,8 +207,6 @@
             </form>
         </div>
     </div>
-            <h3 id="akun-modal-title" class="font-bold text-[16px] text-gray-900 mb-5">Tambah akun petugas</h3>
-
     @push('scripts')
     <script>
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }

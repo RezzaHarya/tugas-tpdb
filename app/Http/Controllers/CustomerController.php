@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\Pesanan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -14,18 +15,53 @@ class CustomerController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
 
-        $customers = Customer::withCount('pesanan')
+        $customerQuery = Customer::query()
             ->when($q !== '', function ($query) use ($q) {
                 $query->where(function ($sub) use ($q) {
                     $sub->where('nama', 'like', "%{$q}%")
                         ->orWhere('no_whatsapp', 'like', "%{$q}%");
                 });
-            })
+            });
+
+        $customers = (clone $customerQuery)->withCount('pesanan')
             ->orderByDesc('id_customer')
             ->paginate(25)
             ->withQueryString();
 
-        return view('customer.index', compact('customers', 'q'));
+        $customerCategoryChart = (clone $customerQuery)
+            ->selectRaw('kategori, COUNT(*) as total')
+            ->groupBy('kategori')
+            ->pluck('total', 'kategori');
+        $topCustomersChart = (clone $customerQuery)->withCount('pesanan')
+            ->orderByDesc('pesanan_count')
+            ->orderBy('nama')
+            ->limit(5)
+            ->get();
+
+        $tahunAktif = (int) now()->year;
+        $monthlyActiveRows = Pesanan::query()
+            ->whereYear('tanggal_pesan', $tahunAktif)
+            ->get(['tanggal_pesan', 'id_customer'])
+            ->groupBy(fn ($order) => (int) $order->tanggal_pesan->format('n'))
+            ->map(fn ($orders) => $orders->pluck('id_customer')->unique()->count());
+        $pelangganAktifTahunan = collect(range(1, 12))->map(fn ($month) => (int) ($monthlyActiveRows[$month] ?? 0));
+        $bulanAktif = (int) now()->month;
+        $pelangganBulanIni = (int) ($pelangganAktifTahunan[$bulanAktif - 1] ?? 0);
+        $pelangganBulanLalu = (int) Pesanan::query()
+            ->whereYear('tanggal_pesan', now()->copy()->subMonth()->year)
+            ->whereMonth('tanggal_pesan', now()->copy()->subMonth()->month)
+            ->distinct('id_customer')
+            ->count('id_customer');
+        $perubahanPelanggan = $pelangganBulanIni - $pelangganBulanLalu;
+        $persenPerubahanPelanggan = $pelangganBulanLalu > 0
+            ? (int) round(($perubahanPelanggan / $pelangganBulanLalu) * 100)
+            : null;
+
+        return view('customer.index', compact(
+            'customers', 'q', 'customerCategoryChart', 'topCustomersChart', 'tahunAktif',
+            'pelangganAktifTahunan', 'pelangganBulanIni', 'pelangganBulanLalu',
+            'perubahanPelanggan', 'persenPerubahanPelanggan'
+        ));
     }
 
     public function store(Request $request): RedirectResponse

@@ -31,6 +31,92 @@
     </form>
 </div>
 
+@php
+    $memberChartCount = (int) ($customerCategoryChart['Member'] ?? 0);
+    $nonMemberChartCount = (int) ($customerCategoryChart['Non-Member'] ?? 0);
+    $customerChartTotal = $memberChartCount + $nonMemberChartCount;
+    $memberChartShare = $customerChartTotal > 0 ? round($memberChartCount / $customerChartTotal * 100) : 0;
+    $maxCustomerOrders = max(1, (int) $topCustomersChart->max('pesanan_count'));
+@endphp
+<div class="analytics-panel-grid mb-4">
+    <section class="analytics-panel-card" aria-labelledby="customer-mix-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="customer-mix-title">Komposisi pelanggan</h2><p>{{ $q ? 'Hasil pencarian saat ini' : 'Kategori seluruh pelanggan' }}</p></div>
+            <span class="analytics-total">{{ number_format($customerChartTotal) }} orang</span>
+        </div>
+        <div class="analytics-chart-content">
+            <div class="analytics-pie" role="img" aria-label="{{ $memberChartCount }} member dan {{ $nonMemberChartCount }} non-member"
+                 style="background:conic-gradient(#e5253b 0 {{ $memberChartShare }}%, #2563eb {{ $memberChartShare }}% 100%)">
+                <div><strong>{{ $customerChartTotal }}</strong><span>pelanggan</span></div>
+            </div>
+            <ul class="analytics-legend">
+                <li><i style="background:#e5253b"></i><span>Member</span><strong>{{ $memberChartCount }}</strong></li>
+                <li><i style="background:#2563eb"></i><span>Non-member</span><strong>{{ $nonMemberChartCount }}</strong></li>
+            </ul>
+        </div>
+    </section>
+    <section class="analytics-panel-card" aria-labelledby="customer-orders-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="customer-orders-title">Pelanggan aktif</h2><p>5 pelanggan dengan order terbanyak</p></div>
+            <span class="analytics-total">{{ $customers->total() }} terdaftar</span>
+        </div>
+        <div class="analytics-horizontal-bars">
+            @forelse($topCustomersChart as $customerChart)
+                <div class="analytics-horizontal-row">
+                    <div><span>{{ $customerChart->nama }}</span><strong>{{ $customerChart->pesanan_count }} order</strong></div>
+                    <div class="analytics-horizontal-track"><i style="width:{{ round($customerChart->pesanan_count / $maxCustomerOrders * 100) }}%; background:{{ $loop->index % 2 === 0 ? '#e5253b' : '#2563eb' }}"></i></div>
+                </div>
+            @empty
+                <p class="analytics-empty">Belum ada data pelanggan.</p>
+            @endforelse
+        </div>
+    </section>
+</div>
+
+@php
+    $customerTrendMax = max(1, (int) $pelangganAktifTahunan->max());
+    $customerTrendPoints = $pelangganAktifTahunan->map(fn ($value, $index) => [
+        'x' => 42 + ($index * 82),
+        'y' => 198 - (($value / $customerTrendMax) * 150),
+        'value' => $value,
+    ]);
+    $customerTrendLine = $customerTrendPoints->map(fn ($point) => $point['x'].','.round($point['y'], 1))->implode(' ');
+    $customerTrendArea = '42,205 '.$customerTrendLine.' 944,205';
+@endphp
+<section class="report-trend-card mb-4" aria-labelledby="customer-trend-title">
+    <div class="report-visual-heading">
+        <div>
+            <h2 id="customer-trend-title">Tren pelanggan aktif {{ $tahunAktif }}</h2>
+            <p>Jumlah pelanggan unik yang membuat pesanan setiap bulan</p>
+        </div>
+        <span class="report-chart-tag">{{ number_format($pelangganBulanIni) }} pelanggan bulan ini</span>
+    </div>
+    <div class="report-trend-summary">
+        <strong>{{ number_format($pelangganBulanIni) }} pelanggan</strong>
+        <span class="{{ $perubahanPelanggan >= 0 ? 'is-up' : 'is-down' }}">
+            {{ $perubahanPelanggan >= 0 ? '↗' : '↘' }} {{ abs($perubahanPelanggan) }} pelanggan
+            @if($persenPerubahanPelanggan !== null) ({{ $perubahanPelanggan >= 0 ? '+' : '' }}{{ $persenPerubahanPelanggan }}%) @endif
+            dibanding bulan lalu · bulan lalu {{ number_format($pelangganBulanLalu) }}
+        </span>
+    </div>
+    <div class="report-trend-chart">
+        <svg viewBox="0 0 986 242" role="img" aria-label="Grafik jumlah pelanggan aktif bulanan sepanjang tahun {{ $tahunAktif }}">
+            <defs>
+                <linearGradient id="customerTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity=".2"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient>
+            </defs>
+            @foreach([48, 98, 148, 198] as $gridY)
+                <line x1="42" x2="944" y1="{{ $gridY }}" y2="{{ $gridY }}" stroke="#e7ebf0" stroke-width="1" />
+            @endforeach
+            <polygon points="{{ $customerTrendArea }}" fill="url(#customerTrendFill)" />
+            <polyline points="{{ $customerTrendLine }}" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            @foreach($customerTrendPoints as $index => $point)
+                <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === now()->month ? 6 : 3.5 }}" fill="{{ $index + 1 === now()->month ? '#2563eb' : '#fff' }}" stroke="#2563eb" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: {{ $point['value'] }} pelanggan</title></circle>
+                <text x="{{ $point['x'] }}" y="228" text-anchor="middle" class="report-trend-month">{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('M') }}</text>
+            @endforeach
+        </svg>
+    </div>
+</section>
+
 {{-- Tabel --}}
 <div class="bg-white rounded-2xl border border-black/[0.06] overflow-hidden shadow-sm animate-slide-up stagger-1">
     @if($customers->isEmpty())

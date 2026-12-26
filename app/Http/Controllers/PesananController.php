@@ -44,9 +44,60 @@ class PesananController extends Controller
             ->paginate(25)
             ->withQueryString();
 
+        $chartBaseQuery = Pesanan::query()
+            ->when($cabangId !== '' && $cabangId !== null, fn ($qr) => $qr->where('id_cabang', $cabangId))
+            ->when($statusBayar !== '', fn ($qr) => $qr->where('status_pembayaran', $statusBayar))
+            ->when($filter === 'deadline', fn ($qr) => $qr->where('status_pesanan', '!=', 'Selesai')->whereDate('deadline', '<=', now()->addDays(3)->toDateString()))
+            ->when($q !== '', function ($qr) use ($q) {
+                $qr->where(function ($sub) use ($q) {
+                    $sub->where('nomor_pesanan', 'like', "%{$q}%")
+                        ->orWhereHas('customer', fn ($c) => $c->where('nama', 'like', "%{$q}%"));
+                });
+            });
+
+        $statusPesananChart = (clone $chartBaseQuery)
+            ->selectRaw('status_pesanan, COUNT(*) as total')
+            ->groupBy('status_pesanan')
+            ->pluck('total', 'status_pesanan');
+        $statusBayarChart = (clone $chartBaseQuery)
+            ->selectRaw('status_pembayaran, COUNT(*) as total')
+            ->groupBy('status_pembayaran')
+            ->pluck('total', 'status_pembayaran');
+        $kategoriPesananChart = (clone $chartBaseQuery)
+            ->join('customer', 'pesanan.id_customer', '=', 'customer.id_customer')
+            ->selectRaw('customer.kategori as kategori, COUNT(*) as total')
+            ->groupBy('customer.kategori')
+            ->pluck('total', 'kategori');
+
+        $trendYear = (int) now()->year;
+        $monthlyOrderRows = Pesanan::query()
+            ->when($cabangId !== '' && $cabangId !== null, fn ($qr) => $qr->where('id_cabang', $cabangId))
+            ->whereYear('tanggal_pesan', $trendYear)
+            ->get(['tanggal_pesan'])
+            ->groupBy(fn ($order) => (int) $order->tanggal_pesan->format('n'))
+            ->map(fn ($orders) => $orders->count());
+        $monthlyOrderTrend = collect(range(1, 12))->map(fn ($month) => (int) ($monthlyOrderRows[$month] ?? 0));
+        $trendMonth = (int) now()->month;
+        $ordersThisMonth = (int) ($monthlyOrderTrend[$trendMonth - 1] ?? 0);
+        $previousMonth = now()->copy()->subMonth();
+        $ordersPreviousMonth = (int) Pesanan::query()
+            ->when($cabangId !== '' && $cabangId !== null, fn ($qr) => $qr->where('id_cabang', $cabangId))
+            ->whereYear('tanggal_pesan', $previousMonth->year)
+            ->whereMonth('tanggal_pesan', $previousMonth->month)
+            ->count();
+        $orderTrendChange = $ordersThisMonth - $ordersPreviousMonth;
+        $orderTrendChangePercent = $ordersPreviousMonth > 0
+            ? (int) round(($orderTrendChange / $ordersPreviousMonth) * 100)
+            : null;
+
         $cabangs = $user->isOwner() ? Cabang::where('status_aktif', true)->get() : collect();
 
-        return view('pesanan.index', compact('pesanans', 'cabangs', 'user', 'q', 'statusBayar', 'filter', 'cabangId'));
+        return view('pesanan.index', compact(
+            'pesanans', 'cabangs', 'user', 'q', 'statusBayar', 'filter', 'cabangId',
+            'statusPesananChart', 'statusBayarChart', 'kategoriPesananChart', 'trendYear',
+            'monthlyOrderTrend', 'ordersThisMonth', 'ordersPreviousMonth',
+            'orderTrendChange', 'orderTrendChangePercent', 'trendMonth'
+        ));
     }
 
     public function create(Request $request): View
