@@ -17,6 +17,8 @@ class Akun extends Authenticatable
         'id_cabang',
         'nama',
         'email',
+        'google_id',
+        'google_email',
         'username',
         'password_hash',
         'peran',
@@ -24,6 +26,7 @@ class Akun extends Authenticatable
     ];
 
     protected $hidden = [
+        'google_id',
         'password_hash',
         'remember_token',
     ];

@@ -7,6 +7,8 @@
         body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #0f172a; margin: 24px; }
         .header { border-bottom: 2px solid #e5253b; padding-bottom: 14px; margin-bottom: 18px; }
         .header-table { width: 100%; border-collapse: collapse; }
+        .logo-cell { width: 46px; vertical-align: middle; padding-right: 10px; }
+        .logo { width: 44px; height: 44px; border-radius: 6px; display: block; }
         .title { font-size: 18px; font-weight: bold; color: #0f172a; margin: 0; }
         .muted { color: #64748b; font-size: 11px; margin: 2px 0; }
         .inv-no { font-size: 16px; font-weight: bold; color: #e5253b; text-align: right; }
@@ -25,15 +27,24 @@
     </style>
 </head>
 <body>
+    @php
+        $logoPath = public_path('images/duta-media-logo.png');
+        $logoBase64 = is_file($logoPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath)) : null;
+    @endphp
     <div class="header">
         <table class="header-table">
             <tr>
-                <td>
+                @if($logoBase64)
+                    <td class="logo-cell">
+                        <img src="{{ $logoBase64 }}" alt="Duta Media" class="logo">
+                    </td>
+                @endif
+                <td style="vertical-align: middle;">
                     <p class="title">DUTA MEDIA SABLON &amp; KONVEKSI</p>
                     <p class="muted">{{ $pesanan->cabang->nama_cabang }} — {{ $pesanan->cabang->alamat }}</p>
                     <p class="muted">Telp: {{ $pesanan->cabang->no_telp }}</p>
                 </td>
-                <td class="text-right">
+                <td class="text-right" style="vertical-align: middle;">
                     <span class="badge">{{ strtoupper($pesanan->status_pembayaran) }}</span>
                     <div class="inv-no">{{ $invoice->nomor_invoice }}</div>
                     <p class="muted">Tanggal Invoice: {{ $invoice->tanggal_invoice->format('d M Y') }}</p>

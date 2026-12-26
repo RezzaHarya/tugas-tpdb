@@ -5,12 +5,14 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\InvoiceWopController;
 use App\Http\Controllers\KalkulatorHargaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\PengadaanKaosController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -20,13 +22,21 @@ Route::view('/', 'landing')->name('home');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirectForLogin'])->name('auth.google.redirect');
     Route::get('/lupa-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
     Route::post('/lupa-password', [AuthController::class, 'sendResetLink'])->name('password.email');
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
+// Callback OAuth Google dipakai bersama oleh login (guest) dan penautan akun (auth)
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+
 Route::middleware(['auth', 'role:Owner,Admin'])->group(function () {
+    Route::get('/profil', [ProfileController::class, 'index'])->name('profile.index');
+    Route::get('/auth/google/link', [GoogleAuthController::class, 'redirectForLink'])->name('profile.google.link');
+    Route::delete('/profil/google', [ProfileController::class, 'unlinkGoogle'])->name('profile.google.unlink');
+
     Route::get('/notifikasi/riwayat', [\App\Http\Controllers\NotificationHistoryController::class, 'index'])->name('notifications.index');
     Route::post('/notifikasi/baca-semua', [\App\Http\Controllers\NotificationHistoryController::class, 'readAll'])->name('notifications.read-all');
     Route::post('/notifikasi/{id}/baca', [\App\Http\Controllers\NotificationHistoryController::class, 'read'])->whereNumber('id')->name('notifications.read');
@@ -43,6 +53,7 @@ Route::middleware(['auth', 'role:Owner'])->group(function () {
     Route::post('/akun', [AkunController::class, 'store'])->name('akun.store');
     Route::put('/akun/{id}', [AkunController::class, 'update'])->name('akun.update');
     Route::post('/akun/{id}/reset-password', [AkunController::class, 'resetPassword'])->name('akun.reset-password');
+    Route::delete('/akun/{id}/google', [AkunController::class, 'unlinkGoogle'])->name('akun.google.unlink');
     Route::delete('/akun/{id}', [AkunController::class, 'destroy'])->name('akun.destroy');
 
     // Kelola Cabang

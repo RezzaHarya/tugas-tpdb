@@ -36,14 +36,14 @@ return [
     ],
 
 
-    // Gateway pengiriman invoice ke customer (RPL.pdf PC-005)
-    'whatsapp' => [
-        'url' => env('WHATSAPP_GATEWAY_URL'),
-        'key' => env('WHATSAPP_GATEWAY_KEY'),
+    'fonnte' => [
+        'url' => env('FONNTE_API_URL', 'https://api.fonnte.com/send'),
+        'token' => env('FONNTE_TOKEN'),
     ],
 
-    'email_api' => [
-        'url' => env('EMAIL_API_URL'),
-        'key' => env('EMAIL_API_KEY'),
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', 'http://127.0.0.1:8000/auth/google/callback'),
     ],
 ];

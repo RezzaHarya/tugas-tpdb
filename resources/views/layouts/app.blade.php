@@ -172,13 +172,15 @@
                 </div>
             </div>
             <div class="sb-user-row flex items-center gap-2.5 px-2 py-1.5">
-                <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background:var(--color-sidebar-active); color:white" title="{{ $authUser->nama }}">
-                    {{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}
-                </span>
-                <div class="sb-user-meta min-w-0 flex-1">
-                    <div class="text-sm font-medium text-white truncate">{{ $authUser->nama }}</div>
-                    <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->peran }}</div>
-                </div>
+                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg hover:bg-white/10 transition-colors p-0.5 -m-0.5" title="Profil &amp; keamanan akun">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background:var(--color-sidebar-active); color:white">
+                        {{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}
+                    </span>
+                    <div class="sb-user-meta min-w-0 flex-1">
+                        <div class="text-sm font-medium text-white truncate">{{ $authUser->nama }}</div>
+                        <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->peran }} &middot; Profil</div>
+                    </div>
+                </a>
                 <button type="button" onclick="openLogoutModal()" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0" style="color:var(--color-sidebar-muted)" aria-label="Keluar" title="Keluar">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>
@@ -346,6 +348,7 @@
                     ['label'=>'Faktur & invoice', 'sub'=>'Tagihan & kirim PDF', 'url'=>route('invoice.index')],
                     ['label'=>'SPK sablon (WOP)', 'sub'=>'Work order produksi', 'url'=>route('wop.index')],
                     ['label'=>'Rekap keuangan', 'sub'=>'Laporan omzet & pengadaan', 'url'=>route('laporan.index')],
+                    ['label'=>'Profil & keamanan', 'sub'=>'Hubungkan login Google', 'url'=>route('profile.index')],
                 ];
                 if ($authUser->isOwner()) {
                     $cmdPages[] = ['label'=>'Master komponen', 'sub'=>'Bahan, ukuran, sablon, potongan', 'url'=>route('master.index')];

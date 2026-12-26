@@ -42,6 +42,7 @@
                             <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Username &amp; email</th>
                             <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Peran</th>
                             <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Cabang</th>
+                            <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Google</th>
                             <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Status</th>
                             <th class="px-5 py-3"></th>
                         </tr>
@@ -65,6 +66,16 @@
                                     {{ $a->cabang ? $a->cabang->nama_cabang : 'Semua cabang' }}
                                 </td>
                                 <td class="px-5 py-3.5">
+                                    @if($a->google_email)
+                                        <div class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Terhubung
+                                        </div>
+                                        <div class="text-[11px] text-gray-400 mt-0.5">{{ $a->google_email }}</div>
+                                    @else
+                                        <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-gray-100 text-gray-500 text-[11px] font-medium">Belum tertaut</span>
+                                    @endif
+                                </td>
+                                <td class="px-5 py-3.5">
                                     @if($a->isAktif())
                                         <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif
@@ -80,7 +91,15 @@
                                         <button type="button" onclick='editAkun(@json($a))'
                                                 class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
                                         <button type="button" onclick="openResetModal({{ $a->id_akun }}, '{{ $a->username }}')"
-                                                class="h-7 px-3 rounded-xl border border-gray-200 text-gray-600 text-[12px] font-semibold hover:bg-gray-50 transition-colors">Reset sandi</button>
+                                                class="h-7 px-3 rounded-xl border border-gray-200 text-gray-600 text-[12px] font-semibold hover:bg-gray-50 transition-colors cursor-pointer">Reset sandi</button>
+                                        @if($a->google_email)
+                                            <form method="POST" action="{{ route('akun.google.unlink', $a->id_akun) }}"
+                                                  onsubmit="return confirm('Putuskan tautan Google untuk akun {{ $a->username }}?');">
+                                                @csrf @method('DELETE')
+                                                <button type="submit"
+                                                        class="h-7 px-3 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-[12px] font-semibold hover:bg-rose-100 transition-colors cursor-pointer">Putuskan Google</button>
+                                            </form>
+                                        @endif
                                         <button type="button" onclick="confirmDeleteAkun({{ $a->id_akun }}, '{{ $a->nama }}')"
                                                 class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
                                     </div>
@@ -179,7 +198,7 @@
             <h3 class="font-bold text-[16px] text-gray-900">Reset kata sandi</h3>
             <p class="mt-1.5 text-[13px] text-gray-500">Atur ulang untuk akun <span id="reset-uname" class="font-mono font-bold text-[#e5253b]"></span>.</p>
             <form id="reset-form" method="POST" class="mt-5 space-y-4">
-                @csrf @method('PATCH')
+                @csrf
                 <input name="password" type="password" required placeholder="Kata sandi baru (min. 8 huruf+angka)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
                               focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
@@ -207,7 +226,6 @@
             </form>
         </div>
     </div>
-            <h3 id="akun-modal-title" class="font-bold text-[16px] text-gray-900 mb-5">Tambah akun petugas</h3>
 
     @push('scripts')
     <script>

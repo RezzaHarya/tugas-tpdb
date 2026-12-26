@@ -6,12 +6,14 @@ use App\Models\Cabang;
 use App\Models\Invoice;
 use App\Models\PengirimanInvoice;
 use App\Models\Pesanan;
+use App\Mail\InvoiceMail;
+use App\Services\FonnteService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class InvoiceWopController extends Controller
@@ -73,10 +75,16 @@ class InvoiceWopController extends Controller
         return $pdf->download($invoice->nomor_invoice . '.pdf');
     }
 
-    public function kirimInvoice(Request $request, int $idInvoice): RedirectResponse
+    public function kirimInvoice(Request $request, int $idInvoice, FonnteService $fonnte): RedirectResponse
     {
         $user = $request->user();
-        $invoice = Invoice::with('pesanan.customer')->findOrFail($idInvoice);
+        $invoice = Invoice::with([
+            'pesanan.customer',
+            'pesanan.cabang',
+            'pesanan.bahan',
+            'pesanan.ukuran',
+            'pesanan.jenisSablon',
+        ])->findOrFail($idInvoice);
 
         if (! $user->isOwner() && (int) $invoice->pesanan->id_cabang !== (int) $user->id_cabang) {
             abort(403, 'Anda tidak memiliki akses ke invoice cabang lain.');
@@ -84,38 +92,49 @@ class InvoiceWopController extends Controller
 
         $validated = $request->validate([
             'channel' => ['required', 'in:WhatsApp,Email'],
-            'tujuan' => ['required', 'string', 'max:100'],
+            'tujuan' => [
+                'required',
+                $request->input('channel') === 'Email' ? 'email:rfc' : 'string',
+                'max:100',
+            ],
         ]);
 
         $statusKirim = 'Gagal';
         $pesanHasil = '';
 
-        // Timeout 10 detik untuk gateway eksternal + fallback PDF manual sesuai spesifikasi RPL
         try {
-            $gatewayUrl = $validated['channel'] === 'WhatsApp'
-                ? config('services.whatsapp.url')
-                : config('services.email_api.url');
-
-            if ($gatewayUrl) {
-                $response = Http::timeout(10)->post($gatewayUrl, [
-                    'tujuan' => $validated['tujuan'],
-                    'nomor_invoice' => $invoice->nomor_invoice,
-                    'nomor_pesanan' => $invoice->pesanan->nomor_pesanan,
-                    'total_harga' => $invoice->pesanan->total_harga,
-                    'sisa_piutang' => $invoice->pesanan->sisa_piutang,
+            if ($validated['channel'] === 'WhatsApp') {
+                $pesanan = $invoice->pesanan;
+                $attachPdf = $fonnte->supportsAttachment();
+                $message = implode("\n", [
+                    "Halo {$pesanan->customer->nama},",
+                    "Invoice {$invoice->nomor_invoice} untuk pesanan {$pesanan->nomor_pesanan}.",
+                    'Total tagihan: Rp '.number_format((float) $pesanan->total_harga, 0, ',', '.'),
+                    'Sisa pembayaran: Rp '.number_format((float) $pesanan->sisa_piutang, 0, ',', '.'),
+                    $attachPdf
+                        ? 'Rincian lengkap dapat dilihat pada file PDF yang terlampir dari Duta Media Sablon & Konveksi.'
+                        : 'Rincian lengkap dapat dilihat pada invoice yang diberikan oleh Duta Media Sablon & Konveksi.',
                 ]);
 
-                if ($response->successful()) {
-                    $statusKirim = 'Terkirim';
-                    $pesanHasil = "Invoice {$invoice->nomor_invoice} berhasil dikirim via {$validated['channel']} ke {$validated['tujuan']}.";
+                if ($attachPdf) {
+                    $pdfOutput = Pdf::loadView('invoice.pdf', [
+                        'invoice' => $invoice,
+                        'pesanan' => $pesanan,
+                    ])->setPaper('a4', 'portrait')->output();
+
+                    $fonnte->send($validated['tujuan'], $message, $pdfOutput, "{$invoice->nomor_invoice}.pdf");
                 } else {
-                    $pesanHasil = "Gateway {$validated['channel']} merespons error ({$response->status()}). Gunakan tombol Unduh PDF sebagai fallback manual.";
+                    $fonnte->send($validated['tujuan'], $message);
                 }
             } else {
-                $pesanHasil = "Gateway {$validated['channel']} belum dikonfigurasi (timeout batas 10 detik). Pengiriman dicatat sebagai Gagal — silakan unduh PDF untuk kirim manual.";
+                Mail::to($validated['tujuan'])->send(new InvoiceMail($invoice));
             }
+
+            $statusKirim = 'Terkirim';
+            $pesanHasil = "Invoice {$invoice->nomor_invoice} berhasil dikirim via {$validated['channel']} ke {$validated['tujuan']}.";
         } catch (\Throwable $e) {
-            $pesanHasil = "Koneksi {$validated['channel']} timeout/gagal (>10 detik). Silakan unduh PDF untuk kirim manual.";
+            report($e);
+            $pesanHasil = "Pengiriman invoice via {$validated['channel']} gagal. Periksa konfigurasi layanan dan coba kembali.";
         }
 
         PengirimanInvoice::create([

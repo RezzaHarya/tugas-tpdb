@@ -149,21 +149,23 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
+        $email = strtolower(trim($request->input('email')));
+
         $record = DB::table('password_reset_tokens')
-            ->where('email', $request->input('email'))
+            ->where('email', $email)
             ->first();
 
         if (!$record || !Hash::check($request->input('token'), $record->token)) {
             return redirect()->route('login')->with('error', 'Tautan reset kata sandi tidak valid.');
         }
 
-        // Masa berlaku tautan 60 menit (RPL.pdf 3.4.c)
-        if (now()->diffInMinutes($record->created_at) > 60) {
-            DB::table('password_reset_tokens')->where('email', $request->input('email'))->delete();
+        // Masa berlaku tautan 60 menit (RPL.pdf 3.4.c) — aman untuk Carbon 3
+        if (now()->greaterThan(\Illuminate\Support\Carbon::parse($record->created_at)->addMinutes(60))) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
             return redirect()->route('login')->with('error', 'Tautan reset kata sandi sudah kedaluwarsa (melebihi 60 menit).');
         }
 
-        $akun = Akun::where('email', $request->input('email'))->first();
+        $akun = Akun::where('email', $email)->first();
         if (!$akun) {
             return redirect()->route('login')->with('error', 'Akun tidak ditemukan.');
         }
@@ -172,7 +174,7 @@ class AuthController extends Controller
             'password_hash' => Hash::make($request->input('password')),
         ]);
 
-        DB::table('password_reset_tokens')->where('email', $request->input('email'))->delete();
+        DB::table('password_reset_tokens')->where('email', $email)->delete();
 
         return redirect()->route('login')->with('success', 'Kata sandi berhasil diperbarui. Silakan login.');
     }

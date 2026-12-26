@@ -111,6 +111,22 @@ class AkunController extends Controller
         return redirect()->route('akun.index')->with('success', "Password akun {$akun->username} berhasil direset.");
     }
 
+    public function unlinkGoogle(int $id): RedirectResponse
+    {
+        $akun = Akun::findOrFail($id);
+
+        if (! $akun->google_id) {
+            return redirect()->route('akun.index')->with('error', "Akun {$akun->username} belum tertaut dengan Google.");
+        }
+
+        $akun->update([
+            'google_id' => null,
+            'google_email' => null,
+        ]);
+
+        return redirect()->route('akun.index')->with('success', "Tautan Google untuk akun {$akun->username} berhasil diputuskan.");
+    }
+
     public function destroy(int $id): RedirectResponse
     {
         $akun = Akun::findOrFail($id);
