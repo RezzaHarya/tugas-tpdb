@@ -53,12 +53,14 @@
     --color-border:         #dfe5ea;
     --color-border-strong:  #c6cfd7;
 
-    --color-sidebar-bg:          #351e26;
-    --color-sidebar-hover:       rgba(255, 255, 255, 0.10);
-    --color-sidebar-active:      #e5253b;
-    --color-sidebar-active-text: #ffffff;
-    --color-sidebar-text:        #f5e8eb;
-    --color-sidebar-muted:       #dfc8ce;
+    --color-sidebar-bg:          #f8f9fc;
+    --color-sidebar-hover:       #f0edf9;
+    --color-sidebar-active:      #ffffff;
+    --color-sidebar-active-text: #20242b;
+    --color-sidebar-active-icon: #6d28d9;
+    --color-sidebar-brand-text:  #20242b;
+    --color-sidebar-text:        #46515c;
+    --color-sidebar-muted:       #697581;
     --color-sidebar-label:       #a9a5ae;
     --color-sidebar-card:        rgba(255, 255, 255, 0.12);
 }
@@ -97,6 +99,13 @@ html[data-theme="dark"] {
     --color-border: #323d49;
     --color-border-strong: #465362;
     --color-sidebar-bg: #19151a;
+    --color-sidebar-hover: #24212a;
+    --color-sidebar-active: #24212a;
+    --color-sidebar-active-text: #edf2f7;
+    --color-sidebar-active-icon: #c4b5fd;
+    --color-sidebar-brand-text: #ffffff;
+    --color-sidebar-text: #f5e8eb;
+    --color-sidebar-muted: #dfc8ce;
     --color-sidebar-card: rgba(255, 255, 255, .08);
 }
 html[data-theme="dark"] body { background: var(--color-canvas) !important; color: var(--color-text-primary) !important; }
@@ -136,6 +145,13 @@ html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="
         --color-border: #323d49;
         --color-border-strong: #465362;
         --color-sidebar-bg: #19151a;
+        --color-sidebar-hover: #24212a;
+        --color-sidebar-active: #24212a;
+        --color-sidebar-active-text: #edf2f7;
+        --color-sidebar-active-icon: #c4b5fd;
+        --color-sidebar-brand-text: #ffffff;
+        --color-sidebar-text: #f5e8eb;
+        --color-sidebar-muted: #dfc8ce;
         --color-sidebar-card: rgba(255, 255, 255, .08);
     }
     html[data-theme="system"] body { background: var(--color-canvas) !important; color: var(--color-text-primary) !important; }

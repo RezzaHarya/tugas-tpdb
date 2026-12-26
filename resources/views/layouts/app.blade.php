@@ -18,14 +18,15 @@
     </script>
     <style>
         #app-sidebar { touch-action: pan-y; }
-        #app-sidebar .sb-brand-wrap { min-height: 70px; border-bottom: 1px solid #ffffff18; }
-        #app-sidebar .sb-brand-logo { flex: 1; color: white; }
+        #app-sidebar .sb-brand-wrap { min-height: 70px; border-bottom: 1px solid var(--color-border); }
+        #app-sidebar .sb-brand-logo { flex: 1; color: var(--color-sidebar-brand-text); }
         #app-sidebar .sb-mark { width: 36px; height: 36px; flex: 0 0 36px; }
         #app-sidebar .sb-brand-name, #app-sidebar .sb-brand-subtitle { display: block; white-space: nowrap; }
         #app-sidebar .sb-brand-name { font-size: 17px; font-weight: 700; line-height: 1.25; }
         #app-sidebar .sb-brand-subtitle { font-size: 11px; color: var(--color-sidebar-muted); margin-top: 2px; }
         #sidebar-collapse-toggle { flex: 0 0 32px; }
-        #sidebar-collapse-toggle:hover { background: #ffffff18; }
+        #sidebar-collapse-toggle:hover { background: var(--color-sidebar-hover); }
+        #app-sidebar .sb-nav-link:hover { background: var(--color-sidebar-hover) !important; }
         /* Sidebar collapsed (icon-only rail) on desktop — applied on <html> before paint to prevent flicker */
         @media (min-width: 1024px) {
             #app-sidebar {
@@ -119,7 +120,7 @@
             </a>
             <button type="button" id="sidebar-collapse-toggle" onclick="toggleSidebarCollapse()" title="Sembunyikan / tampilkan sidebar" aria-controls="app-sidebar" aria-expanded="true"
                     aria-label="Sembunyikan atau tampilkan sidebar"
-                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center hover:bg-white/10 shrink-0 cursor-pointer"
+                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 cursor-pointer"
                     style="color:var(--color-sidebar-text)">
                 {{-- Panel-left-close icon (when expanded) --}}
                 <svg class="sb-icon-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -157,8 +158,8 @@
                 @php $active = request()->routeIs($item['match']); @endphp
                 <a href="{{ route($item['route']) }}" data-sidebar-label="{{ $item['label'] }}" aria-label="{{ $item['label'] }}" @if($active) aria-current="page" @endif
                    class="sb-nav-link flex items-center gap-3 px-3 rounded-xl text-sm {{ $active ? 'font-semibold' : 'font-medium' }}"
-                   style="color:{{ $active ? '#ffffff' : 'var(--color-sidebar-text)' }}; background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};">
-                    <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                   style="color:{{ $active ? 'var(--color-sidebar-active-text)' : 'var(--color-sidebar-text)' }}; background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};">
+                    <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ $active ? 'var(--color-sidebar-active-icon)' : 'currentColor' }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="{{ $item['icon'] }}"/>
                     </svg>
                     <span class="sb-text">{{ $item['label'] }}</span>
