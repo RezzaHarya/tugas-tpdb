@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200" role="img" aria-label="Kaos custom dengan desain glass dan blur">
+  <defs>
+    <!-- Shirt body base: lavender-white fabric lit from upper center -->
+    <linearGradient id="fabricBase" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#fdfbff"/>
+      <stop offset="28%" stop-color="#f4edff"/>
+      <stop offset="58%" stop-color="#e5d8fb"/>
+      <stop offset="82%" stop-color="#c9b2f3"/>
+      <stop offset="100%" stop-color="#a98bea"/>
+    </linearGradient>
+    <radialGradient id="chestLight" cx="0.5" cy="0.34" r="0.62">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hemShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5b21b6" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#4c1d95" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#2e1065" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#3b1a8f" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#6d28d9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeR" x1="1" y1="0" x2="0" y2="0.4">
+      <stop offset="0%" stop-color="#3b1a8f" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#6d28d9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="collarGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#efe6ff"/>
+      <stop offset="100%" stop-color="#c9b2f3"/>
+    </linearGradient>
+    <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#d9c8ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="glassPane2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ede4ff" stop-opacity="0.66"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.42"/>
+    </linearGradient>
+    <radialGradient id="glassOrb" cx="0.36" cy="0.3" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="28%" stop-color="#e9dfff" stop-opacity="0.82"/>
+      <stop offset="58%" stop-color="#a78bfa" stop-opacity="0.72"/>
+      <stop offset="86%" stop-color="#6d28d9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2e1065" stop-opacity="0.92"/>
+    </radialGradient>
+    <radialGradient id="glassOrbSmall" cx="0.4" cy="0.32" r="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94"/>
+      <stop offset="40%" stop-color="#ede4ff" stop-opacity="0.66"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.7"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1="0.2" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.82"/>
+      <stop offset="65%" stop-color="#c4b5fd" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <filter id="blur42" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="blur20" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="blur9" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="shirtShadow" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="42" stdDeviation="38" flood-color="#2e1065" flood-opacity="0.55"/>
+    </filter>
+    <filter id="innerBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <filter id="fabricGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0.55 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <path id="teeSilhouette" d="M 500 262
+      C 446 262 414 278 382 294
+      C 344 312 316 324 292 340
+      L 126 468
+      C 102 488 104 520 121 560
+      L 186 644
+      L 330 560
+      L 318 1084
+      C 384 1118 616 1118 682 1084
+      L 670 560
+      L 814 644
+      L 879 560
+      C 896 520 898 488 874 468
+      L 708 340
+      C 684 324 656 312 618 294
+      C 586 278 554 262 500 262 Z"/>
+    <clipPath id="teeClip">
+      <use href="#teeSilhouette"/>
+    </clipPath>
+    <clipPath id="printClip">
+      <rect x="356" y="474" width="288" height="356" rx="34" transform="rotate(-3 500 652)"/>
+    </clipPath>
+  </defs>
+
+  <!-- Shadow under shirt -->
+  <g filter="url(#shirtShadow)" opacity="0.9">
+    <use href="#teeSilhouette" fill="#3b1a8f"/>
+  </g>
+
+  <!-- Shirt base -->
+  <use href="#teeSilhouette" fill="url(#fabricBase)"/>
+
+  <!-- Shading and folds clipped inside shirt -->
+  <g clip-path="url(#teeClip)">
+    <!-- center chest light -->
+    <ellipse cx="500" cy="470" rx="300" ry="330" fill="url(#chestLight)"/>
+
+    <!-- side / sleeve tonal shading -->
+    <path d="M 120 460 L 340 320 L 340 720 L 160 680 Z" fill="url(#sleeveShadeL)" filter="url(#blur20)"/>
+    <path d="M 880 460 L 660 320 L 660 720 L 840 680 Z" fill="url(#sleeveShadeR)" filter="url(#blur20)"/>
+
+    <!-- left body edge shadow -->
+    <path d="M 300 520 C 312 640 300 900 330 1100 L 250 1100 L 250 500 Z" fill="#4c1d95" opacity="0.32" filter="url(#blur20)"/>
+    <!-- right body edge shadow -->
+    <path d="M 700 520 C 688 640 700 900 670 1100 L 750 1100 L 750 500 Z" fill="#4c1d95" opacity="0.36" filter="url(#blur20)"/>
+
+    <!-- underarm drape creases -->
+    <path d="M 330 562 C 360 640 352 760 344 900" fill="none" stroke="#6d28d9" stroke-width="26" stroke-linecap="round" opacity="0.22" filter="url(#blur9)"/>
+    <path d="M 670 562 C 640 640 648 760 656 900" fill="none" stroke="#6d28d9" stroke-width="30" stroke-linecap="round" opacity="0.24" filter="url(#blur9)"/>
+    <path d="M 372 590 C 410 650 418 720 412 790" fill="none" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" opacity="0.16" filter="url(#blur9)"/>
+    <path d="M 628 590 C 590 650 582 720 588 790" fill="none" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" opacity="0.18" filter="url(#blur9)"/>
+
+    <!-- sleeve folds -->
+    <path d="M 165 500 C 210 520 250 556 285 590" fill="none" stroke="#6d28d9" stroke-width="18" stroke-linecap="round" opacity="0.25" filter="url(#blur9)"/>
+    <path d="M 150 576 C 205 574 252 562 300 548" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.55" filter="url(#blur4)"/>
+    <path d="M 835 500 C 790 520 750 556 715 590" fill="none" stroke="#6d28d9" stroke-width="18" stroke-linecap="round" opacity="0.28" filter="url(#blur9)"/>
+    <path d="M 850 576 C 795 574 748 562 700 548" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.5" filter="url(#blur4)"/>
+
+    <!-- soft fold highlights down torso -->
+    <path d="M 430 770 C 446 860 452 960 448 1070" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" opacity="0.5" filter="url(#blur9)"/>
+    <path d="M 566 790 C 554 880 552 970 558 1070" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.42" filter="url(#blur9)"/>
+    <path d="M 500 840 C 500 930 502 1000 504 1080" fill="none" stroke="#7c3aed" stroke-width="26" stroke-linecap="round" opacity="0.14" filter="url(#blur20)"/>
+
+    <!-- bottom hem shading -->
+    <rect x="300" y="1000" width="400" height="130" fill="url(#hemShade)"/>
+    <!-- hem stitch lines -->
+    <path d="M 330 1068 C 420 1096 580 1096 670 1068" fill="none" stroke="#8b5cf6" stroke-width="2.5" opacity="0.5"/>
+    <path d="M 330 1078 C 420 1106 580 1106 670 1078" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+
+    <!-- subtle diagonal drape from shoulders -->
+    <path d="M 390 320 C 360 430 352 500 360 560" fill="none" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" opacity="0.16" filter="url(#blur9)"/>
+    <path d="M 610 320 C 640 430 648 500 640 560" fill="none" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" opacity="0.18" filter="url(#blur9)"/>
+
+    <!-- fabric grain -->
+    <rect x="100" y="250" width="800" height="900" filter="url(#fabricGrain)" opacity="0.14"/>
+
+    <!-- ─── FRONT PRINT: frosted glass & blur artwork ─── -->
+    <g transform="rotate(-3 500 652)">
+      <!-- soft ambient ink glow behind print -->
+      <ellipse cx="500" cy="650" rx="150" ry="180" fill="#7c3aed" opacity="0.3" filter="url(#blur20)"/>
+
+      <!-- floating frosted pane backdrop -->
+      <rect x="356" y="474" width="288" height="356" rx="34" fill="#4c1d95" opacity="0.28" filter="url(#blur9)" transform="translate(4 10)"/>
+      <rect x="356" y="474" width="288" height="356" rx="34" fill="url(#glassPane)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.5"/>
+
+      <g clip-path="url(#printClip)">
+        <!-- blurred color clouds inside glass -->
+        <ellipse cx="410" cy="540" rx="100" ry="120" fill="#a78bfa" opacity="0.75" filter="url(#blur42)"/>
+        <ellipse cx="590" cy="720" rx="120" ry="140" fill="#6d28d9" opacity="0.7" filter="url(#blur42)"/>
+        <ellipse cx="530" cy="520" rx="100" ry="90" fill="#ede4ff" opacity="0.85" filter="url(#blur42)"/>
+        <ellipse cx="420" cy="760" rx="110" ry="100" fill="#c4b5fd" opacity="0.75" filter="url(#blur42)"/>
+
+        <!-- second overlapping glass sheet -->
+        <rect x="430" y="420" width="210" height="320" rx="40" fill="url(#glassPane2)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" filter="url(#innerBlur)" transform="rotate(14 535 580)"/>
+        <rect x="438" y="430" width="194" height="300" rx="36" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" transform="rotate(14 535 580)"/>
+
+        <!-- liquid glass orb -->
+        <circle cx="500" cy="690" r="86" fill="url(#glassOrb)"/>
+        <circle cx="500" cy="690" r="86" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2.5"/>
+        <ellipse cx="470" cy="652" rx="42" ry="26" fill="#ffffff" opacity="0.72" filter="url(#blur4)" transform="rotate(-28 470 652)"/>
+        <path d="M 428 706 C 440 752 486 776 530 764" fill="none" stroke="#ede4ff" stroke-width="7" stroke-linecap="round" opacity="0.6" filter="url(#blur4)"/>
+
+        <!-- smaller glass bubble -->
+        <circle cx="590" cy="560" r="42" fill="url(#glassOrbSmall)"/>
+        <circle cx="590" cy="560" r="42" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2"/>
+        <ellipse cx="576" cy="544" rx="18" ry="11" fill="#ffffff" opacity="0.8" filter="url(#blur4)" transform="rotate(-30 576 544)"/>
+
+        <!-- frosted ribbon sweeping across -->
+        <path d="M 340 780 C 420 730 500 760 570 710 C 610 682 640 640 660 590" fill="none" stroke="url(#ribbon)" stroke-width="46" stroke-linecap="round" opacity="0.8" filter="url(#blur9)"/>
+        <path d="M 350 780 C 424 734 500 762 568 714 C 606 688 636 648 654 600" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- frosted pill / bar -->
+        <rect x="386" y="806" width="196" height="34" rx="17" fill="#ffffff" opacity="0.5" filter="url(#blur4)"/>
+        <rect x="386" y="806" width="196" height="34" rx="17" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2"/>
+
+        <!-- tiny glass dots -->
+        <circle cx="408" cy="640" r="12" fill="#ffffff" opacity="0.8"/>
+        <circle cx="620" cy="754" r="9" fill="#e9dfff" opacity="0.75"/>
+        <circle cx="556" cy="476" r="7" fill="#ffffff" opacity="0.7"/>
+
+        <!-- specular sheen streaks across pane -->
+        <path d="M 380 560 L 470 474 L 520 474 L 380 640 Z" fill="#ffffff" opacity="0.3" filter="url(#blur4)"/>
+        <path d="M 392 790 L 640 520 L 646 566 L 406 814 Z" fill="#ffffff" opacity="0.14" filter="url(#blur4)"/>
+      </g>
+
+      <!-- rim highlight on pane -->
+      <rect x="356" y="474" width="288" height="356" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"/>
+      <path d="M 380 496 C 420 482 500 478 560 480" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    </g>
+
+    <!-- soft cast shadow of print onto fabric -->
+    <rect x="360" y="500" width="288" height="356" rx="34" fill="#4c1d95" opacity="0.14" filter="url(#blur9)" transform="rotate(-3 500 652)"/>
+  </g>
+
+  <!-- Collar band -->
+  <path d="M 382 294 C 432 368 568 368 618 294" fill="none" stroke="url(#collarGrad)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 400 292 C 444 350 556 350 600 292" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M 392 306 C 440 374 560 374 608 306" fill="none" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- collar rib lines -->
+  <g stroke="#8b5cf6" stroke-opacity="0.24" stroke-width="1.6" fill="none">
+    <path d="M 420 304 L 426 330"/><path d="M 444 316 L 448 342"/><path d="M 470 324 L 472 352"/>
+    <path d="M 500 328 L 500 358"/><path d="M 530 324 L 528 352"/><path d="M 556 316 L 552 342"/>
+    <path d="M 580 304 L 574 330"/>
+  </g>
+
+  <!-- shoulder seam highlights -->
+  <path d="M 382 296 C 348 312 318 326 294 342" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 618 296 C 652 312 682 326 706 342" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- sleeve hem stitches -->
+  <path d="M 135 618 L 190 604" fill="none" stroke="#8b5cf6" stroke-width="2.5" opacity="0.45"/>
+  <path d="M 191 620 L 186 642" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  <path d="M 865 618 L 810 604" fill="none" stroke="#8b5cf6" stroke-width="2.5" opacity="0.45"/>
+  <path d="M 809 620 L 814 642" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+
+  <!-- subtle outer glow rim on left shoulder -->
+  <path d="M 388 296 C 352 312 320 328 296 344 L 136 468" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" filter="url(#blur4)"/>
+  <path d="M 612 296 C 648 312 680 328 704 344 L 864 468" fill="none" stroke="#e9dfff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" filter="url(#blur4)"/>
+</svg>
