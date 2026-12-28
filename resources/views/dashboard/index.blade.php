@@ -237,13 +237,13 @@
     <div class="dashboard-aside space-y-5">
 
         @if($user->isOwner() && $bebanCabang->isNotEmpty())
-            <div class="rounded-2xl border px-5 py-4" style="background:var(--color-surface-base); border-color:var(--color-border)">
+            <div class="dashboard-branch-card rounded-2xl border px-5 py-4" style="background:var(--color-surface-base); border-color:var(--color-border)">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">Kontribusi cabang</h3>
                     <a href="{{ route('laporan.index') }}" class="text-sm font-semibold" style="color:var(--color-text-brand)">Laporan &rsaquo;</a>
                 </div>
                 @php $maxOmzet = max(1, $bebanCabang->max('pesanan_sum_total_harga') ?? 1); @endphp
-                <div class="space-y-3.5">
+                <div class="dashboard-branch-list space-y-3.5">
                     @foreach($bebanCabang as $cb)
                         @php $omzet = (int)($cb->pesanan_sum_total_harga ?? 0); @endphp
                         <div>

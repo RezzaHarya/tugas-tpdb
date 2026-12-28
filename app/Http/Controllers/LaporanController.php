@@ -74,6 +74,25 @@ class LaporanController extends Controller
             'estimasi_laba' => (int) $agg->total_omzet - (int) $totalPengeluaran,
         ];
 
+        $monthlyOmzetRows = Pesanan::query()
+            ->whereYear('tanggal_pesan', $tahun)
+            ->when($cabangId, fn ($query) => $query->where('id_cabang', $cabangId))
+            ->get(['tanggal_pesan', 'total_harga'])
+            ->groupBy(fn ($order) => (int) $order->tanggal_pesan->format('n'))
+            ->map(fn ($orders) => (int) $orders->sum('total_harga'));
+        $omzetTahunan = collect(range(1, 12))->map(fn ($month) => (int) ($monthlyOmzetRows[$month] ?? 0));
+        $bulanSebelumnya = \Carbon\Carbon::create($tahun, $bulan, 1)->subMonth();
+        $omzetBulanSebelumnya = (int) Pesanan::query()
+            ->whereMonth('tanggal_pesan', $bulanSebelumnya->month)
+            ->whereYear('tanggal_pesan', $bulanSebelumnya->year)
+            ->when($cabangId, fn ($query) => $query->where('id_cabang', $cabangId))
+            ->sum('total_harga');
+        $omzetBulanTerpilih = (int) ($omzetTahunan[$bulan - 1] ?? 0);
+        $perubahanOmzet = $omzetBulanTerpilih - $omzetBulanSebelumnya;
+        $persenPerubahanOmzet = $omzetBulanSebelumnya > 0
+            ? (int) round(($perubahanOmzet / $omzetBulanSebelumnya) * 100)
+            : null;
+
         $pesananList = $paginate
             ? $baseQuery->orderByDesc('tanggal_pesan')->paginate(25)->withQueryString()
             : $baseQuery->orderByDesc('tanggal_pesan')->get();
@@ -89,7 +108,12 @@ class LaporanController extends Controller
             'cabangId',
             'selectedCabang',
             'cabangs',
-            'isOwner'
+            'isOwner',
+            'omzetTahunan',
+            'omzetBulanTerpilih',
+            'omzetBulanSebelumnya',
+            'perubahanOmzet',
+            'persenPerubahanOmzet'
         );
     }
 }

@@ -17,7 +17,7 @@
     </div>
 
     {{-- ═══ Catatan keamanan dokumen (tanpa nominal harga) ═══ --}}
-    <div class="bg-accent-50/60 border border-accent-100 rounded-2xl px-4 py-3 text-[12.5px] text-accent-700 animate-slide-up stagger-1">
+    <div class="wop-security-note rounded-2xl px-4 py-3 text-[12.5px] animate-slide-up stagger-1">
         <span class="font-semibold">Keamanan dokumen WOP:</span>
         Work order hanya memuat spesifikasi teknis produksi — bahan, ukuran, jenis sablon, titik sablon, dan deadline —
         <span class="font-semibold">tanpa nominal harga, HPP, atau margin</span>.
@@ -85,7 +85,7 @@
                         <th class="px-5 py-3.5 text-right text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
+                <tbody class="wop-table-body">
                     @forelse($pesananList as $p)
                         @php
                             $nomorWop = str_replace('ORD-', 'WOP-', $p->nomor_pesanan);

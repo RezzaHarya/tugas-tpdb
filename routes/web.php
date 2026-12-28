@@ -37,6 +37,7 @@ Route::middleware(['auth', 'role:Owner,Admin'])->group(function () {
     Route::get('/auth/google/link', [GoogleAuthController::class, 'redirectForLink'])->name('profile.google.link');
     Route::delete('/profil/google', [ProfileController::class, 'unlinkGoogle'])->name('profile.google.unlink');
 
+    Route::patch('/profil', [AkunController::class, 'updateProfile'])->name('profile.update');
     Route::get('/notifikasi/riwayat', [\App\Http\Controllers\NotificationHistoryController::class, 'index'])->name('notifications.index');
     Route::post('/notifikasi/baca-semua', [\App\Http\Controllers\NotificationHistoryController::class, 'readAll'])->name('notifications.read-all');
     Route::post('/notifikasi/{id}/baca', [\App\Http\Controllers\NotificationHistoryController::class, 'read'])->whereNumber('id')->name('notifications.read');

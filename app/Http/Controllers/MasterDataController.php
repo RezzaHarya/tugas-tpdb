@@ -40,7 +40,15 @@ class MasterDataController extends Controller
 
         $potongans = PotonganMember::orderBy('batas_min_nilai_pesanan')->get();
 
-        return view('master.index', compact('tab', 'q', 'bahans', 'riwayatHarga', 'ukurans', 'sablons', 'potongans'));
+        $masterCounts = [
+            'Bahan' => Bahan::count(),
+            'Ukuran' => Ukuran::count(),
+            'Jenis sablon' => JenisSablon::count(),
+            'Aturan diskon' => PotonganMember::count(),
+        ];
+        $tarifSablonChart = $sablons->take(5)->values();
+
+        return view('master.index', compact('tab', 'q', 'bahans', 'riwayatHarga', 'ukurans', 'sablons', 'potongans', 'masterCounts', 'tarifSablonChart'));
     }
 
     public function storeBahan(Request $request): RedirectResponse

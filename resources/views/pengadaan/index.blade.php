@@ -140,7 +140,7 @@
                             </td>
                             <td class="px-5 py-4 font-mono tabular-nums text-[12px] text-gray-500">{{ $po->tanggal_pengadaan->format('d M Y') }}</td>
                             <td class="px-5 py-4">
-                                <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full {{ $poWarna[0] }} {{ $poWarna[1] }} text-[11px] font-semibold">
+                                <span class="inline-flex items-center gap-1.5 min-h-6 px-2.5 py-1 rounded-full whitespace-nowrap leading-none {{ $poWarna[0] }} {{ $poWarna[1] }} text-[10px] font-semibold">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $poWarna[2] }}"></span>{{ $po->status_pengadaan }}
                                 </span>
                             </td>

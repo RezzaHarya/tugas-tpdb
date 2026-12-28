@@ -12,18 +12,21 @@
             if (localStorage.getItem('pc_sidebar_collapsed') === '1') {
                 document.documentElement.classList.add('sb-collapsed');
             }
+            const theme = localStorage.getItem('pc_theme') || 'system';
+            document.documentElement.dataset.theme = theme;
         } catch (_) { /* Storage may be unavailable in private browsing. */ }
     </script>
     <style>
         #app-sidebar { touch-action: pan-y; }
-        #app-sidebar .sb-brand-wrap { min-height: 70px; border-bottom: 1px solid #ffffff18; }
-        #app-sidebar .sb-brand-logo { flex: 1; color: white; }
+        #app-sidebar .sb-brand-wrap { min-height: 70px; border-bottom: 1px solid var(--color-border); }
+        #app-sidebar .sb-brand-logo { flex: 1; color: var(--color-sidebar-brand-text); }
         #app-sidebar .sb-mark { width: 36px; height: 36px; flex: 0 0 36px; }
         #app-sidebar .sb-brand-name, #app-sidebar .sb-brand-subtitle { display: block; white-space: nowrap; }
         #app-sidebar .sb-brand-name { font-size: 17px; font-weight: 700; line-height: 1.25; }
         #app-sidebar .sb-brand-subtitle { font-size: 11px; color: var(--color-sidebar-muted); margin-top: 2px; }
         #sidebar-collapse-toggle { flex: 0 0 32px; }
-        #sidebar-collapse-toggle:hover { background: #ffffff18; }
+        #sidebar-collapse-toggle:hover { background: var(--color-sidebar-hover); }
+        #app-sidebar .sb-nav-link:hover { background: var(--color-sidebar-hover) !important; }
         /* Sidebar collapsed (icon-only rail) on desktop — applied on <html> before paint to prevent flicker */
         @media (min-width: 1024px) {
             #app-sidebar {
@@ -82,7 +85,7 @@
     </style>
 </head>
 @php $authUser = auth()->user(); @endphp
-<body class="h-full font-sans antialiased" style="background:var(--color-canvas); color:var(--color-text-primary)">
+<body class="h-full overflow-hidden font-sans antialiased" style="background:var(--color-canvas); color:var(--color-text-primary)">
 
 {{-- Toast Notification --}}
 @if(session('success') || session('error'))
@@ -96,7 +99,7 @@
     <script>setTimeout(() => document.getElementById('pc-toast')?.remove(), 4500)</script>
 @endif
 
-<div class="flex h-full">
+<div class="flex h-screen min-h-0 overflow-hidden" style="height:100vh; height:100dvh; min-height:0">
 
     {{-- Mobile Backdrop --}}
     <div id="sidebar-backdrop" onclick="closeSidebar()"
@@ -104,8 +107,8 @@
 
     {{-- Sidebar with a compact desktop mode --}}
     <aside id="app-sidebar"
-           class="fixed lg:static inset-y-0 left-0 z-40 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:transition-none shrink-0"
-           style="width:280px; min-width:280px; background:var(--color-sidebar-bg)">
+           class="fixed lg:static inset-y-0 left-0 z-40 flex h-screen flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 lg:transition-none shrink-0"
+           style="height:100vh; height:100dvh; width:280px; min-width:280px; background:var(--color-sidebar-bg)">
 
         <div class="sb-brand-wrap flex items-center justify-between gap-2 px-3 shrink-0">
             <a class="sb-brand-logo flex items-center gap-2.5 min-w-0" href="{{ route('home') }}" aria-label="PrintCraft, beranda">
@@ -117,7 +120,7 @@
             </a>
             <button type="button" id="sidebar-collapse-toggle" onclick="toggleSidebarCollapse()" title="Sembunyikan / tampilkan sidebar" aria-controls="app-sidebar" aria-expanded="true"
                     aria-label="Sembunyikan atau tampilkan sidebar"
-                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center hover:bg-white/10 shrink-0 cursor-pointer"
+                    class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 cursor-pointer"
                     style="color:var(--color-sidebar-text)">
                 {{-- Panel-left-close icon (when expanded) --}}
                 <svg class="sb-icon-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -155,8 +158,8 @@
                 @php $active = request()->routeIs($item['match']); @endphp
                 <a href="{{ route($item['route']) }}" data-sidebar-label="{{ $item['label'] }}" aria-label="{{ $item['label'] }}" @if($active) aria-current="page" @endif
                    class="sb-nav-link flex items-center gap-3 px-3 rounded-xl text-sm {{ $active ? 'font-semibold' : 'font-medium' }}"
-                   style="color:{{ $active ? '#ffffff' : 'var(--color-sidebar-text)' }}; background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};">
-                    <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                   style="color:{{ $active ? 'var(--color-sidebar-active-text)' : 'var(--color-sidebar-text)' }}; background:{{ $active ? 'var(--color-sidebar-active)' : 'transparent' }};">
+                    <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ $active ? 'var(--color-sidebar-active-icon)' : 'currentColor' }}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="{{ $item['icon'] }}"/>
                     </svg>
                     <span class="sb-text">{{ $item['label'] }}</span>
@@ -191,7 +194,7 @@
     </aside>
 
     {{-- Main Shell --}}
-    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+    <div class="flex-1 flex flex-col min-w-0 min-h-0 h-screen overflow-hidden" style="height:100vh; height:100dvh">
 
         {{-- Topbar (64px) --}}
         <header class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 border-b shrink-0"
@@ -220,7 +223,7 @@
                 </button>
             </div>
 
-            {{-- Right: Real-time Clock + Notifications + "+ Baru" --}}
+            {{-- Right: Clock, notifications, preferences, profile, and quick actions --}}
             <div class="flex items-center gap-2.5 shrink-0">
                 <div class="hidden md:flex items-center gap-2 h-8 px-3 rounded-full border text-[12px]"
                      style="background:var(--color-surface-subtle); border-color:var(--color-border); color:var(--color-text-secondary)">
@@ -269,6 +272,41 @@
                     </div>
                 </div>
 
+                {{-- Settings menu: explicit theme choices --}}
+                <div class="relative" id="settings-menu-wrap">
+                    <button type="button" onclick="toggleSettingsMenu()" title="Pengaturan tampilan" aria-label="Pengaturan tampilan" aria-expanded="false"
+                            class="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-accent-50/50 cursor-pointer"
+                            style="border-color:var(--color-border); color:var(--color-text-secondary)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 01-2.4 2.4l-.1-.1a1.7 1.7 0 00-2.9 1.2v.2a1.7 1.7 0 01-3.4 0v-.2a1.7 1.7 0 00-2.9-1.2l-.1.1a1.7 1.7 0 01-2.4-2.4l.1-.1a1.7 1.7 0 00-1.2-2.9H4a1.7 1.7 0 010-3.4h.2a1.7 1.7 0 001.2-2.9l-.1-.1a1.7 1.7 0 012.4-2.4l.1.1a1.7 1.7 0 002.9-1.2V2a1.7 1.7 0 013.4 0v.2a1.7 1.7 0 002.9 1.2l.1-.1a1.7 1.7 0 012.4 2.4l-.1.1a1.7 1.7 0 001.2 2.9h.2a1.7 1.7 0 010 3.4h-.2a1.7 1.7 0 00-1.2 2.9z"/></svg>
+                    </button>
+                    <div id="settings-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 p-2" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
+                        <p class="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wide" style="color:var(--color-text-muted)">Tema aplikasi</p>
+                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice">Light <span>☀</span></button>
+                        <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="theme-choice">Dark <span>☾</span></button>
+                        <button type="button" data-theme-choice="system" onclick="setAppTheme('system')" class="theme-choice">Sesuai sistem <span>◐</span></button>
+                    </div>
+                </div>
+
+                {{-- Profile + logout menu --}}
+                <div class="relative" id="profile-menu-wrap">
+                    <button type="button" onclick="toggleProfileMenu()" title="Profil dan sesi" aria-label="Profil dan sesi" aria-expanded="false" class="flex items-center gap-2 h-9 pl-1 pr-2 rounded-full border cursor-pointer hover:bg-accent-50/50" style="border-color:var(--color-border)">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold text-white" style="background:var(--color-surface-brand)">{{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}</span>
+                        <span class="hidden xl:block max-w-32 truncate text-[12px] font-semibold" style="color:var(--color-text-primary)">{{ $authUser->nama }}</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-text-muted)"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div id="profile-menu" class="hidden absolute right-0 top-full mt-2 w-64 rounded-xl border shadow-lg z-50 overflow-hidden" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
+                        <div class="px-4 py-3 border-b" style="border-color:var(--color-border)">
+                            <div class="text-[13px] font-semibold" style="color:var(--color-text-primary)">{{ $authUser->nama }}</div>
+                            <div class="mt-0.5 text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? 'Semua cabang' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</div>
+                        </div>
+                        <button type="button" onclick="openProfileModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">Edit profil</button>
+                        @if($authUser->isOwner())
+                            <a href="{{ route('akun.index') }}" class="block px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">Manajemen akun</a>
+                        @endif
+                        <button type="button" onclick="openLogoutModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] font-semibold hover:bg-rose-50" style="color:var(--color-status-danger)">Keluar dari akun</button>
+                    </div>
+                </div>
+
                 {{-- "+ Baru" Dropdown --}}
                 <div class="relative" id="new-menu-wrap">
                     <button type="button" onclick="toggleNewMenu()"
@@ -305,8 +343,8 @@
         </header>
 
         {{-- Content Area --}}
-        <main class="flex-1 overflow-y-auto">
-            <div class="px-6 py-6 max-w-[1400px] mx-auto">
+        <main class="flex-1 min-h-0 overflow-y-auto">
+            <div class="flex min-h-full flex-col w-full px-6 py-6">
                 @if($errors->any())
                     <div class="mb-5 rounded-xl border px-4 py-3 text-[13px] animate-slide-up"
                          style="background:#fef2f2; border-color:#fecaca; color:#991b1b">
@@ -367,6 +405,44 @@
                 </a>
             @endforeach
         </div>
+    </div>
+</div>
+
+{{-- Edit Profil Modal --}}
+<div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4" onclick="if(event.target===this) closeProfileModal()">
+    <div class="w-full max-w-lg rounded-3xl p-6 shadow-2xl animate-slide-up" style="background:var(--color-surface-base); border:1px solid var(--color-border)">
+        <div class="mb-5">
+            <h3 class="font-bold text-[16px]" style="color:var(--color-text-primary)">Edit profil</h3>
+            <p class="mt-1 text-[12px]" style="color:var(--color-text-muted)">Perbarui nama, username, dan email akun Anda.</p>
+        </div>
+        <form action="{{ route('profile.update') }}" method="POST" class="space-y-4">
+            @csrf
+            @method('PATCH')
+            <div>
+                <label for="profile-name" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">Nama lengkap</label>
+                <input id="profile-name" name="nama" type="text" required maxlength="100" value="{{ old('nama', $authUser->nama) }}" class="profile-input">
+                @error('nama', 'profile')<p class="mt-1 text-[11px] text-rose-600">{{ $message }}</p>@enderror
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="profile-username" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">Username</label>
+                    <input id="profile-username" name="username" type="text" required minlength="4" maxlength="30" pattern="[a-z0-9]+" value="{{ old('username', $authUser->username) }}" class="profile-input">
+                    @error('username', 'profile')<p class="mt-1 text-[11px] text-rose-600">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="profile-email" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">Email</label>
+                    <input id="profile-email" name="email" type="email" required maxlength="100" value="{{ old('email', $authUser->email) }}" class="profile-input">
+                    @error('email', 'profile')<p class="mt-1 text-[11px] text-rose-600">{{ $message }}</p>@enderror
+                </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t pt-4" style="border-color:var(--color-border)">
+                <span class="text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? 'Semua cabang' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</span>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeProfileModal()" class="h-9 px-4 rounded-full border text-[12px] font-semibold" style="border-color:var(--color-border-strong); color:var(--color-text-secondary)">Batal</button>
+                    <button type="submit" class="h-9 px-5 rounded-full text-white text-[12px] font-semibold" style="background:var(--color-surface-brand)">Simpan</button>
+                </div>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -504,26 +580,69 @@ window.addEventListener('resize', hideSidebarHint);
 
 function openLogoutModal() { const m=document.getElementById('logout-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
 function closeLogoutModal(){ const m=document.getElementById('logout-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function openProfileModal() { const m=document.getElementById('profile-modal'); m.classList.remove('hidden'); m.classList.add('flex'); setTimeout(() => document.getElementById('profile-name')?.focus(), 20); }
+function closeProfileModal() { const m=document.getElementById('profile-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+function closeTopMenus() {
+    ['notif-menu', 'new-menu', 'settings-menu', 'profile-menu'].forEach((id) => document.getElementById(id)?.classList.add('hidden'));
+    document.querySelector('#settings-menu-wrap button')?.setAttribute('aria-expanded', 'false');
+    document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'false');
+}
+function setAppTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('pc_theme', theme); } catch (_) {}
+    document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+        button.classList.toggle('is-selected', button.dataset.themeChoice === theme);
+    });
+}
+function cycleAppTheme() {
+    const modes = ['system', 'light', 'dark'];
+    const current = document.documentElement.dataset.theme || 'system';
+    setAppTheme(modes[(modes.indexOf(current) + 1) % modes.length]);
+}
+function toggleSettingsMenu() {
+    const menu = document.getElementById('settings-menu');
+    const opening = menu.classList.contains('hidden');
+    closeTopMenus();
+    if (opening) {
+        menu.classList.remove('hidden');
+        document.querySelector('#settings-menu-wrap button')?.setAttribute('aria-expanded', 'true');
+    }
+}
+function toggleProfileMenu() {
+    const menu = document.getElementById('profile-menu');
+    const opening = menu.classList.contains('hidden');
+    closeTopMenus();
+    if (opening) {
+        menu.classList.remove('hidden');
+        document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'true');
+    }
+}
+document.querySelectorAll('[data-theme-choice]').forEach((button) => button.classList.toggle('is-selected', button.dataset.themeChoice === (document.documentElement.dataset.theme || 'system')));
+@if($errors->getBag('profile')->any())
+openProfileModal();
+@endif
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('#settings-menu-wrap, #profile-menu-wrap, #notif-menu-wrap, #new-menu-wrap')) closeTopMenus();
+});
 
 function toggleNewMenu() {
     const m = document.getElementById('new-menu');
-    document.getElementById('notif-menu')?.classList.add('hidden');
-    m.classList.toggle('hidden');
-    if (!m.classList.contains('hidden')) {
+    const opening = m.classList.contains('hidden');
+    closeTopMenus();
+    if (opening) {
+        m.classList.remove('hidden');
         window.motionReveal?.(m);
-        const close = (e) => { if (!document.getElementById('new-menu-wrap').contains(e.target)) { m.classList.add('hidden'); document.removeEventListener('click', close); } };
-        setTimeout(() => document.addEventListener('click', close), 0);
     }
 }
 
 function toggleNotifMenu() {
     const m = document.getElementById('notif-menu');
-    document.getElementById('new-menu')?.classList.add('hidden');
-    m.classList.toggle('hidden');
-    if (!m.classList.contains('hidden')) {
+    const opening = m.classList.contains('hidden');
+    closeTopMenus();
+    if (opening) {
+        m.classList.remove('hidden');
         window.motionReveal?.(m);
-        const close = (e) => { if (!document.getElementById('notif-menu-wrap').contains(e.target)) { m.classList.add('hidden'); document.removeEventListener('click', close); } };
-        setTimeout(() => document.addEventListener('click', close), 0);
     }
 }
 

@@ -21,6 +21,55 @@
     </div>
 </div>
 
+@php
+    $masterChartColors = ['#e5253b', '#2563eb', '#f59e0b', '#16a34a'];
+    $masterChartTotal = array_sum($masterCounts);
+    $masterChartStart = 0;
+    $masterChartColorIndex = 0;
+    $masterChartSlices = [];
+    foreach ($masterCounts as $label => $count) {
+        $end = $masterChartTotal > 0 ? $masterChartStart + ((int) $count / $masterChartTotal * 360) : $masterChartStart;
+        if ($end > $masterChartStart) $masterChartSlices[] = $masterChartColors[$masterChartColorIndex] . ' ' . $masterChartStart . 'deg ' . $end . 'deg';
+        $masterChartStart = $end;
+        $masterChartColorIndex++;
+    }
+    $masterPieBackground = $masterChartSlices ? 'conic-gradient(' . implode(', ', $masterChartSlices) . ')' : '#e5e7eb';
+    $maxTarifSablon = max(1, (int) $tarifSablonChart->max('tarif'));
+@endphp
+<div class="analytics-panel-grid mb-5">
+    <section class="analytics-panel-card" aria-labelledby="master-mix-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="master-mix-title">Komposisi master data</h2><p>Jumlah data di setiap kelompok komponen</p></div>
+            <span class="analytics-total">{{ number_format($masterChartTotal) }} data</span>
+        </div>
+        <div class="analytics-chart-content">
+            <div class="analytics-pie" role="img" aria-label="Komposisi master data: {{ collect($masterCounts)->map(fn ($value, $label) => $label . ' ' . $value)->implode(', ') }}"
+                 style="background:{{ $masterPieBackground }}"><div><strong>{{ number_format($masterChartTotal) }}</strong><span>komponen</span></div></div>
+            <ul class="analytics-legend">
+                @foreach($masterCounts as $label => $count)
+                    <li><i style="background:{{ $masterChartColors[$loop->index] }}"></i><span>{{ $label }}</span><strong>{{ $count }}</strong></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+    <section class="analytics-panel-card" aria-labelledby="master-tarif-title">
+        <div class="analytics-panel-heading">
+            <div><h2 id="master-tarif-title">Tarif jenis sablon</h2><p>Perbandingan tarif pada master komponen</p></div>
+            <a href="{{ route('kalkulator.index') }}" class="analytics-total">Buka kalkulator ↗</a>
+        </div>
+        <div class="analytics-horizontal-bars">
+            @forelse($tarifSablonChart as $sablon)
+                <div class="analytics-horizontal-row">
+                    <div><span>{{ $sablon->nama_sablon }}</span><strong>Rp {{ number_format($sablon->tarif, 0, ',', '.') }}</strong></div>
+                    <div class="analytics-horizontal-track"><i style="width:{{ round($sablon->tarif / $maxTarifSablon * 100) }}%; background:#e5253b"></i></div>
+                </div>
+            @empty
+                <p class="analytics-empty">Belum ada data tarif sablon.</p>
+            @endforelse
+        </div>
+    </section>
+</div>
+
 @if($tab === 'bahan')
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-2xl border border-black/[0.06] overflow-hidden shadow-sm animate-slide-up">

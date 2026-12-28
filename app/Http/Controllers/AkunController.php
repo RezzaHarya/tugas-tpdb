@@ -94,6 +94,27 @@ class AkunController extends Controller
         return redirect()->route('akun.index')->with('success', 'Data akun berhasil diubah.');
     }
 
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $akun = $request->user();
+        $validated = $request->validateWithBag('profile', [
+            'nama' => ['required', 'string', 'max:100', 'regex:/^[\pL\s\.\-\']+$/u'],
+            'email' => ['required', 'email', 'max:100', Rule::unique('akun', 'email')->ignore($akun->id_akun, 'id_akun')],
+            'username' => ['required', 'string', 'min:4', 'max:30', 'regex:/^[a-z0-9]+$/', Rule::unique('akun', 'username')->ignore($akun->id_akun, 'id_akun')],
+        ], [
+            'nama.regex' => 'Nama lengkap hanya boleh berisi huruf.',
+            'username.regex' => 'Username harus huruf kecil dan angka tanpa spasi (4-30 karakter).',
+        ]);
+
+        $akun->update([
+            'nama' => $validated['nama'],
+            'email' => strtolower($validated['email']),
+            'username' => strtolower($validated['username']),
+        ]);
+
+        return back()->with('success', 'Profil berhasil diperbarui.');
+    }
+
     public function resetPassword(Request $request, int $id): RedirectResponse
     {
         $akun = Akun::findOrFail($id);

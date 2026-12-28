@@ -130,6 +130,113 @@
         </div>
     </div>
 
+    {{-- ═══ Visualisasi pembayaran & ringkasan nilai ═══ --}}
+    @php
+        $omzetPeriode = (int) $ringkasan['total_omzet'];
+        $terbayarPeriode = max(0, (int) $ringkasan['total_terbayar']);
+        $piutangPeriode = max(0, (int) $ringkasan['total_piutang']);
+        $persenTerbayar = $omzetPeriode > 0 ? min(100, (int) round($terbayarPeriode / $omzetPeriode * 100)) : 0;
+        $maxNilaiKeuangan = max(1, $omzetPeriode, $terbayarPeriode, $piutangPeriode, (int) $ringkasan['estimasi_hpp'], (int) $ringkasan['estimasi_laba']);
+    @endphp
+    <div class="report-visual-grid">
+        <section class="report-visual-card" aria-labelledby="report-payment-title">
+            <div class="report-visual-heading">
+                <div>
+                    <h2 id="report-payment-title">Komposisi pembayaran</h2>
+                    <p>Perbandingan pembayaran masuk dan sisa tagihan</p>
+                </div>
+                <span class="report-chart-tag">{{ $persenTerbayar }}% terbayar</span>
+            </div>
+            <div class="report-payment-content">
+                <div class="report-payment-pie" role="img" aria-label="Terbayar Rp {{ number_format($terbayarPeriode, 0, ',', '.') }} dan sisa piutang Rp {{ number_format($piutangPeriode, 0, ',', '.') }}"
+                     style="--paid-share:{{ $persenTerbayar }}%;">
+                    <div><strong>{{ $persenTerbayar }}%</strong><span>terbayar</span></div>
+                </div>
+                <div class="report-payment-legend">
+                    <div>
+                        <span><i class="report-legend-dot is-paid"></i>Terbayar</span>
+                        <strong>Rp {{ number_format($terbayarPeriode, 0, ',', '.') }}</strong>
+                    </div>
+                    <div>
+                        <span><i class="report-legend-dot is-due"></i>Sisa piutang</span>
+                        <strong>Rp {{ number_format($piutangPeriode, 0, ',', '.') }}</strong>
+                    </div>
+                    <p>Total omzet periode ini <b>Rp {{ number_format($omzetPeriode, 0, ',', '.') }}</b></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="report-visual-card" aria-labelledby="report-values-title">
+            <div class="report-visual-heading">
+                <div>
+                    <h2 id="report-values-title">Perbandingan nilai</h2>
+                    <p>Ringkasan finansial periode terpilih</p>
+                </div>
+                <span class="report-chart-tag">{{ $pesananList->total() }} pesanan</span>
+            </div>
+            <div class="report-value-bars">
+                @foreach([
+                    ['label' => 'Omzet', 'value' => $omzetPeriode, 'color' => '#e5253b'],
+                    ['label' => 'Terbayar', 'value' => $terbayarPeriode, 'color' => '#16a34a'],
+                    ['label' => 'Sisa piutang', 'value' => $piutangPeriode, 'color' => '#f59e0b'],
+                    ['label' => 'HPP dasar', 'value' => (int) $ringkasan['estimasi_hpp'], 'color' => '#64748b'],
+                    ['label' => 'Estimasi laba kotor', 'value' => max(0, (int) $ringkasan['estimasi_laba']), 'color' => '#2563eb'],
+                ] as $metric)
+                    <div class="report-value-row">
+                        <div><span>{{ $metric['label'] }}</span><strong>Rp {{ number_format($metric['value'], 0, ',', '.') }}</strong></div>
+                        <div class="report-value-track"><i style="width:{{ min(100, (int) round($metric['value'] / $maxNilaiKeuangan * 100)) }}%; background:{{ $metric['color'] }}"></i></div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    </div>
+
+    {{-- Tren omzet tahunan --}}
+    @php
+        $chartOmzetMax = max(1, (int) $omzetTahunan->max());
+        $omzetPoints = $omzetTahunan->map(fn ($value, $index) => [
+            'x' => 42 + ($index * 82),
+            'y' => 198 - (($value / $chartOmzetMax) * 150),
+            'value' => $value,
+        ]);
+        $omzetLine = $omzetPoints->map(fn ($point) => $point['x'].','.round($point['y'], 1))->implode(' ');
+        $omzetArea = '42,205 '.$omzetLine.' 944,205';
+        $bulanTerpilihLabel = \Carbon\Carbon::create()->month($bulan)->translatedFormat('F');
+    @endphp
+    <section class="report-trend-card" aria-labelledby="report-trend-title">
+        <div class="report-visual-heading">
+            <div>
+                <h2 id="report-trend-title">Tren omzet {{ $tahun }}</h2>
+                <p>Pergerakan omzet tiap bulan · {{ $isOwner && !$cabangId ? 'semua cabang' : 'cabang terpilih' }}</p>
+            </div>
+            <span class="report-chart-tag">{{ $bulanTerpilihLabel }} · Rp {{ number_format($omzetBulanTerpilih, 0, ',', '.') }}</span>
+        </div>
+        <div class="report-trend-summary">
+            <strong>Rp {{ number_format($omzetBulanTerpilih, 0, ',', '.') }}</strong>
+            <span class="{{ $perubahanOmzet >= 0 ? 'is-up' : 'is-down' }}">
+                {{ $perubahanOmzet >= 0 ? '↗' : '↘' }} Rp {{ number_format(abs($perubahanOmzet), 0, ',', '.') }}
+                @if($persenPerubahanOmzet !== null) ({{ $perubahanOmzet >= 0 ? '+' : '' }}{{ $persenPerubahanOmzet }}%) @endif
+                dibanding bulan sebelumnya
+            </span>
+        </div>
+        <div class="report-trend-chart">
+            <svg viewBox="0 0 986 242" role="img" aria-label="Grafik omzet bulanan sepanjang tahun {{ $tahun }}">
+                <defs>
+                    <linearGradient id="omzetTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e5253b" stop-opacity=".22"/><stop offset="100%" stop-color="#e5253b" stop-opacity="0"/></linearGradient>
+                </defs>
+                @foreach([48, 98, 148, 198] as $gridY)
+                    <line x1="42" x2="944" y1="{{ $gridY }}" y2="{{ $gridY }}" stroke="#e7ebf0" stroke-width="1" />
+                @endforeach
+                <polygon points="{{ $omzetArea }}" fill="url(#omzetTrendFill)" />
+                <polyline points="{{ $omzetLine }}" fill="none" stroke="#e5253b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                @foreach($omzetPoints as $index => $point)
+                    <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $bulan ? 6 : 3.5 }}" fill="{{ $index + 1 === $bulan ? '#e5253b' : '#fff' }}" stroke="#e5253b" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: Rp {{ number_format($point['value'], 0, ',', '.') }}</title></circle>
+                    <text x="{{ $point['x'] }}" y="228" text-anchor="middle" class="report-trend-month">{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('M') }}</text>
+                @endforeach
+            </svg>
+        </div>
+    </section>
+
     {{-- ═══ Tabel transaksi ═══ --}}
     <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm overflow-hidden animate-slide-up stagger-3">
         <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
