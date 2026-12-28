@@ -4,10 +4,12 @@ use App\Http\Controllers\AkunController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DaftarMemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\InvoiceWopController;
 use App\Http\Controllers\KalkulatorHargaController;
+use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\PengadaanKaosController;
@@ -16,7 +18,13 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'landing')->name('home');
+Route::get('/', [LandingPageController::class, 'index'])->name('home');
+Route::view('/hasil-produksi', 'galeri')->name('galeri.index');
+
+// Pendaftaran member online tanpa login (PC-003)
+Route::get('/daftar-member', [DaftarMemberController::class, 'create'])->name('member.create');
+Route::post('/daftar-member', [DaftarMemberController::class, 'store'])->name('member.store');
+Route::get('/daftar-member/berhasil', [DaftarMemberController::class, 'berhasil'])->name('member.success');
 
 // Autentikasi Pengguna Internal (PC-001)
 Route::middleware('guest')->group(function () {

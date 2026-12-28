@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" fill="none">
+  <defs>
+    <linearGradient id="bgPolo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3efff"/>
+      <stop offset="100%" stop-color="#fbfaff"/>
+    </linearGradient>
+    <linearGradient id="poloBody" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#5b21b6"/>
+      <stop offset="52%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#371370"/>
+    </linearGradient>
+    <linearGradient id="poloSleeveL" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#5820b0"/>
+      <stop offset="100%" stop-color="#3b1578"/>
+    </linearGradient>
+    <linearGradient id="poloSleeveR" x1="1" y1="0" x2="0" y2="0.8">
+      <stop offset="0%" stop-color="#4f1c9e"/>
+      <stop offset="100%" stop-color="#34116b"/>
+    </linearGradient>
+    <pattern id="piqueKnit" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M4 0 L8 4 L4 8 L0 4 Z" fill="#ffffff" fill-opacity="0.045"/>
+      <circle cx="4" cy="4" r="0.9" fill="#0f172a" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="garmentShadowPolo" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#4c1d95" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bgPolo)"/>
+
+  <g filter="url(#garmentShadowPolo)">
+    <!-- Sleeves with ribbed cuffs -->
+    <path d="M294 226 L136 322 L192 466 L282 422 L284 330 Z" fill="url(#poloSleeveL)"/>
+    <path d="M606 226 L764 322 L708 466 L618 422 L616 330 Z" fill="url(#poloSleeveR)"/>
+    <path d="M182 444 L280 398 L286 424 L192 468 Z" fill="#321066"/>
+    <path d="M718 444 L620 398 L614 424 L708 468 Z" fill="#2d0e5c"/>
+
+    <!-- Polo body -->
+    <path d="M294 226 C340 210 374 202 450 202 C526 202 560 210 606 226 L620 338 L612 874 C554 883 502 885 450 885 C398 885 346 883 288 874 L280 338 Z" fill="url(#poloBody)"/>
+    <path d="M294 226 C340 210 374 202 450 202 C526 202 560 210 606 226 L620 338 L612 874 C554 883 502 885 450 885 C398 885 346 883 288 874 L280 338 Z" fill="url(#piqueKnit)"/>
+
+    <!-- Subtle vertical drape -->
+    <path d="M362 325 C354 490 360 660 352 860" stroke="#ffffff" stroke-opacity="0.06" stroke-width="18" stroke-linecap="round"/>
+    <path d="M542 330 C550 500 546 665 554 858" stroke="#0f172a" stroke-opacity="0.18" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Inner collar stand -->
+    <path d="M372 204 C398 188 502 188 528 204 L512 248 L450 278 L388 248 Z" fill="#2a0d57"/>
+
+    <!-- Placket -->
+    <rect x="431" y="250" width="38" height="148" rx="4" fill="#431887" stroke="#6d28d9" stroke-opacity="0.55" stroke-width="2"/>
+    <line x1="450" y1="252" x2="450" y2="396" stroke="#2a0d57" stroke-opacity="0.5" stroke-width="1.5"/>
+
+    <!-- Two pearl-dark buttons -->
+    <circle cx="450" cy="295" r="7.5" fill="#e9d5ff"/>
+    <circle cx="450" cy="295" r="3" fill="#4c1d95" fill-opacity="0.5"/>
+    <circle cx="450" cy="348" r="7.5" fill="#e9d5ff"/>
+    <circle cx="450" cy="348" r="3" fill="#4c1d95" fill-opacity="0.5"/>
+
+    <!-- Structured polo collar wings -->
+    <path d="M370 204 L436 254 L362 292 L344 228 Z" fill="#6d28d9"/>
+    <path d="M530 204 L464 254 L538 292 L556 228 Z" fill="#5b21b6"/>
+    <path d="M370 204 L436 254 L362 292" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" fill="none"/>
+    <path d="M530 204 L464 254 L538 292" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2" fill="none"/>
+
+    <!-- Bottom hem stitch -->
+    <path d="M290 856 C356 865 544 865 610 856" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  </g>
+</svg>

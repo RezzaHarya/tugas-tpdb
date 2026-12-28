@@ -65,4 +65,17 @@ class DaftarMember extends Customer
             ->orderBy('batas_min_nilai_pesanan')
             ->first();
     }
+
+    public static function ambilDaftarPotonganAktif(): \Illuminate\Database\Eloquent\Collection
+    {
+        $today = now()->toDateString();
+
+        return PotonganMember::where('tanggal_mulai', '<=', $today)
+            ->where(function ($q) use ($today) {
+                $q->whereNull('tanggal_akhir')
+                  ->orWhere('tanggal_akhir', '>=', $today);
+            })
+            ->orderBy('batas_min_nilai_pesanan')
+            ->get();
+    }
 }

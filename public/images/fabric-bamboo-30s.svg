@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" fill="none">
+  <defs>
+    <linearGradient id="bgBam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f0ff"/>
+      <stop offset="100%" stop-color="#fcfbff"/>
+    </linearGradient>
+    <linearGradient id="teeBamBody" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#dcd2f5"/>
+      <stop offset="50%" stop-color="#c9bbea"/>
+      <stop offset="100%" stop-color="#b4a2de"/>
+    </linearGradient>
+    <linearGradient id="teeBamSleeveL" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#d8cdf2"/>
+      <stop offset="100%" stop-color="#b9a8e0"/>
+    </linearGradient>
+    <linearGradient id="teeBamSleeveR" x1="1" y1="0" x2="0" y2="0.8">
+      <stop offset="0%" stop-color="#cfc2ec"/>
+      <stop offset="100%" stop-color="#af9cd9"/>
+    </linearGradient>
+    <linearGradient id="collarBam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e8ac9"/>
+      <stop offset="100%" stop-color="#bfb0e3"/>
+    </linearGradient>
+    <filter id="garmentShadowBam" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#5b21b6" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bgBam)"/>
+
+  <g filter="url(#garmentShadowBam)">
+    <!-- Soft draped sleeves -->
+    <path d="M298 224 L138 326 L194 468 L284 424 L286 332 Z" fill="url(#teeBamSleeveL)"/>
+    <path d="M602 224 L762 326 L706 468 L616 424 L614 332 Z" fill="url(#teeBamSleeveR)"/>
+
+    <!-- Fluid bamboo-cotton body -->
+    <path d="M298 224 C342 208 378 200 450 200 C522 200 558 208 602 224 L618 338 L608 872 C552 882 500 884 450 884 C400 884 348 882 292 872 L282 338 Z" fill="url(#teeBamBody)"/>
+
+    <!-- Silky fluid drape highlights -->
+    <path d="M368 295 C354 460 364 645 352 862" stroke="#ffffff" stroke-opacity="0.28" stroke-width="24" stroke-linecap="round"/>
+    <path d="M475 275 C468 455 478 635 470 868" stroke="#ffffff" stroke-opacity="0.18" stroke-width="32" stroke-linecap="round"/>
+    <path d="M548 320 C560 495 552 665 562 856" stroke="#6d28d9" stroke-opacity="0.12" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Fine smooth collar -->
+    <path d="M370 205 C398 252 502 252 530 205 C504 196 478 194 450 194 C422 194 396 196 370 205 Z" fill="url(#collarBam)"/>
+    <path d="M362 207 C392 264 508 264 538 207" stroke="#e4dcf7" stroke-width="13" stroke-linecap="round" fill="none"/>
+
+    <!-- Neat hem stitching -->
+    <path d="M188 454 L282 410" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+    <path d="M712 454 L618 410" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+    <path d="M294 855 C356 864 544 864 606 855" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+  </g>
+</svg>
