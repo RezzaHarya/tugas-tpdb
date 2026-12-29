@@ -12,7 +12,7 @@
             if (localStorage.getItem('pc_sidebar_collapsed') === '1') {
                 document.documentElement.classList.add('sb-collapsed');
             }
-            const savedTheme = localStorage.getItem('pc_theme');
+            const savedTheme = localStorage.getItem('pc_theme_v2');
             document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
         } catch (_) { /* Storage may be unavailable in private browsing. */ }
     </script>
@@ -592,7 +592,7 @@ function closeTopMenus() {
 function setAppTheme(theme) {
     if (!['light', 'dark', 'system'].includes(theme)) return;
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('pc_theme', theme); } catch (_) {}
+    try { localStorage.setItem('pc_theme_v2', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-choice]').forEach((button) => {
         button.classList.toggle('is-selected', button.dataset.themeChoice === theme);
         button.setAttribute('aria-pressed', button.dataset.themeChoice === theme ? 'true' : 'false');
