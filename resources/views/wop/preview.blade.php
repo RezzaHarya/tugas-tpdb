@@ -38,13 +38,14 @@
             </div>
             <div class="bg-[#F7F8FA] rounded-lg p-4 border border-[#E2E8F0]">
                 <p class="text-xs font-medium text-[#64748B] mb-1.5">Status bahan kaos (PO)</p>
-                @php $po = $pesanan->pengadaanKaos->first(); @endphp
-                @if($po)
-                    <p class="font-mono font-medium text-[#0F172A] tabular-nums">{{ $po->nomor_po }}</p>
-                    <p class="text-xs text-[#475569] mt-0.5">Vendor: {{ $po->pemasok }} ({{ $po->status_pengadaan }})</p>
-                @else
+                @forelse($pesanan->pengadaanKaos as $po)
+                    <div class="{{ $loop->first ? '' : 'mt-2 pt-2 border-t border-[#E2E8F0]' }}">
+                        <p class="font-mono font-medium text-[#0F172A] tabular-nums">{{ $po->nomor_po }} &middot; {{ $po->jumlah }} pcs</p>
+                        <p class="text-xs text-[#475569] mt-0.5">Vendor: {{ $po->pemasok }} ({{ $po->status_pengadaan }})</p>
+                    </div>
+                @empty
                     <p class="text-xs font-medium text-amber-700">Belum ada PO pengadaan kaos tercatat</p>
-                @endif
+                @endforelse
             </div>
         </div>
 

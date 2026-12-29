@@ -61,7 +61,7 @@ class InvoiceWopController extends Controller
         return view('invoice.preview', compact('pesanan', 'invoice'));
     }
 
-    public function downloadInvoicePdf(Request $request, int $idPesanan): Response
+    public function downloadInvoicePdf(Request $request, int $idPesanan): Response|RedirectResponse
     {
         $resolved = $this->resolvePesananAndInvoice($request, $idPesanan);
         if ($resolved instanceof RedirectResponse) {

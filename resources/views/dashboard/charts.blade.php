@@ -253,7 +253,9 @@
                 <h2 id="components-chart-title">Master komponen</h2>
                 <p>Pemakaian bahan dari pesanan</p>
             </div>
-            <a class="chart-link" href="{{ route('master.index') }}" aria-label="Buka master komponen">↗</a>
+            @if(auth()->user()?->isOwner())
+                <a class="chart-link" href="{{ route('master.index') }}" aria-label="Buka master komponen">↗</a>
+            @endif
         </div>
         <div class="component-bars">
             @forelse($penggunaanBahan as $material)

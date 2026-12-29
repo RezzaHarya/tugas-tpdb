@@ -60,6 +60,7 @@
                         <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Alamat workshop</th>
                         <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">No. telepon</th>
                         <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Statistik</th>
+                        <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Status</th>
                         <th class="px-5 py-3"></th>
                     </tr>
                 </thead>
@@ -72,6 +73,17 @@
                             <td class="px-5 py-3.5 text-[12px] text-gray-500">
                                 <span class="font-semibold text-gray-900">{{ $c->akun_count }}</span> staf ·
                                 <span class="font-semibold text-gray-900">{{ $c->pesanan_count }}</span> pesanan
+                            </td>
+                            <td class="px-5 py-3.5">
+                                @if($c->status_aktif)
+                                    <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Aktif
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-gray-100 text-gray-600 text-[11px] font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>Nonaktif
+                                    </span>
+                                @endif
                             </td>
                             <td class="px-5 py-3.5">
                                 <div class="flex items-center gap-1.5">
@@ -130,6 +142,13 @@
                 <button type="button" onclick="clearBranchPin()" class="text-xs text-accent-700 mt-2">Hapus pin</button>
                 <a id="branch-address-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="block text-xs text-accent-700 mt-2">Cari alamat di Google Maps ↗</a>
             </div>
+            <div>
+                <input type="hidden" name="status_aktif" value="0">
+                <label class="inline-flex items-center gap-2 text-[13px] font-semibold text-gray-700 cursor-pointer">
+                    <input id="c-status-aktif" name="status_aktif" type="checkbox" value="1" class="w-4 h-4 rounded border-gray-300 text-[#e5253b] focus:ring-[#e5253b]">
+                    Cabang aktif (dapat dipilih saat membuat pesanan &amp; akun)
+                </label>
+            </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeModal('cabang-modal')"
                         class="h-9 px-4 rounded-full border border-gray-200 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 transition-colors">Batal</button>
@@ -172,6 +191,7 @@
         document.getElementById('c-nama').value = '';
         document.getElementById('c-alamat').value = '';
         document.getElementById('c-telp').value = '';
+        document.getElementById('c-status-aktif').checked = true;
         openModal('cabang-modal');
         window.branchMap?.openPicker(null, null);
     }
@@ -182,6 +202,7 @@
         document.getElementById('c-nama').value = c.nama_cabang;
         document.getElementById('c-alamat').value = c.alamat;
         document.getElementById('c-telp').value = c.no_telp;
+        document.getElementById('c-status-aktif').checked = !!c.status_aktif;
         openModal('cabang-modal');
         window.branchMap?.openPicker(c.latitude, c.longitude);
     }

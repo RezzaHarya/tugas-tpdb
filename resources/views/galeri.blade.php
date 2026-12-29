@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    @vite(['resources/css/landing.css', 'resources/js/app.js'])
+    @vite(['resources/css/landing.css'])
 </head>
 <body class="bg-white text-[var(--color-ink)]">
     @php
@@ -20,7 +20,7 @@
                 'title' => 'Kaos komunitas & seragam',
                 'category' => 'Sablon',
                 'filter' => 'sablon',
-                'img' => asset('images/portfolio-apparel.jpg'),
+                'img' => asset('images/portfolio-apparel.webp'),
                 'alt' => 'Kaos custom hasil produksi sablon Duta Media Digital',
                 'desc' => 'Sablon plastisol dan DTF pada bahan Cotton Combed 24s dan 30s untuk komunitas, angkatan, dan acara.',
             ],
@@ -28,7 +28,7 @@
                 'title' => 'Proses sablon manual & DTF',
                 'category' => 'Sablon',
                 'filter' => 'sablon',
-                'img' => asset('images/portfolio-sablon.jpg'),
+                'img' => asset('images/portfolio-sablon.webp'),
                 'alt' => 'Proses pengerjaan sablon kaos manual di workshop Duta Media Digital',
                 'desc' => 'Pengerjaan screen printing presisi untuk warna solid dan detail tajam hingga area A3.',
             ],
@@ -36,7 +36,7 @@
                 'title' => 'Totebag & merchandise acara',
                 'category' => 'Merchandise',
                 'filter' => 'merchandise',
-                'img' => asset('images/portfolio-merch.jpg'),
+                'img' => asset('images/portfolio-merch.webp'),
                 'alt' => 'Produk merchandise totebag dan label pakaian custom',
                 'desc' => 'Totebag kanvas dan blacu dengan sablon rapi untuk seminar, wisuda, dan cenderamata merek lokal.',
             ],
@@ -44,7 +44,7 @@
                 'title' => 'Konsultasi bahan & produksi',
                 'category' => 'Workshop',
                 'filter' => 'workshop',
-                'img' => asset('images/about-workshop.jpg'),
+                'img' => asset('images/about-workshop.webp'),
                 'alt' => 'Tim Duta Media Digital membantu pelanggan memilih bahan dan desain kaos',
                 'desc' => 'Pemilihan langsung gramasi kain, warna benang, dan sampel sablon di workshop Yogyakarta.',
             ],
@@ -87,7 +87,6 @@
         <div class="container-x">
             <div class="navbar">
                 <a href="{{ route('home') }}" class="nav-brand" aria-label="Kembali ke beranda Duta Media Digital">
-                    <img class="brand-logo" src="{{ asset('images/duta-media-logo.png') }}" alt="Logo Duta Media Digital" width="40" height="40">
                     <span class="nav-brand-name">Duta Media</span>
                 </a>
 
@@ -111,7 +110,7 @@
         </div>
     </header>
 
-    <main class="pt-32 pb-20">
+    <main class="pt-10 pb-20">
         <section class="container-x">
             <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>

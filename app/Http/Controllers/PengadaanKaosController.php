@@ -47,9 +47,9 @@ class PengadaanKaosController extends Controller
 
         $pengadaanList = $query->orderByDesc('id_pengadaan')->paginate(25)->withQueryString();
 
-        // FR-21: Pesanan menunggu bahan yang kebutuhan kaosnya belum terpenuhi PO aktif
+        // FR-21: Pesanan menunggu bahan yang kebutuhan kaosnya belum terpenuhi PO (semua status PO dihitung)
         $pesananAktif = Pesanan::with(['customer', 'cabang', 'bahan', 'ukuran'])
-            ->withSum(['pengadaanKaos' => fn ($q) => $q->whereIn('status_pengadaan', ['Dipesan ke Vendor', 'Dalam Pengiriman'])], 'jumlah')
+            ->withSum('pengadaanKaos', 'jumlah')
             ->where('status_pesanan', 'Menunggu Bahan');
 
         if (! $isOwner) {
@@ -96,10 +96,9 @@ class PengadaanKaosController extends Controller
         if ((int) $validated['jumlah'] > (int) $pesanan->jumlah) {
             return back()->with('error', 'Jumlah pengadaan melebihi kebutuhan pesanan (' . $pesanan->jumlah . ' pcs).');
         }
-        $sudahDipesan = (int) PengadaanKaos::where('id_pesanan', $pesanan->id_pesanan)
-            ->whereIn('status_pengadaan', ['Dipesan ke Vendor', 'Dalam Pengiriman'])->sum('jumlah');
+        $sudahDipesan = (int) PengadaanKaos::where('id_pesanan', $pesanan->id_pesanan)->sum('jumlah');
         if ($sudahDipesan + (int) $validated['jumlah'] > (int) $pesanan->jumlah) {
-            return back()->with('error', 'Total pengadaan aktif melebihi kebutuhan pesanan. Sisa kebutuhan: ' . ($pesanan->jumlah - $sudahDipesan) . ' pcs.');
+            return back()->with('error', 'Total pengadaan melebihi kebutuhan pesanan. Sisa kebutuhan: ' . max(0, $pesanan->jumlah - $sudahDipesan) . ' pcs.');
         }
 
         $idHargaBeli = $validated['id_harga_beli'] ?? HargaBeliKaos::where('id_bahan', $pesanan->id_bahan)
@@ -140,9 +139,14 @@ class PengadaanKaosController extends Controller
 
         $pengadaan->update(['status_pengadaan' => $validated['status_pengadaan']]);
 
-        // Otomatis majukan status pesanan jika bahan sudah tiba dan pesanan masih Menunggu Bahan
+        // Otomatis majukan status pesanan hanya jika seluruh kebutuhan kaos sudah tiba di cabang
         if ($validated['status_pengadaan'] === 'Tiba di Cabang' && $pengadaan->pesanan->status_pesanan === 'Menunggu Bahan') {
-            $pengadaan->pesanan->update(['status_pesanan' => 'Produksi Sablon']);
+            $tiba = (int) PengadaanKaos::where('id_pesanan', $pengadaan->id_pesanan)
+                ->where('status_pengadaan', 'Tiba di Cabang')
+                ->sum('jumlah');
+            if ($tiba >= (int) $pengadaan->pesanan->jumlah) {
+                $pengadaan->pesanan->update(['status_pesanan' => 'Produksi Sablon']);
+            }
         }
 
         return back()->with('success', "Status PO {$pengadaan->nomor_po} diperbarui menjadi {$validated['status_pengadaan']}.");

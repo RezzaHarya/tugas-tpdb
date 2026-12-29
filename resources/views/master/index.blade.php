@@ -19,6 +19,29 @@
             </a>
         @endforeach
     </div>
+
+    <form action="{{ route('master.index') }}" method="GET" class="mt-4 flex flex-wrap items-center gap-2">
+        <input type="hidden" name="tab" value="{{ $tab }}">
+        <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 h-9 w-full sm:w-72
+                    focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+            <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" name="q" value="{{ $q }}" placeholder="Cari data master…"
+                   class="bg-transparent text-[13px] text-gray-700 placeholder-gray-400 focus:outline-none w-full">
+        </div>
+        <button type="submit"
+                class="h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold transition-all">
+            Cari
+        </button>
+        @if($q !== '')
+            <a href="{{ route('master.index', ['tab' => $tab]) }}"
+               class="h-9 px-4 inline-flex items-center rounded-full border border-gray-200 text-[12px] font-semibold text-gray-600 hover:bg-gray-50">
+                Reset
+            </a>
+        @endif
+    </form>
 </div>
 
 @php
@@ -94,11 +117,42 @@
                                 Rp {{ number_format($b->hargaAktif->nilai_harga ?? 0, 0, ',', '.') }}
                             </td>
                             <td class="px-5 py-3.5">
-                                <form action="{{ route('master.bahan.destroy', $b->id_bahan) }}" method="POST"
-                                      onsubmit="return confirm('Hapus bahan ini?')" class="">
-                                    @csrf @method('DELETE')
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="toggleMasterEdit('bahan-edit-{{ $b->id_bahan }}')"
+                                            class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
+                                    <form action="{{ route('master.bahan.destroy', $b->id_bahan) }}" method="POST"
+                                          onsubmit="return confirm('Hapus bahan ini?')" class="">
+                                        @csrf @method('DELETE')
+                                        <button type="submit"
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr id="bahan-edit-{{ $b->id_bahan }}" class="hidden bg-gray-50/70">
+                            <td colspan="4" class="px-5 py-4">
+                                <form action="{{ route('master.bahan.update', $b->id_bahan) }}" method="POST"
+                                      class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
+                                    @csrf @method('PUT')
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Nama bahan</label>
+                                        <input name="nama_bahan" type="text" required value="{{ $b->nama_bahan }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Gramasi</label>
+                                        <input name="gramasi" type="text" value="{{ $b->gramasi }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">HPP kaos (Rp)</label>
+                                        <input name="nilai_harga" type="number" min="1000" required value="{{ $b->hargaAktif->nilai_harga ?? '' }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] font-mono text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
                                     <button type="submit"
-                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                            class="h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold transition-all">
+                                        Simpan
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -162,11 +216,37 @@
                             <td class="px-5 py-3.5 text-[13px] font-semibold text-gray-900">{{ $u->nama_ukuran }}</td>
                             <td class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($u->biaya_tambahan, 0, ',', '.') }}</td>
                             <td class="px-5 py-3.5">
-                                <form action="{{ route('master.ukuran.destroy', $u->id_ukuran) }}" method="POST"
-                                      onsubmit="return confirm('Hapus ukuran ini?')" class="">
-                                    @csrf @method('DELETE')
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="toggleMasterEdit('ukuran-edit-{{ $u->id_ukuran }}')"
+                                            class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
+                                    <form action="{{ route('master.ukuran.destroy', $u->id_ukuran) }}" method="POST"
+                                          onsubmit="return confirm('Hapus ukuran ini?')" class="">
+                                        @csrf @method('DELETE')
+                                        <button type="submit"
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr id="ukuran-edit-{{ $u->id_ukuran }}" class="hidden bg-gray-50/70">
+                            <td colspan="3" class="px-5 py-4">
+                                <form action="{{ route('master.ukuran.update', $u->id_ukuran) }}" method="POST"
+                                      class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+                                    @csrf @method('PUT')
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Nama ukuran</label>
+                                        <input name="nama_ukuran" type="text" required value="{{ $u->nama_ukuran }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Biaya tambahan (Rp)</label>
+                                        <input name="biaya_tambahan" type="number" min="0" required value="{{ $u->biaya_tambahan }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] font-mono text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
                                     <button type="submit"
-                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                            class="h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold transition-all">
+                                        Simpan
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -212,11 +292,42 @@
                             <td class="px-5 py-3.5 text-[12px] text-gray-500">{{ $s->area_cetak ?? '—' }}</td>
                             <td class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($s->tarif, 0, ',', '.') }}</td>
                             <td class="px-5 py-3.5">
-                                <form action="{{ route('master.sablon.destroy', $s->id_jenis_sablon) }}" method="POST"
-                                      onsubmit="return confirm('Hapus jenis sablon?')" class="">
-                                    @csrf @method('DELETE')
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="toggleMasterEdit('sablon-edit-{{ $s->id_jenis_sablon }}')"
+                                            class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
+                                    <form action="{{ route('master.sablon.destroy', $s->id_jenis_sablon) }}" method="POST"
+                                          onsubmit="return confirm('Hapus jenis sablon?')" class="">
+                                        @csrf @method('DELETE')
+                                        <button type="submit"
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr id="sablon-edit-{{ $s->id_jenis_sablon }}" class="hidden bg-gray-50/70">
+                            <td colspan="4" class="px-5 py-4">
+                                <form action="{{ route('master.sablon.update', $s->id_jenis_sablon) }}" method="POST"
+                                      class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-end">
+                                    @csrf @method('PUT')
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Jenis sablon</label>
+                                        <input name="nama_sablon" type="text" required value="{{ $s->nama_sablon }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Area cetak</label>
+                                        <input name="area_cetak" type="text" value="{{ $s->area_cetak }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Tarif / titik (Rp)</label>
+                                        <input name="tarif" type="number" min="1000" required value="{{ $s->tarif }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] font-mono text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
                                     <button type="submit"
-                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                            class="h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold transition-all">
+                                        Simpan
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -267,11 +378,47 @@
                                 {{ $pt->tanggal_mulai->format('d-m-Y') }} s/d {{ $pt->tanggal_akhir ? $pt->tanggal_akhir->format('d-m-Y') : 'Aktif terus' }}
                             </td>
                             <td class="px-5 py-3.5">
-                                <form action="{{ route('master.potongan.destroy', $pt->id_potongan) }}" method="POST"
-                                      onsubmit="return confirm('Hapus aturan potongan?')" class="">
-                                    @csrf @method('DELETE')
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="toggleMasterEdit('potongan-edit-{{ $pt->id_potongan }}')"
+                                            class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>
+                                    <form action="{{ route('master.potongan.destroy', $pt->id_potongan) }}" method="POST"
+                                          onsubmit="return confirm('Hapus aturan potongan?')" class="">
+                                        @csrf @method('DELETE')
+                                        <button type="submit"
+                                                class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr id="potongan-edit-{{ $pt->id_potongan }}" class="hidden bg-gray-50/70">
+                            <td colspan="4" class="px-5 py-4">
+                                <form action="{{ route('master.potongan.update', $pt->id_potongan) }}" method="POST"
+                                      class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-end">
+                                    @csrf @method('PUT')
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Min. nilai (Rp)</label>
+                                        <input name="batas_min_nilai_pesanan" type="number" min="0" required value="{{ $pt->batas_min_nilai_pesanan }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] font-mono text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Diskon (%)</label>
+                                        <input name="persentase_potongan" type="number" min="1" max="50" required value="{{ $pt->persentase_potongan }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] font-mono text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Mulai</label>
+                                        <input name="tanggal_mulai" type="date" required value="{{ $pt->tanggal_mulai->format('Y-m-d') }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-gray-500 mb-1">Akhir (opsional)</label>
+                                        <input name="tanggal_akhir" type="date" value="{{ $pt->tanggal_akhir?->format('Y-m-d') }}"
+                                               class="w-full h-9 px-3 rounded-xl bg-white border border-gray-200 text-[12px] text-gray-900 focus:outline-none focus:border-[#e5253b]">
+                                    </div>
                                     <button type="submit"
-                                            class="action-icon action-icon-delete" title="Hapus" aria-label="Hapus">@include('components.action-icon', ['type' => 'delete'])</button>
+                                            class="h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold transition-all">
+                                        Simpan
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -313,4 +460,12 @@
     </div>
 @endif
 
+@push('scripts')
+<script>
+    function toggleMasterEdit(id) {
+        const row = document.getElementById(id);
+        if (row) row.classList.toggle('hidden');
+    }
+</script>
+@endpush
 @endsection

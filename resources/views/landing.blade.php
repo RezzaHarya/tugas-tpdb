@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    @vite(['resources/css/landing.css', 'resources/js/app.js'])
+    @vite(['resources/css/landing.css'])
 </head>
 <body id="beranda" class="bg-white text-[var(--color-ink)]">
     @php
@@ -23,7 +23,6 @@
         <div class="container-x">
             <div class="navbar">
                 <a href="#beranda" class="nav-brand" aria-label="Duta Media Digital, kembali ke beranda">
-                    <img class="brand-logo" src="{{ asset('images/duta-media-logo.png') }}" alt="Logo Duta Media Digital" width="40" height="40">
                     <span class="nav-brand-name">Duta Media</span>
                 </a>
 
@@ -32,29 +31,10 @@
                     <a href="#layanan" class="nav-link">Layanan</a>
                     <a href="#katalog" class="nav-link">Katalog</a>
                     <a href="#estimasi" class="nav-link">Estimasi</a>
-                    <div class="nav-dropdown" id="nav-more-dropdown">
-                        <button type="button"
-                                class="nav-link nav-dropdown-btn"
-                                id="nav-more-btn"
-                                aria-expanded="false"
-                                aria-haspopup="true"
-                                aria-controls="nav-more-panel">
-                            <span>Info</span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                        </button>
-                        <div class="nav-dropdown-panel" id="nav-more-panel" role="menu">
-                            <a href="{{ route('galeri.index') }}" class="nav-dropdown-link" role="menuitem">Hasil Produksi</a>
-                            <a href="#cabang" class="nav-dropdown-link" role="menuitem">Lokasi Cabang</a>
-                            <a href="#alur" class="nav-dropdown-link" role="menuitem">Alur Pemesanan</a>
-                            <a href="{{ route('member.create') }}" class="nav-dropdown-link" role="menuitem">Daftar Member</a>
-                            <a href="#faq" class="nav-dropdown-link" role="menuitem">Pertanyaan Umum</a>
-                        </div>
-                    </div>
                 </nav>
 
                 <button type="button" id="open-search-btn" class="nav-search-btn" aria-label="Cari layanan, bahan, atau FAQ">
                     {!! $searchIcon !!}
-                    <span class="hidden md:inline">Cari</span>
                 </button>
 
                 <div class="navbar-actions">
@@ -173,20 +153,12 @@
         <section class="trust-strip" aria-label="Sektor yang dilayani Duta Media Digital">
             <div class="container-x">
                 <p class="trust-label reveal">Dipercaya untuk kebutuhan pakaian dan cetak di Yogyakarta</p>
-            </div>
-            <div class="trust-marquee reveal reveal-delay-1" aria-hidden="true">
-                <div class="trust-track">
-                    @php
-                        $trustItems = ['Komunitas & Angkatan', 'Sekolah & Kampus', 'UMKM & Brand Lokal', 'Instansi & Organisasi', 'Event & Kepanitiaan', 'Wisuda & Souvenir', 'Club Olahraga', 'Toko & Reseller'];
-                    @endphp
-                    @foreach ([1, 2] as $loop)
-                        @foreach ($trustItems as $item)
-                            <span class="trust-item">{{ $item }}<span class="trust-sep" aria-hidden="true">·</span></span>
-                        @endforeach
+                <ul class="trust-list reveal">
+                    @foreach (['Komunitas & Angkatan', 'Sekolah & Kampus', 'UMKM & Brand Lokal', 'Instansi & Organisasi', 'Event & Kepanitiaan', 'Wisuda & Souvenir', 'Club Olahraga', 'Toko & Reseller'] as $item)
+                        <li>{{ $item }}</li>
                     @endforeach
-                </div>
+                </ul>
             </div>
-            <span class="sr-only">Melayani komunitas, angkatan, sekolah, kampus, UMKM, instansi, event, wisuda, club olahraga, toko, dan reseller</span>
         </section>
 
         {{-- ─── 2. LAYANAN & PRODUK ─── --}}
@@ -206,28 +178,28 @@
                         [
                             'title' => 'Sablon',
                             'desc' => 'Satuan sampai partai dengan plastisol doff, DTF premium, hingga discharge waterbased',
-                            'img' => asset('images/portfolio-sablon.jpg'),
+                            'img' => asset('images/portfolio-sablon.webp'),
                             'alt' => 'Layanan sablon kaos manual dan DTF di Duta Media Digital',
                             'prefill' => 'Sablon kaos, mohon info estimasi untuk desain dan jumlah berikut: ',
                         ],
                         [
                             'title' => 'Percetakan',
                             'desc' => 'Digital printing untuk promosi, banner, atribut event, kado wisuda, dan souvenir',
-                            'img' => asset('images/about-workshop.jpg'),
+                            'img' => asset('images/about-workshop.webp'),
                             'alt' => 'Layanan percetakan dan digital printing Duta Media Digital',
                             'prefill' => 'Percetakan dan digital printing, saya ingin memesan: ',
                         ],
                         [
                             'title' => 'Merchandise',
                             'desc' => 'Totebag, topi, tumbler, mug, gantungan kunci, ID card, dan aneka souvenir custom',
-                            'img' => asset('images/portfolio-merch.jpg'),
+                            'img' => asset('images/portfolio-merch.webp'),
                             'alt' => 'Produk merchandise totebag dan label pakaian custom',
                             'prefill' => 'Merchandise custom, jenis produk dan jumlah: ',
                         ],
                         [
                             'title' => 'Konveksi',
                             'desc' => 'Kaos polos, polo shirt, hoodie, kemeja, jaket, dan seragam komunitas atau perusahaan',
-                            'img' => asset('images/portfolio-apparel.jpg'),
+                            'img' => asset('images/portfolio-apparel.webp'),
                             'alt' => 'Produksi konveksi kaos custom dan seragam',
                             'prefill' => 'Konveksi (kaos, polo, hoodie, seragam), detail pesanan: ',
                         ],
@@ -238,7 +210,7 @@
                     @foreach ($serviceCards as $i => $card)
                         <article class="service-card reveal-scale reveal-delay-{{ ($i % 4) + 1 }}" data-searchable="{{ strtolower($card['title'] . ' ' . $card['desc']) }}">
                             <div class="service-card-media">
-                                <img src="{{ $card['img'] }}" alt="{{ $card['alt'] }}" width="1152" height="864" loading="lazy">
+                                <img src="{{ $card['img'] }}" alt="{{ $card['alt'] }}" width="1152" height="864" loading="lazy" decoding="async">
                             </div>
                             <div class="service-card-body">
                                 <h3>{{ $card['title'] }}</h3>
@@ -690,11 +662,10 @@
 
                 <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">
                     <figure class="gallery-item reveal-left m-0 md:col-span-7">
-                        <div class="media-frame aspect-[4/3] parallax-media">
-                            <img src="{{ asset('images/portfolio-apparel.jpg') }}"
-                                 data-parallax="0.05"
+                        <div class="media-frame aspect-[4/3]">
+                            <img src="{{ asset('images/portfolio-apparel.webp') }}"
                                  alt="Kaos custom hasil produksi sablon Duta Media Digital"
-                                 width="1152" height="864" loading="lazy">
+                                 width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
                             <span class="gallery-title">Kaos komunitas &amp; seragam</span>
@@ -703,11 +674,10 @@
                     </figure>
 
                     <figure class="gallery-item reveal-right m-0 md:col-span-5 md:mt-14">
-                        <div class="media-frame aspect-[4/3] parallax-media">
-                            <img src="{{ asset('images/portfolio-merch.jpg') }}"
-                                 data-parallax="0.035"
+                        <div class="media-frame aspect-[4/3]">
+                            <img src="{{ asset('images/portfolio-merch.webp') }}"
                                  alt="Produk merchandise totebag dan label pakaian custom"
-                                 width="1152" height="864" loading="lazy">
+                                 width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
                             <span class="gallery-title">Merchandise &amp; totebag</span>
@@ -716,11 +686,10 @@
                     </figure>
 
                     <figure class="gallery-item reveal-left m-0 md:col-span-5">
-                        <div class="media-frame aspect-[4/3] parallax-media">
-                            <img src="{{ asset('images/portfolio-sablon.jpg') }}"
-                                 data-parallax="0.04"
+                        <div class="media-frame aspect-[4/3]">
+                            <img src="{{ asset('images/portfolio-sablon.webp') }}"
                                  alt="Proses pengerjaan sablon kaos manual di Duta Media Digital"
-                                 width="1152" height="864" loading="lazy">
+                                 width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
                             <span class="gallery-title">Sablon plastisol &amp; DTF</span>
@@ -729,11 +698,10 @@
                     </figure>
 
                     <figure class="gallery-item reveal-right m-0 md:col-span-7 md:mt-10">
-                        <div class="media-frame aspect-[4/3] parallax-media">
-                            <img src="{{ asset('images/about-workshop.jpg') }}"
-                                 data-parallax="0.035"
+                        <div class="media-frame aspect-[4/3]">
+                            <img src="{{ asset('images/about-workshop.webp') }}"
                                  alt="Tim Duta Media Digital memeriksa bahan kain dan hasil produksi"
-                                 width="1152" height="864" loading="lazy">
+                                 width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
                             <span class="gallery-title">Kontrol bahan &amp; jahitan</span>
@@ -1095,17 +1063,15 @@
         window.addEventListener('scroll', onScrollUI, { passive: true });
         backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-        // ─── Bidirectional Scroll Reveal (Fade-in AND Fade-out on scroll) ───
+        // ─── Scroll Reveal (one-way, unobserve setelah tampil) ───
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const revealEls = document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
         if (!prefersReduced && 'IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
+            const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                    } else {
-                        entry.target.classList.remove('is-visible');
-                    }
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
                 });
             }, {
                 threshold: 0.08,
@@ -1155,90 +1121,6 @@
                 }, { threshold: 0.4 });
                 counters.forEach((el) => counterObserver.observe(el));
             }
-        }
-
-        // ─── Subtle Scroll-Linked Parallax for Images ───
-        const parallaxImgs = document.querySelectorAll('img[data-parallax]');
-        if (!prefersReduced && parallaxImgs.length) {
-            let ticking = false;
-            const updateParallax = () => {
-                const vh = window.innerHeight;
-                parallaxImgs.forEach((img) => {
-                    const rect = img.parentElement.getBoundingClientRect();
-                    if (rect.bottom < -120 || rect.top > vh + 120) return;
-                    const factor = parseFloat(img.dataset.parallax || '0.04');
-                    const offset = (rect.top + rect.height / 2 - vh / 2) * factor * -1;
-                    img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
-                });
-                ticking = false;
-            };
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    window.requestAnimationFrame(updateParallax);
-                    ticking = true;
-                }
-            }, { passive: true });
-            updateParallax();
-        }
-
-        // ─── Smooth Wheel Inertia Scroll ───
-        if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
-            let targetY = window.scrollY;
-            let currentY = window.scrollY;
-            let isRunning = false;
-            let lastFrame = performance.now();
-            const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
-            const clampScroll = (value) => Math.max(0, Math.min(maxScroll(), value));
-            const smoothLoop = (now) => {
-                const dt = Math.min(Math.max(now - lastFrame, 1), 48);
-                lastFrame = now;
-                const diff = targetY - currentY;
-                if (Math.abs(diff) < 0.4) {
-                    currentY = targetY;
-                    window.scrollTo(0, currentY);
-                    isRunning = false;
-                    return;
-                }
-                currentY += diff * (1 - Math.exp(-dt / 110));
-                window.scrollTo(0, currentY);
-                window.requestAnimationFrame(smoothLoop);
-            };
-            window.addEventListener('wheel', (event) => {
-                if (event.ctrlKey || event.defaultPrevented) return;
-                if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-                if (event.target instanceof Element && event.target.closest('.search-overlay, .mobile-menu, .lookbook-rail')) return;
-                event.preventDefault();
-                if (!isRunning) {
-                    targetY = window.scrollY;
-                    currentY = window.scrollY;
-                    lastFrame = performance.now();
-                }
-                const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
-                targetY = clampScroll(targetY + delta);
-                if (!isRunning) {
-                    isRunning = true;
-                    window.requestAnimationFrame(smoothLoop);
-                }
-            }, { passive: false });
-            window.addEventListener('scroll', () => {
-                if (!isRunning) {
-                    targetY = window.scrollY;
-                    currentY = window.scrollY;
-                }
-            }, { passive: true });
-        }
-
-        // ─── Scroll Choreography for Section Entrances ───
-        const flowSections = document.querySelectorAll('main > section');
-        if (!prefersReduced && flowSections.length && 'IntersectionObserver' in window) {
-            const flowObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    entry.target.classList.toggle('is-flowing', entry.isIntersecting);
-                });
-            }, { rootMargin: '140px 0px' });
-            flowSections.forEach((section) => flowObserver.observe(section));
-        } else {
-            flowSections.forEach((section) => section.classList.add('is-flowing'));
         }
 
         // ─── Global Quick Search Modal ───
@@ -1470,27 +1352,6 @@
                 spyTicking = true;
                 window.requestAnimationFrame(syncActiveFromRail);
             }, { passive: true });
-
-            // Roda mouse vertikal di atas lookbook → geser bahan ke kanan/kiri
-            lookbookRail.addEventListener('wheel', (event) => {
-                if (event.ctrlKey) return;
-                if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-                const delta = event.deltaY;
-                if (!delta) return;
-                const maxLeft = lookbookRail.scrollWidth - lookbookRail.clientWidth;
-                if (maxLeft <= 0) return;
-                const goingRight = delta > 0;
-                const atEnd = goingRight
-                    ? lookbookRail.scrollLeft >= maxLeft - 1
-                    : lookbookRail.scrollLeft <= 1;
-                if (atEnd) return; // biarkan halaman lanjut scroll di ujung daftar
-                event.preventDefault();
-                const step = event.deltaMode === 1 ? delta * 32 : delta * 1.15;
-                lookbookRail.scrollBy({
-                    left: step,
-                    behavior: prefersReduced ? 'auto' : 'smooth',
-                });
-            }, { passive: false });
         }
 
         catalogFilter?.addEventListener('input', () => {
@@ -1521,29 +1382,6 @@
                 window.open(`https://wa.me/6283104278639?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
             });
         });
-
-        // ─── Navbar dropdown menu ───
-        const navMoreDropdown = document.getElementById('nav-more-dropdown');
-        const navMoreBtn = document.getElementById('nav-more-btn');
-        if (navMoreDropdown && navMoreBtn) {
-            const setDropdown = (open) => {
-                navMoreDropdown.classList.toggle('is-open', open);
-                navMoreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            };
-            navMoreBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                setDropdown(!navMoreDropdown.classList.contains('is-open'));
-            });
-            navMoreDropdown.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => setDropdown(false));
-            });
-            document.addEventListener('click', (e) => {
-                if (!navMoreDropdown.contains(e.target)) setDropdown(false);
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') setDropdown(false);
-            });
-        }
 
         // ─── Click-to-play YouTube cover (Tentang) ───
         document.querySelectorAll('[data-yt-embed]').forEach((box) => {

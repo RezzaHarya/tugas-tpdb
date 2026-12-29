@@ -187,11 +187,13 @@ class GoogleAuthAndPasswordResetTest extends TestCase
         $owner = $this->createOwner();
         $admin = $this->createAdmin();
 
-        $this->actingAs($owner)
-            ->get(route('akun.index'))
-            ->assertOk()
-            ->assertDontSee("@method('PATCH')", false)
-            ->assertDontSee('name="_method" value="PATCH"', false);
+        $response = $this->actingAs($owner)->get(route('akun.index'));
+        $response->assertOk();
+        $html = $response->getContent();
+        $this->assertMatchesRegularExpression('/<form id="reset-form"[^>]*method="POST"/', $html);
+        preg_match('/<form id="reset-form".*?<\/form>/s', $html, $resetForm);
+        $this->assertNotEmpty($resetForm);
+        $this->assertStringNotContainsString('_method', $resetForm[0]);
 
         $this->actingAs($owner)
             ->post(route('akun.reset-password', $admin->id_akun), ['password' => 'Baru12345'])

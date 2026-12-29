@@ -38,7 +38,14 @@ class MasterDataController extends Controller
             ->orderBy('id_jenis_sablon')
             ->get();
 
-        $potongans = PotonganMember::orderBy('batas_min_nilai_pesanan')->get();
+        $potongans = PotonganMember::when($q !== '' && $tab === 'potongan', function ($qr) use ($q) {
+                $qr->where(function ($sub) use ($q) {
+                    $sub->where('batas_min_nilai_pesanan', 'like', "%{$q}%")
+                        ->orWhere('persentase_potongan', 'like', "%{$q}%");
+                });
+            })
+            ->orderBy('batas_min_nilai_pesanan')
+            ->get();
 
         $masterCounts = [
             'Bahan' => Bahan::count(),
@@ -78,7 +85,7 @@ class MasterDataController extends Controller
     {
         $bahan = Bahan::findOrFail($id);
         $validated = $request->validate([
-            'nama_bahan' => ['required', 'string', 'max:100'],
+            'nama_bahan' => ['required', 'string', 'max:100', Rule::unique('bahan', 'nama_bahan')->ignore($bahan->id_bahan, 'id_bahan')],
             'gramasi' => ['nullable', 'string', 'max:50'],
             'nilai_harga' => ['required', 'integer', 'min:1000'],
         ]);
@@ -160,7 +167,7 @@ class MasterDataController extends Controller
     {
         $sablon = JenisSablon::findOrFail($id);
         $validated = $request->validate([
-            'nama_sablon' => ['required', 'string', 'max:100'],
+            'nama_sablon' => ['required', 'string', 'max:100', Rule::unique('jenis_sablon', 'nama_sablon')->ignore($sablon->id_jenis_sablon, 'id_jenis_sablon')],
             'area_cetak' => ['nullable', 'string', 'max:50'],
             'tarif' => ['required', 'integer', 'min:1000'],
         ]);

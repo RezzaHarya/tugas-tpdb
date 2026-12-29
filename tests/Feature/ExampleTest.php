@@ -13,9 +13,9 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_root_redirects_to_login_and_login_page_loads(): void
+    public function test_root_renders_landing_page_and_login_page_loads(): void
     {
-        $this->get('/')->assertRedirect('/login');
+        $this->get('/')->assertOk();
         $this->get('/login')->assertStatus(200);
     }
 

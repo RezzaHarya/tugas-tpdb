@@ -51,13 +51,14 @@
             </td>
             <td class="box">
                 <div class="muted"><strong>PENGADAAN KAOS (PO)</strong></div>
-                @php $po = $pesanan->pengadaanKaos->first(); @endphp
-                @if($po)
-                    <div style="font-weight: bold; margin-top: 4px;">{{ $po->nomor_po }}</div>
-                    <div class="muted">{{ $po->pemasok }} ({{ $po->status_pengadaan }})</div>
-                @else
+                @forelse($pesanan->pengadaanKaos as $po)
+                    <div style="margin-top: 4px;{{ $loop->first ? '' : ' padding-top: 4px; border-top: 1px solid #cbd5e1;' }}">
+                        <span style="font-weight: bold;">{{ $po->nomor_po }}</span> ({{ $po->jumlah }} pcs)
+                        <div class="muted">{{ $po->pemasok }} ({{ $po->status_pengadaan }})</div>
+                    </div>
+                @empty
                     <div class="muted" style="margin-top: 4px;">Belum ada PO pengadaan tercatat</div>
-                @endif
+                @endforelse
             </td>
         </tr>
     </table>

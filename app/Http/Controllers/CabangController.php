@@ -20,7 +20,7 @@ class CabangController extends Controller
             ->withQueryString();
 
         $mapBranches = Cabang::orderBy('id_cabang')->get([
-            'id_cabang', 'nama_cabang', 'alamat', 'no_telp', 'latitude', 'longitude',
+            'id_cabang', 'nama_cabang', 'alamat', 'no_telp', 'latitude', 'longitude', 'status_aktif',
         ]);
 
         return view('cabang.index', compact('cabangs', 'q', 'mapBranches'));
@@ -32,6 +32,7 @@ class CabangController extends Controller
             'nama_cabang' => ['required', 'string', 'max:100'],
             'alamat' => ['required', 'string', 'max:500'],
             'no_telp' => ['required', 'regex:/^[0-9]{10,15}$/'],
+            'status_aktif' => ['nullable', 'boolean'],
             'latitude' => ['nullable', 'required_with:longitude', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'required_with:latitude', 'numeric', 'between:-180,180'],
         ], [
@@ -42,7 +43,7 @@ class CabangController extends Controller
             'nama_cabang' => $validated['nama_cabang'],
             'alamat' => $validated['alamat'],
             'no_telp' => $validated['no_telp'],
-            'status_aktif' => true,
+            'status_aktif' => $request->has('status_aktif') ? $request->boolean('status_aktif') : true,
             'latitude' => $validated['latitude'] ?? null,
             'longitude' => $validated['longitude'] ?? null,
         ]);

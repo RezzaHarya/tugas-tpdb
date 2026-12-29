@@ -31,7 +31,7 @@ class DashboardChartsTest extends TestCase
         $completed->save();
 
         $response = $this->actingAs($admin)->get(route('dashboard'));
-        $response->assertOk()->assertSee('Tren omzet')->assertSee('Distribusi produksi')
+        $response->assertOk()->assertSee('Grafik omzet')->assertSee('Distribusi pesanan')
             ->assertSee('Show more');
         $latest = $response->viewData('pesananTerbaru');
         $this->assertCount(3, $latest);

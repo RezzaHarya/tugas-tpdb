@@ -126,7 +126,8 @@
             <p class="font-mono font-bold tabular-nums text-emerald-600 text-[26px] leading-none tracking-tight mt-3">
                 Rp {{ number_format($ringkasan['estimasi_laba'], 0, ',', '.') }}
             </p>
-            <p class="text-[12px] text-gray-400 font-mono tabular-nums mt-1.5">HPP dasar: Rp {{ number_format($ringkasan['estimasi_hpp'], 0, ',', '.') }}</p>
+            <p class="text-[12px] text-gray-400 font-mono tabular-nums mt-1.5">Pengeluaran pengadaan: Rp {{ number_format($ringkasan['total_pengeluaran'], 0, ',', '.') }}</p>
+            <p class="text-[12px] text-gray-400 font-mono tabular-nums mt-0.5">HPP dasar: Rp {{ number_format($ringkasan['estimasi_hpp'], 0, ',', '.') }}</p>
         </div>
     </div>
 
@@ -136,7 +137,7 @@
         $terbayarPeriode = max(0, (int) $ringkasan['total_terbayar']);
         $piutangPeriode = max(0, (int) $ringkasan['total_piutang']);
         $persenTerbayar = $omzetPeriode > 0 ? min(100, (int) round($terbayarPeriode / $omzetPeriode * 100)) : 0;
-        $maxNilaiKeuangan = max(1, $omzetPeriode, $terbayarPeriode, $piutangPeriode, (int) $ringkasan['estimasi_hpp'], (int) $ringkasan['estimasi_laba']);
+        $maxNilaiKeuangan = max(1, $omzetPeriode, $terbayarPeriode, $piutangPeriode, (int) $ringkasan['total_pengeluaran'], (int) $ringkasan['estimasi_hpp'], (int) $ringkasan['estimasi_laba']);
     @endphp
     <div class="report-visual-grid">
         <section class="report-visual-card" aria-labelledby="report-payment-title">
@@ -179,6 +180,7 @@
                     ['label' => 'Omzet', 'value' => $omzetPeriode, 'color' => '#7c3aed'],
                     ['label' => 'Terbayar', 'value' => $terbayarPeriode, 'color' => '#16a34a'],
                     ['label' => 'Sisa piutang', 'value' => $piutangPeriode, 'color' => '#f59e0b'],
+                    ['label' => 'Pengeluaran pengadaan', 'value' => (int) $ringkasan['total_pengeluaran'], 'color' => '#e11d48'],
                     ['label' => 'HPP dasar', 'value' => (int) $ringkasan['estimasi_hpp'], 'color' => '#64748b'],
                     ['label' => 'Estimasi laba kotor', 'value' => max(0, (int) $ringkasan['estimasi_laba']), 'color' => '#2563eb'],
                 ] as $metric)

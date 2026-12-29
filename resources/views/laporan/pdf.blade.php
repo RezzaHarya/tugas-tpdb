@@ -10,6 +10,7 @@
         .muted { font-size: 10px; color: #64748b; margin-top: 3px; }
         .kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
         .kpi-table td { border: 1px solid #cbd5e1; padding: 8px 10px; background: #f8fafc; width: 25%; }
+        .kpi-table tr.secondary td { width: 50%; }
         .kpi-val { font-size: 13px; font-weight: bold; margin-top: 3px; }
         .data-table { width: 100%; border-collapse: collapse; }
         .data-table th { background: #0f172a; color: #ffffff; padding: 7px; font-size: 9px; text-transform: uppercase; text-align: left; }
@@ -45,6 +46,16 @@
             <td>
                 <div class="muted">Estimasi Laba Kotor</div>
                 <div class="kpi-val">Rp {{ number_format($ringkasan['estimasi_laba'], 0, ',', '.') }}</div>
+            </td>
+        </tr>
+        <tr class="secondary">
+            <td>
+                <div class="muted">Total Pengeluaran Pengadaan Kaos</div>
+                <div class="kpi-val">Rp {{ number_format($ringkasan['total_pengeluaran'], 0, ',', '.') }}</div>
+            </td>
+            <td>
+                <div class="muted">Estimasi HPP Dasar</div>
+                <div class="kpi-val">Rp {{ number_format($ringkasan['estimasi_hpp'], 0, ',', '.') }}</div>
             </td>
         </tr>
     </table>
