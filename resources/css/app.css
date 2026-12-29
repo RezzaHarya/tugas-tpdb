@@ -760,3 +760,44 @@ main a[class*="rounded-"].font-semibold:active,
     .analytics-chart-content { flex-direction: column; gap: .9rem; }
     .analytics-legend { width: 100%; }
 }
+
+/* Shared application breakpoints: keep the shell and controls usable on narrow screens. */
+#app-main { min-width: 0; overflow-x: hidden; }
+#app-content-shell, #app-content-shell > * { min-width: 0; }
+#app-topbar-actions { min-width: 0; }
+
+@media (max-width: 63.999rem) {
+    #app-sidebar {
+        width: min(280px, calc(100vw - 2.5rem)) !important;
+        min-width: min(280px, calc(100vw - 2.5rem)) !important;
+    }
+}
+
+@media (max-width: 47.999rem) {
+    #app-content-shell { padding: 1rem .75rem; }
+    #app-main > #app-content-shell > * { max-width: 100%; }
+    #app-main h1 { overflow-wrap: anywhere; }
+    #app-topbar-actions { gap: .35rem; }
+    #app-topbar-actions > #notif-menu-wrap > #notif-menu,
+    #app-topbar-actions > #settings-menu-wrap > #settings-menu,
+    #app-topbar-actions > #profile-menu-wrap > #profile-menu,
+    #app-topbar-actions > #new-menu-wrap > #new-menu { max-width: calc(100vw - 1.5rem); }
+    .report-visual-card, .report-trend-card, .analytics-panel-card { padding: 1rem; }
+    .report-visual-heading, .analytics-panel-heading { flex-wrap: wrap; }
+    .report-trend-chart { overflow-x: auto; }
+    .report-trend-chart svg { max-width: none; }
+    .responsive-filter-form { align-items: stretch; }
+    .responsive-filter-form > * { width: 100%; min-width: 0; }
+    .responsive-filter-form select, .responsive-filter-form button, .responsive-filter-form a { justify-content: center; }
+    .responsive-filter-form > div.flex-1 { flex: 0 0 auto; }
+}
+
+@media (max-width: 26.25rem) {
+    #app-topbar-actions #settings-menu-wrap { display: none; }
+    #app-topbar-actions #profile-menu-wrap > button { width: 2.25rem; justify-content: center; padding-inline: .2rem; }
+    #app-topbar-actions #profile-menu-wrap > button > svg { display: none; }
+    #app-quick-create { width: 2.25rem; justify-content: center; padding-inline: 0; font-size: 0; }
+    #app-quick-create svg { width: 1rem; height: 1rem; }
+    .report-payment-pie { width: 8rem; }
+    .component-bar-row { grid-template-columns: minmax(3.4rem, .8fr) minmax(2.2rem, 1fr) auto; }
+}

@@ -224,7 +224,7 @@
             </div>
 
             {{-- Right: Clock, notifications, preferences, profile, and quick actions --}}
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div id="app-topbar-actions" class="flex items-center gap-2.5 shrink-0">
                 <div class="hidden md:flex items-center gap-2 h-8 px-3 rounded-full border text-[12px]"
                      style="background:var(--color-surface-subtle); border-color:var(--color-border); color:var(--color-text-secondary)">
                     <span class="w-2 h-2 rounded-full" style="background:var(--color-status-success)"></span>
@@ -308,6 +308,7 @@
                 {{-- "+ Baru" Dropdown --}}
                 <div class="relative" id="new-menu-wrap">
                     <button type="button" onclick="toggleNewMenu()"
+                            id="app-quick-create"
                             class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-white text-[13px] font-semibold cursor-pointer"
                             style="background:var(--color-surface-brand)"
                             onmouseover="this.style.background='var(--color-surface-brand-hover)'"
@@ -341,8 +342,8 @@
         </header>
 
         {{-- Content Area --}}
-        <main class="flex-1 min-h-0 overflow-y-auto">
-            <div class="flex min-h-full flex-col w-full px-6 py-6">
+        <main id="app-main" class="flex-1 min-h-0 overflow-y-auto">
+            <div id="app-content-shell" class="flex min-h-full min-w-0 flex-col w-full px-6 py-6">
                 @if($errors->any())
                     <div class="mb-5 rounded-xl border px-4 py-3 text-[13px] animate-slide-up"
                          style="background:#fef2f2; border-color:#fecaca; color:#991b1b">

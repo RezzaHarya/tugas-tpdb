@@ -18,7 +18,7 @@
 
     {{-- ═══ Filter card ═══ --}}
     <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm p-4 animate-slide-up stagger-1">
-        <form method="GET" action="{{ route('invoice.index') }}" class="flex flex-wrap items-center gap-3">
+        <form method="GET" action="{{ route('invoice.index') }}" class="responsive-filter-form flex flex-wrap items-center gap-3">
             {{-- Search pill --}}
             <div class="flex-1 min-w-[240px] flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-10
                         focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
