@@ -35,6 +35,17 @@ class NotificationHistoryController extends Controller
             $notification->update(['read_at' => now()]);
         }
 
+        return redirect()->route('notifications.index')->with('success', 'Notifikasi ditandai dibaca.');
+    }
+
+    public function open(Request $request, int $id)
+    {
+        $user = $request->user();
+        $notification = NotificationHistory::where('id_akun', $user->id_akun)->findOrFail($id);
+        if (! $notification->read_at) {
+            $notification->update(['read_at' => now()]);
+        }
+
         $order = Pesanan::query()->when(! $user->isOwner(), fn ($q) => $q->where('id_cabang', $user->id_cabang))
             ->find($notification->id_pesanan);
 

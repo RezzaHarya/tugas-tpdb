@@ -22,10 +22,18 @@
                 <p class="text-sm text-gray-600 mt-1">{{ $notification->message }}</p>
                 <p class="text-xs text-gray-500 mt-1">{{ $notification->created_at->format('d M Y H:i') }}</p>
             </div>
-            <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
-                @csrf
-                <button class="text-sm font-semibold text-accent-700">Buka detail</button>
-            </form>
+            <div class="flex items-center gap-3">
+                @if(! $notification->read_at)
+                    <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
+                        @csrf
+                        <button class="text-sm font-semibold text-accent-700">Tandai dibaca</button>
+                    </form>
+                @endif
+                <form method="POST" action="{{ route('notifications.open', $notification->id) }}">
+                    @csrf
+                    <button class="text-sm font-semibold text-gray-600">Buka detail</button>
+                </form>
+            </div>
         </div>
     @empty
         <p class="p-8 text-center text-sm text-gray-500">Belum ada riwayat notifikasi.</p>

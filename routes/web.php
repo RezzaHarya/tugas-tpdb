@@ -51,6 +51,7 @@ Route::middleware(['auth', 'role:Owner,Admin'])->group(function () {
     Route::get('/notifikasi/riwayat', [\App\Http\Controllers\NotificationHistoryController::class, 'index'])->name('notifications.index');
     Route::post('/notifikasi/baca-semua', [\App\Http\Controllers\NotificationHistoryController::class, 'readAll'])->name('notifications.read-all');
     Route::post('/notifikasi/{id}/baca', [\App\Http\Controllers\NotificationHistoryController::class, 'read'])->whereNumber('id')->name('notifications.read');
+    Route::post('/notifikasi/{id}/buka', [\App\Http\Controllers\NotificationHistoryController::class, 'open'])->whereNumber('id')->name('notifications.open');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
