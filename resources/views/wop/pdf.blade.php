@@ -7,7 +7,7 @@
         body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #0f172a; margin: 24px; }
         .header { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px; }
         .header-table { width: 100%; border-collapse: collapse; }
-        .label-top { font-size: 10px; font-weight: bold; color: #e5253b; letter-spacing: 1px; }
+        .label-top { font-size: 10px; font-weight: bold; color: #7c3aed; letter-spacing: 1px; }
         .title { font-size: 18px; font-weight: bold; margin: 3px 0; }
         .muted { font-size: 11px; color: #64748b; margin: 2px 0; }
         .text-right { text-align: right; }

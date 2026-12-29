@@ -21,7 +21,7 @@
         <form method="GET" action="{{ route('invoice.index') }}" class="flex flex-wrap items-center gap-3">
             {{-- Search pill --}}
             <div class="flex-1 min-w-[240px] flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-10
-                        focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+                        focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
                 <svg class="text-gray-400 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
@@ -32,7 +32,7 @@
             {{-- Filter status pembayaran --}}
             <select name="status_pembayaran"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                       focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 <option value="">Semua status bayar</option>
                 @foreach(['Belum Bayar', 'DP 50%', 'Lunas'] as $st)
                     <option value="{{ $st }}" @selected(request('status_pembayaran') === $st)>{{ $st }}</option>
@@ -43,7 +43,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected(request('cabang') == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -52,7 +52,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Filter
             </button>
             @if(request()->hasAny(['search', 'cabang', 'status_pembayaran']))
@@ -84,7 +84,7 @@
                         @php $lastLog = $p->invoice?->pengiriman?->sortByDesc('id_pengiriman')->first(); @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors">
                             <td class="px-5 py-4">
-                                <div class="font-mono font-bold tabular-nums text-[13px] text-[#e5253b]">
+                                <div class="font-mono font-bold tabular-nums text-[13px] text-accent-600">
                                     {{ $p->invoice?->nomor_invoice ?? '— belum terbit —' }}
                                 </div>
                                 <div class="font-mono text-[11px] text-gray-400 tabular-nums mt-0.5">{{ $p->nomor_pesanan }}</div>
@@ -139,7 +139,7 @@
                                     </a>
                                     @if($p->invoice && $p->customer->no_whatsapp)
                                         <button type="button" onclick="openKirimInvoiceModal({{ $p->invoice->id_invoice }}, '{{ addslashes($p->invoice->nomor_invoice) }}', '{{ addslashes($p->customer->no_whatsapp) }}', '{{ addslashes((string) $p->customer->email) }}')"
-                                            class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
+                                            class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>
                                             </svg>
@@ -174,7 +174,7 @@
             <div>
                 <p class="text-[12px] font-semibold text-gray-400 uppercase tracking-wide mb-1">Kirim faktur</p>
                 <h3 class="font-bold text-[18px] text-gray-900 tracking-tight">Kirim invoice</h3>
-                <p class="font-mono text-[12px] text-[#e5253b] font-bold tabular-nums mt-1" id="kirim_modal_nomor">—</p>
+                <p class="font-mono text-[12px] text-accent-600 font-bold tabular-nums mt-1" id="kirim_modal_nomor">—</p>
             </div>
             <button type="button" onclick="closeKirimInvoiceModal()"
                 class="text-gray-400 hover:text-gray-700 text-xl leading-none transition-colors">&times;</button>
@@ -186,7 +186,7 @@
                 <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Channel pengiriman</label>
                 <select name="channel" id="kirim_modal_channel"
                     class="w-full h-11 px-4 text-[13px] rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="WhatsApp">WhatsApp</option>
                     <option value="Email">Email</option>
                 </select>
@@ -195,7 +195,7 @@
                 <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Tujuan</label>
                 <input type="text" name="tujuan" id="kirim_modal_tujuan" required
                     class="w-full h-11 px-4 text-[13px] font-mono rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
             </div>
             <div class="rounded-xl bg-accent-50 border border-accent-100 px-3.5 py-2.5 text-[12px] text-accent-700">
                 Gateway eksternal dibatasi 10 detik — bila gagal, unduh PDF manual sebagai fallback.
@@ -206,7 +206,7 @@
                     Batal
                 </button>
                 <button type="submit"
-                    class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                    class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                     Kirim sekarang
                 </button>
             </div>

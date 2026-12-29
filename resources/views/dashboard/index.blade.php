@@ -153,7 +153,7 @@
                 'Siap Diambil'    => ['dot' => '#16a34a', 'next' => 'Selesai',         'btn' => 'Selesaikan', 'btnOutline' => false],
             ];
             $groupedOrders = $pesananAktif->groupBy('status_pesanan');
-            $avPalette = ['#e5253b', '#c51d31', '#2563eb', '#059669', '#b45309'];
+            $avPalette = ['#7c3aed', '#6d28d9', '#2563eb', '#059669', '#b45309'];
         @endphp
 
         <p class="production-help">Seret kartu ke tahap berikutnya atau gunakan tombol pada kartu. Kartu antrean terbaru tersedia pada panel ringkasan di atas.</p>

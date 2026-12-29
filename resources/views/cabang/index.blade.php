@@ -9,7 +9,7 @@
         <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">Cabang workshop</h1>
     </div>
     <button type="button" onclick="openCabangModal()"
-            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700
                    text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all shrink-0">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
              stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
@@ -24,7 +24,7 @@
     <div class="flex flex-wrap gap-2 mt-3">
         @foreach($mapBranches as $branch)
             @if($branch->latitude !== null && $branch->longitude !== null)
-                <button type="button" data-map-branch="{{ $branch->id_cabang }}" class="rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-[#c51d31] hover:bg-accent-50">{{ $branch->nama_cabang }}</button>
+                <button type="button" data-map-branch="{{ $branch->id_cabang }}" class="rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-accent-700 hover:bg-accent-50">{{ $branch->nama_cabang }}</button>
             @else
                 <button type="button" onclick="editCabangById({{ $branch->id_cabang }})" class="rounded-full border border-gray-200 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50">Atur pin · {{ $branch->nama_cabang }}</button>
             @endif
@@ -36,7 +36,7 @@
 <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm mb-4 px-4 py-3 animate-slide-up">
     <form action="{{ route('cabang.index') }}" method="GET"
           class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-9 w-full sm:w-72
-                 focus-within:bg-white focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+                 focus-within:bg-white focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
         <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -101,19 +101,19 @@
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Nama cabang</label>
                 <input id="c-nama" name="nama_cabang" type="text" required
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-all">
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Alamat lengkap</label>
                 <textarea id="c-alamat" name="alamat" rows="3" required
                           class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                                 focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all resize-none"></textarea>
+                                 focus:outline-none focus:bg-white focus:border-accent-600 transition-all resize-none"></textarea>
             </div>
             <div>
                 <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">No. telepon</label>
                 <input id="c-telp" name="no_telp" type="text" required
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
             </div>
             <div>
                 <p class="text-[13px] font-semibold text-gray-700 mb-1">Titik lokasi cabang</p>
@@ -127,14 +127,14 @@
                         <input id="c-longitude" name="longitude" type="number" step="any" min="-180" max="180" class="w-full border border-gray-200 rounded-lg p-2 text-sm">
                     </label>
                 </div>
-                <button type="button" onclick="clearBranchPin()" class="text-xs text-[#c51d31] mt-2">Hapus pin</button>
-                <a id="branch-address-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="block text-xs text-[#c51d31] mt-2">Cari alamat di Google Maps ↗</a>
+                <button type="button" onclick="clearBranchPin()" class="text-xs text-accent-700 mt-2">Hapus pin</button>
+                <a id="branch-address-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="block text-xs text-accent-700 mt-2">Cari alamat di Google Maps ↗</a>
             </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" onclick="closeModal('cabang-modal')"
                         class="h-9 px-4 rounded-full border border-gray-200 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 transition-colors">Batal</button>
                 <button type="submit"
-                        class="h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-sm shadow-accent-500/20 transition-all">Simpan</button>
             </div>
         </form>

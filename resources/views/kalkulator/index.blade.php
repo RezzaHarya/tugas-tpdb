@@ -24,14 +24,14 @@
                     <input name="jumlah" type="number" min="12" value="{{ old('jumlah', $input['jumlah']) }}" required
                            class="w-full h-10 px-3 rounded-xl bg-gray-50 border {{ $errors->has('jumlah') ? 'border-rose-400' : 'border-gray-200' }}
                                   text-[14px] font-mono font-bold text-gray-900 tabular-nums
-                                  focus:outline-none focus:bg-white focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
+                                  focus:outline-none focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-all">
                     @error('jumlah')<p class="mt-1 text-[12px] text-rose-600">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Keanggotaan</label>
                     <select name="kategori_customer"
                             class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                   focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                   focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                         <option value="Member" {{ old('kategori_customer',$input['kategori_customer'])==='Member'?'selected':'' }}>Member (diskon otomatis)</option>
                         <option value="Non-Member" {{ old('kategori_customer',$input['kategori_customer'])==='Non-Member'?'selected':'' }}>Non-Member</option>
                     </select>
@@ -44,15 +44,15 @@
                     @foreach($bahans as $b)
                         <label class="cursor-pointer rounded-xl border p-4 flex items-start gap-3 transition-all
                             {{ (int)old('id_bahan',$input['id_bahan'])===$b->id_bahan
-                                ? 'border-[#e5253b] bg-accent-50 ring-2 ring-accent-500/15'
+                                ? 'border-accent-600 bg-accent-50 ring-2 ring-accent-500/15'
                                 : 'border-gray-200 hover:border-gray-300 bg-white' }}">
                             <input type="radio" name="id_bahan" value="{{ $b->id_bahan }}"
-                                   class="mt-0.5 text-[#e5253b] shrink-0 accent-[#e5253b]"
+                                   class="mt-0.5 text-accent-600 shrink-0 accent-accent-600"
                                    {{ (int)old('id_bahan',$input['id_bahan'])===$b->id_bahan?'checked':'' }}>
                             <div>
                                 <div class="text-[13px] font-semibold text-gray-900">{{ $b->nama_bahan }}</div>
                                 <div class="text-[12px] text-gray-400">{{ $b->gramasi ?? '—' }}</div>
-                                <div class="mt-1 font-mono text-[12px] font-bold text-[#e5253b] tabular-nums">
+                                <div class="mt-1 font-mono text-[12px] font-bold text-accent-600 tabular-nums">
                                     Rp {{ number_format($b->hargaAktif->nilai_harga??32000,0,',','.') }}/pcs
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                     <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Ukuran acuan</label>
                     <select name="id_ukuran"
                             class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                   focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                   focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                         @foreach($ukurans as $u)
                             <option value="{{ $u->id_ukuran }}" {{ (int)old('id_ukuran',$input['id_ukuran'])===$u->id_ukuran?'selected':'' }}>
                                 {{ $u->nama_ukuran }}{{ $u->biaya_tambahan>0?' (+Rp '.number_format($u->biaya_tambahan,0,',','.').')':' (standar)' }}
@@ -80,7 +80,7 @@
                            value="{{ old('titik_sablon',$input['titik_sablon']) }}" required
                            class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200
                                   text-[14px] font-mono font-bold text-gray-900 tabular-nums
-                                  focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                  focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 </div>
             </div>
 
@@ -90,15 +90,15 @@
                     @foreach($sablons as $s)
                         <label class="cursor-pointer rounded-xl border p-4 flex items-start gap-3 transition-all
                             {{ (int)old('id_jenis_sablon',$input['id_jenis_sablon'])===$s->id_jenis_sablon
-                                ? 'border-[#e5253b] bg-accent-50 ring-2 ring-accent-500/15'
+                                ? 'border-accent-600 bg-accent-50 ring-2 ring-accent-500/15'
                                 : 'border-gray-200 hover:border-gray-300 bg-white' }}">
                             <input type="radio" name="id_jenis_sablon" value="{{ $s->id_jenis_sablon }}"
-                                   class="mt-0.5 shrink-0 accent-[#e5253b]"
+                                   class="mt-0.5 shrink-0 accent-accent-600"
                                    {{ (int)old('id_jenis_sablon',$input['id_jenis_sablon'])===$s->id_jenis_sablon?'checked':'' }}>
                             <div>
                                 <div class="text-[13px] font-semibold text-gray-900">{{ $s->nama_sablon }}</div>
                                 <div class="text-[12px] text-gray-400">{{ $s->area_cetak ?? '—' }}</div>
-                                <div class="mt-1 font-mono text-[12px] font-bold text-[#e5253b] tabular-nums">
+                                <div class="mt-1 font-mono text-[12px] font-bold text-accent-600 tabular-nums">
                                     Rp {{ number_format($s->tarif,0,',','.') }}/titik
                                 </div>
                             </div>
@@ -113,20 +113,20 @@
                     @if($user->isAdmin())
                         <span class="text-[12px] font-semibold text-amber-600">Terkunci 30% untuk Admin</span>
                     @else
-                        <span class="text-[12px] font-semibold text-[#e5253b]">Owner: bebas atur</span>
+                        <span class="text-[12px] font-semibold text-accent-600">Owner: bebas atur</span>
                     @endif
                 </div>
                 <input name="margin_persen" type="number" min="0" max="200"
                        value="{{ $user->isAdmin()?30:old('margin_persen',$input['margin_persen']) }}"
                        {{ $user->isAdmin()?'readonly':'' }}
                        class="w-full h-10 px-3 rounded-xl border border-gray-200 text-[14px] font-mono font-bold
-                              text-gray-900 tabular-nums focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all
+                              text-gray-900 tabular-nums focus:outline-none focus:bg-white focus:border-accent-600 transition-all
                               {{ $user->isAdmin()?'bg-gray-100 text-gray-400 cursor-not-allowed':'bg-gray-50' }}">
             </div>
 
             <div class="flex justify-end pt-2">
                 <button type="submit"
-                        class="h-10 px-7 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="h-10 px-7 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-md shadow-accent-500/25 transition-all">
                     Hitung estimasi
                 </button>
@@ -197,7 +197,7 @@
                     'jumlah'          => $input['jumlah'],
                     'margin_persen'   => $estimasi['margin_persen'],
                 ]) }}"
-                   class="mt-4 w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px]
+                   class="mt-4 w-full h-10 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px]
                           font-semibold shadow-md shadow-accent-500/25 flex items-center justify-center transition-all">
                     Buat pesanan dengan nilai ini
                 </a>

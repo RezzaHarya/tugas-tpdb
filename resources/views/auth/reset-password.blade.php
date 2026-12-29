@@ -12,7 +12,7 @@
     <div class="w-full max-w-sm">
 
         <div class="flex items-center gap-3 mb-10">
-            <div class="w-9 h-9 rounded-xl bg-[#e5253b] flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-accent-600 flex items-center justify-center shrink-0">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>
                 </svg>
@@ -41,7 +41,7 @@
                 <input id="password" name="password" type="password" required autocomplete="new-password"
                        class="w-full h-11 px-4 rounded-xl bg-white border {{ $errors->has('password') ? 'border-rose-400' : 'border-gray-200' }}
                               text-[14px] text-gray-900 placeholder-gray-400
-                              focus:outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-colors">
+                              focus:outline-none focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-colors">
                 @error('password')<p class="mt-1.5 text-[12px] text-rose-600">{{ $message }}</p>@enderror
             </div>
 
@@ -50,11 +50,11 @@
                 <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password"
                        class="w-full h-11 px-4 rounded-xl bg-white border border-gray-200
                               text-[14px] text-gray-900 placeholder-gray-400
-                              focus:outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-colors">
+                              focus:outline-none focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-colors">
             </div>
 
             <button type="submit"
-                    class="w-full h-11 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+                    class="w-full h-11 rounded-full bg-accent-600 hover:bg-accent-700
                            text-white text-[14px] font-semibold shadow-md shadow-accent-500/20 transition-colors">
                 Simpan kata sandi baru
             </button>

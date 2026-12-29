@@ -591,12 +591,17 @@
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 160ms var(--ease), border-color 160ms var(--ease),
-        color 160ms var(--ease);
+    transition: transform 150ms var(--ease), background-color 160ms var(--ease),
+        border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
 }
 
 .btn:active {
-    transform: scale(0.985);
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 70ms;
 }
 
 .btn-sm {
@@ -2627,16 +2632,20 @@ select.field-input {
 
 /* ───────────── Scroll choreography between sections ───────────── */
 main > section {
-    --sec-rise: 0px;
-    --sec-tilt: 0deg;
-    --sec-scale: 1;
+    --sec-rise: 34px;
+    --sec-tilt: 2.4deg;
+    --sec-scale: 0.986;
     transform-origin: 50% 0%;
+    transition: transform 560ms var(--ease-smooth);
     transform: perspective(1400px) translate3d(0, var(--sec-rise), 0) rotateX(var(--sec-tilt))
         scale(var(--sec-scale));
 }
 
 main > section.is-flowing {
     will-change: transform;
+    --sec-rise: 0px;
+    --sec-tilt: 0deg;
+    --sec-scale: 1;
 }
 
 /* ───────────── Scroll reveal (subtle) ───────────── */
@@ -2674,6 +2683,39 @@ main > section.is-flowing {
 .reveal-delay-3 { transition-delay: 180ms; }
 .reveal-delay-4 { transition-delay: 240ms; }
 .reveal-delay-5 { transition-delay: 300ms; }
+
+/* Consistent tactile feedback for interactive controls across the landing page. */
+button,
+[role='button'] {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 150ms var(--ease), box-shadow 160ms var(--ease),
+        background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+}
+
+button:disabled,
+[role='button'][aria-disabled='true'] {
+    cursor: not-allowed;
+}
+
+button:not(:disabled):hover:not(.lookbook-arrow):not(.fabric-dot):not(.video-play-btn),
+[role='button']:not([aria-disabled='true']):hover {
+    transform: translateY(-1px);
+}
+
+button:not(:disabled):active:not(.lookbook-arrow):not(.fabric-dot):not(.video-play-btn),
+[role='button']:not([aria-disabled='true']):active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 70ms;
+}
+
+.lookbook-arrow:active { transform: translateY(-50%) scale(0.96); }
+.fabric-dot:active { transform: scale(0.92); }
+.video-play-btn:active { transform: scale(0.94); }
 
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion: reduce) {

@@ -13,7 +13,7 @@
             <a href="{{ route('master.index', ['tab' => $key]) }}"
                class="h-8 px-4 inline-flex items-center rounded-full text-[13px] font-semibold transition-all
                       {{ $tab === $key
-                          ? 'bg-[#e5253b] text-white'
+                          ? 'bg-accent-600 text-white'
                           : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50' }}">
                 {{ $label }}
             </a>
@@ -22,7 +22,7 @@
 </div>
 
 @php
-    $masterChartColors = ['#e5253b', '#2563eb', '#f59e0b', '#16a34a'];
+    $masterChartColors = ['#7c3aed', '#2563eb', '#f59e0b', '#16a34a'];
     $masterChartTotal = array_sum($masterCounts);
     $masterChartStart = 0;
     $masterChartColorIndex = 0;
@@ -61,7 +61,7 @@
             @forelse($tarifSablonChart as $sablon)
                 <div class="analytics-horizontal-row">
                     <div><span>{{ $sablon->nama_sablon }}</span><strong>Rp {{ number_format($sablon->tarif, 0, ',', '.') }}</strong></div>
-                    <div class="analytics-horizontal-track"><i style="width:{{ round($sablon->tarif / $maxTarifSablon * 100) }}%; background:#e5253b"></i></div>
+                    <div class="analytics-horizontal-track"><i style="width:{{ round($sablon->tarif / $maxTarifSablon * 100) }}%; background:#7c3aed"></i></div>
                 </div>
             @empty
                 <p class="analytics-empty">Belum ada data tarif sablon.</p>
@@ -129,15 +129,15 @@
                 @csrf
                 <input name="nama_bahan" type="text" required placeholder="Cotton Combed 20s"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="gramasi" type="text" placeholder="190-200 gsm"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="nilai_harga" type="number" min="1000" required placeholder="HPP (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="w-full h-10 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-md shadow-accent-500/25 transition-all">
                     Simpan bahan
                 </button>
@@ -180,12 +180,12 @@
                 @csrf
                 <input name="nama_ukuran" type="text" required placeholder="Nama ukuran (mis. 4XL)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="biaya_tambahan" type="number" min="0" value="0" required placeholder="Biaya tambahan (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="w-full h-10 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-md shadow-accent-500/25 transition-all">
                     Simpan ukuran
                 </button>
@@ -230,15 +230,15 @@
                 @csrf
                 <input name="nama_sablon" type="text" required placeholder="Nama teknik sablon"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="area_cetak" type="text" placeholder="Area cetak (A3 / A4 / Logo)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="tarif" type="number" min="1000" required placeholder="Tarif (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="w-full h-10 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-md shadow-accent-500/25 transition-all">
                     Simpan sablon
                 </button>
@@ -262,7 +262,7 @@
                     @foreach($potongans as $pt)
                         <tr class="hover:bg-gray-50/60 transition-colors group">
                             <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-gray-900 tabular-nums">Rp {{ number_format($pt->batas_min_nilai_pesanan, 0, ',', '.') }}</td>
-                            <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-[#e5253b] tabular-nums">{{ $pt->persentase_potongan }}%</td>
+                            <td class="px-5 py-3.5 font-mono font-bold text-[13px] text-accent-600 tabular-nums">{{ $pt->persentase_potongan }}%</td>
                             <td class="px-5 py-3.5 font-mono text-[12px] text-gray-500 tabular-nums">
                                 {{ $pt->tanggal_mulai->format('d-m-Y') }} s/d {{ $pt->tanggal_akhir ? $pt->tanggal_akhir->format('d-m-Y') : 'Aktif terus' }}
                             </td>
@@ -285,26 +285,26 @@
                 @csrf
                 <input name="batas_min_nilai_pesanan" type="number" min="0" required placeholder="Batas minimal nilai (Rp)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <input name="persentase_potongan" type="number" min="1" max="50" required placeholder="Diskon (%)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[12px] font-semibold text-gray-600 mb-1">Mulai</label>
                         <input name="tanggal_mulai" type="date" value="{{ date('Y-m-d') }}" required
                                class="w-full h-9 px-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[12px]
-                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                     </div>
                     <div>
                         <label class="block text-[12px] font-semibold text-gray-600 mb-1">Akhir (opsional)</label>
                         <input name="tanggal_akhir" type="date"
                                class="w-full h-9 px-2.5 rounded-xl bg-gray-50 border border-gray-200 text-[12px]
-                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                     </div>
                 </div>
                 <button type="submit"
-                        class="w-full h-10 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                        class="w-full h-10 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                shadow-md shadow-accent-500/25 transition-all">
                     Simpan aturan
                 </button>

@@ -22,7 +22,7 @@
                     <span class="h-1.5 w-1.5 rounded-full {{ $pesanan->status_pembayaran === 'Lunas' ? 'bg-emerald-600' : 'bg-amber-600' }}"></span>
                     {{ $pesanan->status_pembayaran }}
                 </span>
-                <p class="font-mono text-base font-semibold text-[#c51d31] mt-1 tabular-nums">{{ $invoice->nomor_invoice }}</p>
+                <p class="font-mono text-base font-semibold text-accent-700 mt-1 tabular-nums">{{ $invoice->nomor_invoice }}</p>
                 <p class="text-xs text-[#64748B] font-mono tabular-nums">Tanggal: {{ $invoice->tanggal_invoice->format('d M Y') }}</p>
             </div>
         </div>
@@ -113,7 +113,7 @@
         <div class="bg-white rounded-xl border border-[#E2E8F0] p-5 space-y-2.5">
             <h3 class="text-sm font-medium text-[#0F172A]">Aksi dokumen</h3>
             <a href="{{ route('invoice.pdf', $pesanan->id_pesanan) }}"
-                class="w-full h-9 inline-flex items-center justify-center rounded-lg bg-[#e5253b] hover:bg-[#c51d31] text-white text-xs font-medium transition-colors">
+                class="w-full h-9 inline-flex items-center justify-center rounded-lg bg-accent-600 hover:bg-accent-700 text-white text-xs font-medium transition-colors">
                 Unduh invoice PDF
             </a>
             <a href="{{ route('invoice.index') }}"
@@ -130,7 +130,7 @@
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1">Channel pengiriman</label>
                     <select name="channel" id="channelSelect" onchange="updateTujuan()"
-                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#e5253b]">
+                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-accent-600">
                         <option value="WhatsApp">WhatsApp</option>
                         <option value="Email">Email</option>
                     </select>
@@ -138,9 +138,9 @@
                 <div>
                     <label class="block text-xs font-medium text-[#334155] mb-1">Tujuan</label>
                     <input type="text" name="tujuan" id="tujuanInput" value="{{ $pesanan->customer->no_whatsapp }}" required
-                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-[#e5253b]">
+                        class="w-full h-9 px-3 text-[13px] bg-[#F7F8FA] border border-[#CBD5E1] rounded-lg focus:outline-none focus:bg-white focus:border-accent-600">
                 </div>
-                <button type="submit" class="w-full h-9 rounded-lg bg-[#e5253b] hover:bg-[#c51d31] text-white text-xs font-medium transition-colors">
+                <button type="submit" class="w-full h-9 rounded-lg bg-accent-600 hover:bg-accent-700 text-white text-xs font-medium transition-colors">
                     Kirim sekarang
                 </button>
             </form>

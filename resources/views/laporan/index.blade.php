@@ -21,7 +21,7 @@
         <form method="GET" action="{{ route('laporan.index') }}" class="flex flex-wrap items-center gap-3">
             <select name="bulan"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                       focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 @for($m = 1; $m <= 12; $m++)
                     <option value="{{ $m }}" @selected($bulan === $m)>
                         {{ \Carbon\Carbon::create()->month($m)->translatedFormat('F') }}
@@ -31,7 +31,7 @@
 
             <select name="tahun"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                       focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 @for($y = now()->year; $y >= now()->year - 3; $y--)
                     <option value="{{ $y }}" @selected($tahun === $y)>{{ $y }}</option>
                 @endfor
@@ -40,7 +40,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang (konsolidasi)</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected($cabangId == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -49,7 +49,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Tampilkan
             </button>
 
@@ -70,7 +70,7 @@
             <div class="flex items-center justify-between">
                 <p class="text-[12px] font-semibold text-gray-400 uppercase tracking-wide">Total pesanan &amp; qty</p>
                 <div class="w-8 h-8 rounded-xl bg-accent-50 flex items-center justify-center">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5253b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M8.25 6h7.5v2.25h-7.5V6zM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.613 4.5 4.698V18a2.25 2.25 0 002.25 2.25h10.5A2.25 2.25 0 0019.5 18V4.698c0-1.085-.807-1.998-1.907-2.126A48.507 48.507 0 0012 2.25z"/>
                     </svg>
                 </div>
@@ -176,7 +176,7 @@
             </div>
             <div class="report-value-bars">
                 @foreach([
-                    ['label' => 'Omzet', 'value' => $omzetPeriode, 'color' => '#e5253b'],
+                    ['label' => 'Omzet', 'value' => $omzetPeriode, 'color' => '#7c3aed'],
                     ['label' => 'Terbayar', 'value' => $terbayarPeriode, 'color' => '#16a34a'],
                     ['label' => 'Sisa piutang', 'value' => $piutangPeriode, 'color' => '#f59e0b'],
                     ['label' => 'HPP dasar', 'value' => (int) $ringkasan['estimasi_hpp'], 'color' => '#64748b'],
@@ -222,15 +222,15 @@
         <div class="report-trend-chart">
             <svg viewBox="0 0 986 242" role="img" aria-label="Grafik omzet bulanan sepanjang tahun {{ $tahun }}">
                 <defs>
-                    <linearGradient id="omzetTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e5253b" stop-opacity=".22"/><stop offset="100%" stop-color="#e5253b" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="omzetTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
                 </defs>
                 @foreach([48, 98, 148, 198] as $gridY)
                     <line x1="42" x2="944" y1="{{ $gridY }}" y2="{{ $gridY }}" stroke="#e7ebf0" stroke-width="1" />
                 @endforeach
                 <polygon points="{{ $omzetArea }}" fill="url(#omzetTrendFill)" />
-                <polyline points="{{ $omzetLine }}" fill="none" stroke="#e5253b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="{{ $omzetLine }}" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
                 @foreach($omzetPoints as $index => $point)
-                    <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $bulan ? 6 : 3.5 }}" fill="{{ $index + 1 === $bulan ? '#e5253b' : '#fff' }}" stroke="#e5253b" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: Rp {{ number_format($point['value'], 0, ',', '.') }}</title></circle>
+                    <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $bulan ? 6 : 3.5 }}" fill="{{ $index + 1 === $bulan ? '#7c3aed' : '#fff' }}" stroke="#7c3aed" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: Rp {{ number_format($point['value'], 0, ',', '.') }}</title></circle>
                     <text x="{{ $point['x'] }}" y="228" text-anchor="middle" class="report-trend-month">{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('M') }}</text>
                 @endforeach
             </svg>
@@ -262,7 +262,7 @@
                     @forelse($pesananList as $p)
                         <tr class="hover:bg-gray-50/60 transition-colors">
                             <td class="px-5 py-4">
-                                <div class="font-mono font-bold tabular-nums text-[12.5px] text-[#e5253b]">{{ $p->nomor_pesanan }}</div>
+                                <div class="font-mono font-bold tabular-nums text-[12.5px] text-accent-600">{{ $p->nomor_pesanan }}</div>
                                 <div class="text-[11px] text-gray-400 font-mono tabular-nums mt-0.5">{{ $p->tanggal_pesan->format('d M Y') }}</div>
                             </td>
                             <td class="px-5 py-4">

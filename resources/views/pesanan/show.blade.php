@@ -26,7 +26,7 @@
             Invoice
         </a>
         <a href="{{ route('wop.preview', $pesanan->id_pesanan) }}"
-           class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+           class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700
                   text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all">
             SPK / WOP
         </a>
@@ -39,7 +39,7 @@
         <div>
             <div class="flex items-center gap-2.5 mb-1">
                 @php
-                    $avColors = ['#e5253b','#2563eb','#059669','#d97706','#dc2626'];
+                    $avColors = ['#7c3aed','#2563eb','#059669','#d97706','#dc2626'];
                     $avBg = $avColors[$pesanan->id_customer % count($avColors)];
                     $words = explode(' ', $pesanan->customer->nama);
                     $av = strtoupper(substr($words[0],0,1).(isset($words[1])?substr($words[1],0,1):''));
@@ -48,7 +48,7 @@
                      style="background:{{ $avBg }}">{{ $av }}</div>
                 <span class="font-bold text-[16px] text-gray-900">{{ $pesanan->customer->nama }}</span>
                 @if($pesanan->customer->kategori === 'Member')
-                    <span class="inline-flex items-center h-5 px-2 rounded-full bg-accent-50 text-[#e5253b] text-[10px] font-bold">Member</span>
+                    <span class="inline-flex items-center h-5 px-2 rounded-full bg-accent-50 text-accent-600 text-[10px] font-bold">Member</span>
                 @endif
             </div>
             <div class="text-[13px] text-gray-500 ml-10">
@@ -82,13 +82,13 @@
             @csrf @method('PATCH')
             <select name="status_pesanan"
                     class="h-9 pl-3 pr-7 rounded-full bg-gray-50 border border-gray-200 text-[13px] font-medium text-gray-700
-                           focus:outline-none focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
+                           focus:outline-none focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-all">
                 @foreach($stages as $st)
                     <option value="{{ $st }}" {{ $pesanan->status_pesanan === $st ? 'selected' : '' }}>{{ $st }}</option>
                 @endforeach
             </select>
             <button type="submit"
-                    class="h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                    class="h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                            shadow-sm shadow-accent-500/25 transition-all">
                 Perbarui
             </button>
@@ -102,17 +102,17 @@
             @endphp
             <div class="rounded-xl border p-3
                 {{ $done   ? 'border-emerald-100 bg-emerald-50'
-                          : ($active ? 'border-[#e5253b] bg-accent-50'
+                          : ($active ? 'border-accent-600 bg-accent-50'
                                      : 'border-gray-100 bg-gray-50') }}">
                 <span class="inline-flex w-5 h-5 rounded-full text-[11px] font-bold items-center justify-center mb-2
                     {{ $done   ? 'bg-emerald-500 text-white'
-                              : ($active ? 'bg-[#e5253b] text-white'
+                              : ($active ? 'bg-accent-600 text-white'
                                          : 'bg-gray-200 text-gray-500') }}">
                     {{ $idx + 1 }}
                 </span>
                 <div class="text-[11px] font-semibold leading-tight
                     {{ $done   ? 'text-emerald-700'
-                              : ($active ? 'text-[#e5253b]'
+                              : ($active ? 'text-accent-600'
                                          : 'text-gray-400') }}">
                     {{ $st }}
                 </div>
@@ -151,7 +151,7 @@
             @if($pesanan->file_desain)
                 <div>
                     <a href="{{ asset('storage/'.$pesanan->file_desain) }}" target="_blank"
-                       class="text-[13px] font-semibold text-[#e5253b] hover:underline">
+                       class="text-[13px] font-semibold text-accent-600 hover:underline">
                         Lihat lampiran desain →
                     </a>
                 </div>
@@ -201,11 +201,11 @@
                     <input name="nominal" type="number" min="1" max="{{ $pesanan->sisa_piutang }}"
                            value="{{ $pesanan->sisa_piutang }}" required
                            class="h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono font-bold
-                                  text-gray-900 tabular-nums focus:outline-none focus:border-[#e5253b]
+                                  text-gray-900 tabular-nums focus:outline-none focus:border-accent-600
                                   focus:ring-2 focus:ring-accent-500/15 transition-all">
                     <select name="metode_pembayaran"
                             class="h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                   focus:outline-none focus:border-[#e5253b] transition-all">
+                                   focus:outline-none focus:border-accent-600 transition-all">
                         <option value="Transfer Bank">Transfer Bank</option>
                         <option value="Tunai">Tunai</option>
                         <option value="QRIS">QRIS</option>

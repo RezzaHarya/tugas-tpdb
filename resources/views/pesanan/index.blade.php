@@ -12,7 +12,7 @@
         <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">Pesanan</h1>
     </div>
     <a href="{{ route('pesanan.create') }}"
-       class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+       class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700
               text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all shrink-0">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -28,7 +28,7 @@
     <div class="px-4 py-3 border-b border-gray-100 flex flex-wrap items-center gap-3">
         <form action="{{ route('pesanan.index') }}" method="GET" id="filter-form"
               class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-9
-                     w-full sm:w-72 focus-within:bg-white focus-within:border-[#e5253b]
+                     w-full sm:w-72 focus-within:bg-white focus-within:border-accent-600
                      focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
             <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -47,7 +47,7 @@
         @if($user->isOwner())
             <select onchange="document.getElementById('hidden-cabang').value=this.value;document.getElementById('filter-form').submit()"
                     class="h-9 pl-3 pr-7 rounded-full bg-gray-50 border border-gray-200
-                           text-[13px] text-gray-700 focus:outline-none focus:border-[#e5253b] transition-all">
+                           text-[13px] text-gray-700 focus:outline-none focus:border-accent-600 transition-all">
                 <option value="">Semua cabang</option>
                 @foreach($cabangs as $cb)
                     <option value="{{ $cb->id_cabang }}" {{ (string)$cabangId===(string)$cb->id_cabang?'selected':'' }}>
@@ -71,7 +71,7 @@
             <a href="{{ route('pesanan.index', array_merge(request()->except('status_pembayaran','page'), ['status_pembayaran'=>$p['val']])) }}"
                class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-[12px] font-semibold transition-all
                       {{ $statusBayar === $p['val']
-                          ? 'bg-[#e5253b] text-white'
+                          ? 'bg-accent-600 text-white'
                           : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                 {{ $p['label'] }}
                 @if($p['val'] === '' && $pesanans->total() > 0)
@@ -95,7 +95,7 @@
 @php
     $orderChartColors = [
         'Menunggu Bahan' => '#94a3b8', 'Produksi Sablon' => '#d97706',
-        'Selesai Sablon' => '#2563eb', 'Siap Diambil' => '#16a34a', 'Selesai' => '#e5253b',
+        'Selesai Sablon' => '#2563eb', 'Siap Diambil' => '#16a34a', 'Selesai' => '#7c3aed',
     ];
     $orderChartTotal = (int) $statusPesananChart->sum();
     $orderChartOffset = 0;
@@ -139,7 +139,7 @@
             <span class="analytics-total">{{ $statusBayar !== '' ? $statusBayar : 'Semua status' }}</span>
         </div>
         <div class="analytics-horizontal-bars">
-            @foreach(['Lunas' => '#16a34a', 'DP 50%' => '#f59e0b', 'Belum Bayar' => '#e5253b'] as $paymentStatus => $color)
+            @foreach(['Lunas' => '#16a34a', 'DP 50%' => '#f59e0b', 'Belum Bayar' => '#dc2626'] as $paymentStatus => $color)
                 @php $paymentCount = (int) ($statusBayarChart[$paymentStatus] ?? 0); @endphp
                 <div class="analytics-horizontal-row">
                     <div><span>{{ $paymentStatus }}</span><strong>{{ $paymentCount }} order</strong></div>
@@ -183,15 +183,15 @@
     <div class="report-trend-chart">
         <svg viewBox="0 0 986 242" role="img" aria-label="Grafik jumlah pesanan setiap bulan sepanjang tahun {{ $trendYear }}">
             <defs>
-                <linearGradient id="ordersTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e5253b" stop-opacity=".22"/><stop offset="100%" stop-color="#e5253b" stop-opacity="0"/></linearGradient>
+                <linearGradient id="ordersTrendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
             </defs>
             @foreach([48, 98, 148, 198] as $gridY)
                 <line x1="42" x2="944" y1="{{ $gridY }}" y2="{{ $gridY }}" stroke="#e7ebf0" stroke-width="1" />
             @endforeach
             <polygon points="{{ $monthlyOrderArea }}" fill="url(#ordersTrendFill)" />
-            <polyline points="{{ $monthlyOrderLine }}" fill="none" stroke="#e5253b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="{{ $monthlyOrderLine }}" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
             @foreach($monthlyOrderPoints as $index => $point)
-                <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $trendMonth ? 6 : 3.5 }}" fill="{{ $index + 1 === $trendMonth ? '#e5253b' : '#fff' }}" stroke="#e5253b" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: {{ $point['value'] }} order</title></circle>
+                <circle cx="{{ $point['x'] }}" cy="{{ round($point['y'], 1) }}" r="{{ $index + 1 === $trendMonth ? 6 : 3.5 }}" fill="{{ $index + 1 === $trendMonth ? '#7c3aed' : '#fff' }}" stroke="#7c3aed" stroke-width="2"><title>{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('F') }}: {{ $point['value'] }} order</title></circle>
                 <text x="{{ $point['x'] }}" y="228" text-anchor="middle" class="report-trend-month">{{ \Carbon\Carbon::create()->month($index + 1)->translatedFormat('M') }}</text>
             @endforeach
         </svg>
@@ -226,7 +226,7 @@
                         @php
                             $near   = $p->deadline && $p->status_pesanan !== 'Selesai' && $p->deadline->lte(now()->addDays(3));
                             $overdue= $p->deadline && $p->sisa_piutang > 0 && $p->deadline->lt(now()->startOfDay());
-                            $avColors = ['#e5253b','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
+                            $avColors = ['#7c3aed','#2563eb','#059669','#d97706','#dc2626','#0891b2'];
                             $avBg     = $avColors[$p->id_customer % count($avColors)];
                             $words    = explode(' ', $p->customer->nama);
                             $av       = strtoupper(substr($words[0],0,1).(isset($words[1])?substr($words[1],0,1):''));
@@ -234,7 +234,7 @@
                         <tr class="hover:bg-gray-50/60 transition-colors group">
                             <td class="px-5 py-3.5">
                                 <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
-                                   class="font-mono text-[12px] font-bold text-[#e5253b] hover:underline tabular-nums">
+                                   class="font-mono text-[12px] font-bold text-accent-600 hover:underline tabular-nums">
                                     {{ $p->nomor_pesanan }}
                                 </a>
                             </td>
@@ -246,7 +246,7 @@
                                     <div>
                                         <div class="text-[13px] font-semibold text-gray-900">{{ $p->customer->nama }}</div>
                                         @if($p->customer->kategori === 'Member')
-                                            <span class="text-[10px] font-bold text-[#e5253b]">Member</span>
+                                            <span class="text-[10px] font-bold text-accent-600">Member</span>
                                         @endif
                                     </div>
                                 </div>
@@ -298,7 +298,7 @@
                             <td class="px-5 py-3.5">
                                 <div class="flex items-center gap-1.5 ">
                                     <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
-                                       class="h-7 px-3 rounded-xl bg-accent-50 text-[#e5253b] text-[12px] font-semibold
+                                       class="h-7 px-3 rounded-xl bg-accent-50 text-accent-600 text-[12px] font-semibold
                                               hover:bg-accent-100 transition-colors inline-flex items-center">
                                         Detail
                                     </a>

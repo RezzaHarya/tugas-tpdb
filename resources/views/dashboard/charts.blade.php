@@ -4,7 +4,7 @@
         'Produksi Sablon' => '#d97706',
         'Selesai Sablon' => '#2563eb',
         'Siap Diambil' => '#16a34a',
-        'Selesai' => '#e5253b',
+        'Selesai' => 'var(--color-brand)',
     ];
     $chartTotal = $tahapanProduksi->sum();
     $activeTotal = $tahapanProduksi->except('Selesai')->sum();
@@ -178,7 +178,7 @@
         </div>
         <div class="trend-graph">
             <svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Grafik omzet enam bulan terakhir">
-                <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5253b" stop-opacity=".24"/><stop offset="100%" stop-color="#e5253b" stop-opacity=".02"/></linearGradient></defs>
+                <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-brand)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--color-brand)" stop-opacity=".02"/></linearGradient></defs>
                 @foreach([14, 47, 80, 113, 146] as $y)
                     <line x1="0" x2="600" y1="{{ $y }}" y2="{{ $y }}" class="trend-gridline"/>
                 @endforeach
@@ -283,11 +283,11 @@
         </div>
         <div class="insight-pie-row">
             <div class="insight-pie" role="img" aria-label="{{ $memberCount }} member dan {{ $nonMemberCount }} non-member"
-                 style="--pie-share:{{ $memberShare }}%; --pie-primary:#e5253b; --pie-secondary:#2563eb">
+                 style="--pie-share:{{ $memberShare }}%; --pie-primary:var(--color-brand); --pie-secondary:#2563eb">
                 <span>{{ $customerTotal }}<small>orang</small></span>
             </div>
             <ul class="insight-legend">
-                <li><i style="background:#e5253b"></i><span>Member</span><strong>{{ $memberCount }}</strong></li>
+                <li><i style="background:var(--color-brand)"></i><span>Member</span><strong>{{ $memberCount }}</strong></li>
                 <li><i style="background:#2563eb"></i><span>Non-member</span><strong>{{ $nonMemberCount }}</strong></li>
             </ul>
         </div>

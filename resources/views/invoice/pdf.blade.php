@@ -5,13 +5,13 @@
     <title>{{ $invoice->nomor_invoice }}</title>
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #0f172a; margin: 24px; }
-        .header { border-bottom: 2px solid #e5253b; padding-bottom: 14px; margin-bottom: 18px; }
+        .header { border-bottom: 2px solid #7c3aed; padding-bottom: 14px; margin-bottom: 18px; }
         .header-table { width: 100%; border-collapse: collapse; }
         .logo-cell { width: 46px; vertical-align: middle; padding-right: 10px; }
         .logo { width: 44px; height: 44px; border-radius: 6px; display: block; }
         .title { font-size: 18px; font-weight: bold; color: #0f172a; margin: 0; }
         .muted { color: #64748b; font-size: 11px; margin: 2px 0; }
-        .inv-no { font-size: 16px; font-weight: bold; color: #e5253b; text-align: right; }
+        .inv-no { font-size: 16px; font-weight: bold; color: #7c3aed; text-align: right; }
         .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; background: #ede9fe; color: #5b21b6; }
         .info-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
         .info-table td { vertical-align: top; width: 50%; padding: 4px 0; }

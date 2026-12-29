@@ -12,8 +12,8 @@
             if (localStorage.getItem('pc_sidebar_collapsed') === '1') {
                 document.documentElement.classList.add('sb-collapsed');
             }
-            const theme = localStorage.getItem('pc_theme') || 'system';
-            document.documentElement.dataset.theme = theme;
+            document.documentElement.dataset.theme = 'light';
+            localStorage.setItem('pc_theme', 'light');
         } catch (_) { /* Storage may be unavailable in private browsing. */ }
     </script>
     <style>
@@ -166,25 +166,25 @@
                 </a>
             @endforeach
         </nav>
-        <div class="shrink-0 border-t border-white/10 px-3 py-3 space-y-2">
+        <div class="shrink-0 border-t px-3 py-3 space-y-2" style="border-color:var(--color-border)">
             <div class="sb-status-card flex items-center gap-2.5 rounded-xl px-3 py-2.5" style="background:var(--color-sidebar-card)">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                 <div class="min-w-0">
-                    <div class="text-xs font-semibold text-white">Workshop aktif</div>
+                    <div class="text-xs font-semibold" style="color:var(--color-sidebar-active-text)">Workshop aktif</div>
                     <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->isOwner() ? 'Semua cabang terhubung' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</div>
                 </div>
             </div>
             <div class="sb-user-row flex items-center gap-2.5 px-2 py-1.5">
-                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg hover:bg-white/10 transition-colors p-0.5 -m-0.5" title="Profil &amp; keamanan akun">
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background:var(--color-sidebar-active); color:white">
+                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg hover:bg-accent-50 transition-colors p-0.5 -m-0.5" title="Profil &amp; keamanan akun">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background:var(--color-brand); color:white">
                         {{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}
                     </span>
                     <div class="sb-user-meta min-w-0 flex-1">
-                        <div class="text-sm font-medium text-white truncate">{{ $authUser->nama }}</div>
+                        <div class="text-sm font-medium truncate" style="color:var(--color-text-primary)">{{ $authUser->nama }}</div>
                         <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->peran }} &middot; Profil</div>
                     </div>
                 </a>
-                <button type="button" onclick="openLogoutModal()" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0" style="color:var(--color-sidebar-muted)" aria-label="Keluar" title="Keluar">
+                <button type="button" onclick="openLogoutModal()" class="p-1.5 rounded-lg hover:bg-accent-50 shrink-0" style="color:var(--color-sidebar-muted)" aria-label="Keluar" title="Keluar">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>
                     </svg>
@@ -281,9 +281,7 @@
                     </button>
                     <div id="settings-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 p-2" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
                         <p class="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wide" style="color:var(--color-text-muted)">Tema aplikasi</p>
-                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice">Light <span>☀</span></button>
-                        <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="theme-choice">Dark <span>☾</span></button>
-                        <button type="button" data-theme-choice="system" onclick="setAppTheme('system')" class="theme-choice">Sesuai sistem <span>◐</span></button>
+                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice">Terang <span>☀</span></button>
                     </div>
                 </div>
 
@@ -589,6 +587,7 @@ function closeTopMenus() {
     document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'false');
 }
 function setAppTheme(theme) {
+    theme = 'light';
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('pc_theme', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-choice]').forEach((button) => {
@@ -596,9 +595,7 @@ function setAppTheme(theme) {
     });
 }
 function cycleAppTheme() {
-    const modes = ['system', 'light', 'dark'];
-    const current = document.documentElement.dataset.theme || 'system';
-    setAppTheme(modes[(modes.indexOf(current) + 1) % modes.length]);
+    setAppTheme('light');
 }
 function toggleSettingsMenu() {
     const menu = document.getElementById('settings-menu');
@@ -618,7 +615,7 @@ function toggleProfileMenu() {
         document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'true');
     }
 }
-document.querySelectorAll('[data-theme-choice]').forEach((button) => button.classList.toggle('is-selected', button.dataset.themeChoice === (document.documentElement.dataset.theme || 'system')));
+document.querySelectorAll('[data-theme-choice]').forEach((button) => button.classList.toggle('is-selected', button.dataset.themeChoice === 'light'));
 @if($errors->getBag('profile')->any())
 openProfileModal();
 @endif

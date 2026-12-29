@@ -9,7 +9,7 @@
         <h1 class="font-bold text-[30px] text-gray-900 leading-none tracking-tight">Manajemen akun</h1>
     </div>
     <button type="button" onclick="openAkunModal()"
-            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31]
+            class="inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700
                    text-white text-[13px] font-semibold shadow-md shadow-accent-500/25 transition-all shrink-0">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
              stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
@@ -20,7 +20,7 @@
 <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm mb-4 px-4 py-3 animate-slide-up">
     <form action="{{ route('akun.index') }}" method="GET"
           class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-9 w-full sm:w-80
-                 focus-within:bg-white focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+                 focus-within:bg-white focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
         <svg class="text-gray-400 shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -52,12 +52,12 @@
                             <tr class="hover:bg-gray-50/60 transition-colors group">
                                 <td class="px-5 py-3.5 text-[13px] font-semibold text-gray-900">{{ $a->nama }}</td>
                                 <td class="px-5 py-3.5">
-                                    <div class="font-mono text-[12px] font-bold text-[#e5253b]">{{ $a->username }}</div>
+                                    <div class="font-mono text-[12px] font-bold text-accent-600">{{ $a->username }}</div>
                                     <div class="text-[11px] text-gray-400">{{ $a->email }}</div>
                                 </td>
                                 <td class="px-5 py-3.5">
                                     @if($a->isOwner())
-                                        <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-accent-50 text-[#e5253b] text-[11px] font-semibold">Owner</span>
+                                        <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-accent-50 text-accent-600 text-[11px] font-semibold">Owner</span>
                                     @else
                                         <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-gray-100 text-gray-600 text-[11px] font-semibold">Admin</span>
                                     @endif
@@ -124,34 +124,34 @@
                     <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Nama lengkap</label>
                     <input id="f-nama" name="nama" type="text" required
                            class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                                  focus:outline-none focus:bg-white focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 transition-all">
+                                  focus:outline-none focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 transition-all">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Username</label>
                         <input id="f-username" name="username" type="text" required
                                class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] font-mono text-gray-900
-                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                     </div>
                     <div>
                         <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Email</label>
                         <input id="f-email" name="email" type="email" required
                                class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                                      focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                      focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                     </div>
                 </div>
                 <div id="f-password-wrap">
                     <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Kata sandi (min. 8 karakter)</label>
                     <input id="f-password" name="password" type="password"
                            class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                                  focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                  focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Peran</label>
                         <select id="f-peran" name="peran" onchange="toggleCabangSelect()"
                                 class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                       focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                       focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                             <option value="Admin">Admin cabang</option>
                             <option value="Owner">Owner</option>
                         </select>
@@ -160,7 +160,7 @@
                         <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Cabang penugasan</label>
                         <select id="f-cabang" name="id_cabang"
                                 class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                       focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                       focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                             <option value="">Pilih cabang</option>
                             @foreach($cabangs as $c)
                                 <option value="{{ $c->id_cabang }}">{{ $c->nama_cabang }}</option>
@@ -172,7 +172,7 @@
                     <label class="block text-[13px] font-semibold text-gray-700 mb-1.5">Status akun</label>
                     <select id="f-status" name="status"
                             class="w-full h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-700
-                                   focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                                   focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                         <option value="Aktif">Aktif</option>
                         <option value="Nonaktif">Nonaktif</option>
                     </select>
@@ -183,7 +183,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                            class="h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold
+                            class="h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold
                                    shadow-sm shadow-accent-500/20 transition-all">
                         Simpan
                     </button>
@@ -196,17 +196,17 @@
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl animate-slide-up">
             <h3 class="font-bold text-[16px] text-gray-900">Reset kata sandi</h3>
-            <p class="mt-1.5 text-[13px] text-gray-500">Atur ulang untuk akun <span id="reset-uname" class="font-mono font-bold text-[#e5253b]"></span>.</p>
+            <p class="mt-1.5 text-[13px] text-gray-500">Atur ulang untuk akun <span id="reset-uname" class="font-mono font-bold text-accent-600"></span>.</p>
             <form id="reset-form" method="POST" class="mt-5 space-y-4">
                 @csrf
                 <input name="password" type="password" required placeholder="Kata sandi baru (min. 8 huruf+angka)"
                        class="w-full h-10 px-3.5 rounded-xl bg-gray-50 border border-gray-200 text-[13px] text-gray-900
-                              focus:outline-none focus:bg-white focus:border-[#e5253b] transition-all">
+                              focus:outline-none focus:bg-white focus:border-accent-600 transition-all">
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('reset-modal')"
                             class="h-9 px-4 rounded-full border border-gray-200 text-[13px] font-semibold text-gray-700 hover:bg-gray-50 transition-colors">Batal</button>
                     <button type="submit"
-                            class="h-9 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-sm transition-all">Simpan</button>
+                            class="h-9 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-sm transition-all">Simpan</button>
                 </div>
             </form>
         </div>

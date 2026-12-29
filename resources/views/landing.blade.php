@@ -1230,38 +1230,15 @@
 
         // ─── Scroll Choreography for Section Entrances ───
         const flowSections = document.querySelectorAll('main > section');
-        if (!prefersReduced && flowSections.length) {
-            let flowTicking = false;
-            const updateFlow = () => {
-                const vh = window.innerHeight;
-                flowSections.forEach((section) => {
-                    const rect = section.getBoundingClientRect();
-                    const isNear = rect.bottom > -140 && rect.top < vh + 140;
-                    section.classList.toggle('is-flowing', isNear);
-                    if (rect.top >= vh + 140) {
-                        section.style.setProperty('--sec-rise', '34px');
-                        section.style.setProperty('--sec-tilt', '2.4deg');
-                        section.style.setProperty('--sec-scale', '0.986');
-                        return;
-                    }
-                    if (!isNear) return;
-                    const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.62)));
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    section.style.setProperty('--sec-rise', `${((1 - eased) * 34).toFixed(2)}px`);
-                    section.style.setProperty('--sec-tilt', `${((1 - eased) * 2.4).toFixed(2)}deg`);
-                    section.style.setProperty('--sec-scale', (0.986 + eased * 0.014).toFixed(4));
+        if (!prefersReduced && flowSections.length && 'IntersectionObserver' in window) {
+            const flowObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    entry.target.classList.toggle('is-flowing', entry.isIntersecting);
                 });
-                flowTicking = false;
-            };
-            const requestFlow = () => {
-                if (!flowTicking) {
-                    flowTicking = true;
-                    window.requestAnimationFrame(updateFlow);
-                }
-            };
-            window.addEventListener('scroll', requestFlow, { passive: true });
-            window.addEventListener('resize', requestFlow, { passive: true });
-            updateFlow();
+            }, { rootMargin: '140px 0px' });
+            flowSections.forEach((section) => flowObserver.observe(section));
+        } else {
+            flowSections.forEach((section) => section.classList.add('is-flowing'));
         }
 
         // ─── Global Quick Search Modal ───

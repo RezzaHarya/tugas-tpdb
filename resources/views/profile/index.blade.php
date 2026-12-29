@@ -19,7 +19,7 @@
             </div>
             <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Username</dt>
-                <dd class="font-mono font-semibold text-[#e5253b] text-right">{{ $akun->username }}</dd>
+                <dd class="font-mono font-semibold text-accent-600 text-right">{{ $akun->username }}</dd>
             </div>
             <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Email akun</dt>
@@ -28,7 +28,7 @@
             <div class="flex justify-between gap-4 border-b border-gray-100 pb-3">
                 <dt class="text-gray-500">Peran</dt>
                 <dd class="text-right">
-                    <span class="inline-flex items-center h-6 px-2.5 rounded-full {{ $akun->isOwner() ? 'bg-accent-50 text-[#e5253b]' : 'bg-gray-100 text-gray-700' }} text-[11px] font-semibold">
+                    <span class="inline-flex items-center h-6 px-2.5 rounded-full {{ $akun->isOwner() ? 'bg-accent-50 text-accent-600' : 'bg-gray-100 text-gray-700' }} text-[11px] font-semibold">
                         {{ $akun->peran }}
                     </span>
                 </dd>

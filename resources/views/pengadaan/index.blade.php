@@ -34,14 +34,14 @@
                 @foreach($pesananTanpaPo as $p)
                     <div class="bg-white border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="font-mono font-bold tabular-nums text-[12px] text-[#e5253b]">{{ $p->nomor_pesanan }}</p>
+                            <p class="font-mono font-bold tabular-nums text-[12px] text-accent-600">{{ $p->nomor_pesanan }}</p>
                             <p class="text-[13px] font-semibold text-gray-900 truncate mt-0.5">{{ $p->customer->nama }}</p>
                             <p class="text-[12px] text-gray-400 tabular-nums mt-0.5">{{ $p->bahan->nama_bahan }} ({{ $p->ukuran->nama_ukuran }}) &middot; {{ $p->jumlah }} pcs</p>
                             <p class="text-[11px] text-rose-600 font-semibold font-mono tabular-nums mt-1">Deadline: {{ $p->deadline->format('d M Y') }}</p>
                         </div>
                         <button type="button"
                             onclick="openCreatePoModal({{ $p->id_pesanan }}, '{{ addslashes($p->nomor_pesanan) }}', {{ $p->jumlah }}, {{ $p->id_bahan }})"
-                            class="shrink-0 h-9 px-4 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
+                            class="shrink-0 h-9 px-4 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
                             Buat PO
                         </button>
                     </div>
@@ -55,7 +55,7 @@
         <form method="GET" action="{{ route('pengadaan.index') }}" class="flex flex-wrap items-center gap-3">
             {{-- Search pill --}}
             <div class="flex-1 min-w-[240px] flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-10
-                        focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+                        focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
                 <svg class="text-gray-400 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
@@ -66,7 +66,7 @@
             {{-- Filter status --}}
             <select name="status"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                       focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 <option value="">Semua status</option>
                 @foreach(['Dipesan ke Vendor', 'Dalam Pengiriman', 'Tiba di Cabang'] as $st)
                     <option value="{{ $st }}" @selected(request('status') === $st)>{{ $st }}</option>
@@ -77,7 +77,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected(request('cabang') == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -86,7 +86,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Filter
             </button>
             @if(request()->hasAny(['search', 'cabang', 'status']))
@@ -123,10 +123,10 @@
                             };
                         @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors">
-                            <td class="px-5 py-4 font-mono font-bold tabular-nums text-[12.5px] text-[#e5253b]">{{ $po->nomor_po }}</td>
+                            <td class="px-5 py-4 font-mono font-bold tabular-nums text-[12.5px] text-accent-600">{{ $po->nomor_po }}</td>
                             <td class="px-5 py-4">
                                 <a href="{{ route('pesanan.show', $po->id_pesanan) }}"
-                                    class="font-mono font-bold tabular-nums text-[12px] text-gray-900 hover:text-[#e5253b] transition-colors">
+                                    class="font-mono font-bold tabular-nums text-[12px] text-gray-900 hover:text-accent-600 transition-colors">
                                     {{ $po->pesanan->nomor_pesanan }}
                                 </a>
                                 <div class="text-[11px] text-gray-400 mt-0.5">
@@ -199,27 +199,27 @@
                 <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Nama pemasok / vendor kaos</label>
                 <input type="text" name="pemasok" required placeholder="Contoh: CV Kaos Polos Nusantara"
                     class="w-full h-11 px-4 text-[13px] rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Jumlah (pcs)</label>
                     <input type="number" name="jumlah" id="modal_jumlah" min="1" required
                         class="w-full h-11 px-4 text-[13px] font-mono font-bold rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                               focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
+                               focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Tanggal PO</label>
                     <input type="date" name="tanggal_pengadaan" value="{{ now()->toDateString() }}" required
                         class="w-full h-11 px-4 text-[13px] rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                               focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
+                               focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none">
                 </div>
             </div>
             <div>
                 <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Referensi harga beli kaos</label>
                 <select name="id_harga_beli" id="modal_id_harga_beli"
                     class="w-full h-11 px-4 text-[13px] rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     @foreach($hargaBeliList as $hb)
                         <option value="{{ $hb->id_harga_beli }}" data-bahan="{{ $hb->id_bahan }}">
                             {{ $hb->bahan->nama_bahan }} — Rp {{ number_format($hb->nilai_harga, 0, ',', '.') }}/pcs
@@ -233,7 +233,7 @@
                     Batal
                 </button>
                 <button type="submit"
-                    class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                    class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                     Simpan PO
                 </button>
             </div>
@@ -246,7 +246,7 @@
     <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl animate-slide-up">
         <p class="text-[12px] font-semibold text-gray-400 uppercase tracking-wide mb-1">Purchasing</p>
         <h3 class="font-bold text-[18px] text-gray-900 tracking-tight">Update status PO</h3>
-        <p class="font-mono font-bold tabular-nums text-[12px] text-[#e5253b] mt-1" id="update_status_nomor">—</p>
+        <p class="font-mono font-bold tabular-nums text-[12px] text-accent-600 mt-1" id="update_status_nomor">—</p>
 
         <form method="POST" id="update_status_form" action="" class="mt-5 space-y-4">
             @csrf
@@ -255,7 +255,7 @@
                 <label class="block text-[12px] font-semibold text-gray-500 mb-1.5">Status pengadaan</label>
                 <select name="status_pengadaan" id="update_status_select"
                     class="w-full h-11 px-4 text-[13px] rounded-xl bg-gray-50 border border-gray-200 text-gray-900
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     @foreach(['Dipesan ke Vendor', 'Dalam Pengiriman', 'Tiba di Cabang'] as $st)
                         <option value="{{ $st }}">{{ $st }}</option>
                     @endforeach
@@ -267,7 +267,7 @@
                     Batal
                 </button>
                 <button type="submit"
-                    class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                    class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                     Simpan
                 </button>
             </div>

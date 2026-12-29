@@ -28,7 +28,7 @@
         <form method="GET" action="{{ route('wop.index') }}" class="flex flex-wrap items-center gap-3">
             {{-- Search pill --}}
             <div class="flex-1 min-w-[240px] flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 h-10
-                        focus-within:border-[#e5253b] focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
+                        focus-within:border-accent-600 focus-within:ring-2 focus-within:ring-accent-500/15 transition-all">
                 <svg class="text-gray-400 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
@@ -39,7 +39,7 @@
             {{-- Filter status produksi --}}
             <select name="status"
                 class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                       focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                       focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                 <option value="">Semua status produksi</option>
                 @foreach(['Menunggu Bahan', 'Produksi Sablon', 'Selesai Sablon', 'Siap Diambil', 'Selesai'] as $st)
                     <option value="{{ $st }}" @selected(request('status') === $st)>{{ $st }}</option>
@@ -50,7 +50,7 @@
             @if($isOwner)
                 <select name="cabang"
                     class="h-10 px-4 pr-8 text-[13px] rounded-full bg-gray-50 border border-gray-200 text-gray-700
-                           focus:border-[#e5253b] focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
+                           focus:border-accent-600 focus:ring-2 focus:ring-accent-500/15 focus:outline-none cursor-pointer">
                     <option value="">Semua cabang</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" @selected(request('cabang') == $c->id_cabang)>{{ $c->nama_cabang }}</option>
@@ -59,7 +59,7 @@
             @endif
 
             <button type="submit"
-                class="h-10 px-5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
+                class="h-10 px-5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[13px] font-semibold shadow-md shadow-accent-500/25">
                 Filter
             </button>
             @if(request()->hasAny(['search', 'cabang', 'status']))
@@ -101,7 +101,7 @@
                         @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors">
                             <td class="px-5 py-4">
-                                <div class="font-mono font-bold tabular-nums text-[13px] text-[#e5253b]">{{ $nomorWop }}</div>
+                                <div class="font-mono font-bold tabular-nums text-[13px] text-accent-600">{{ $nomorWop }}</div>
                                 <div class="font-mono text-[11px] text-gray-400 tabular-nums mt-0.5">{{ $p->nomor_pesanan }}</div>
                             </td>
                             <td class="px-5 py-4">
@@ -132,7 +132,7 @@
                                         Lihat WOP
                                     </a>
                                     <a href="{{ route('wop.pdf', $p->id_pesanan) }}"
-                                        class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#e5253b] hover:bg-[#c51d31] text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
+                                        class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[12px] font-semibold shadow-md shadow-accent-500/25">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
                                         </svg>

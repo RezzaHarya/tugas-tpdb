@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const defaultCenter = [-2.5, 118];
     const icon = L.divIcon({
         className: 'branch-pin',
-        html: '<svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path fill="#e5253b" stroke="white" stroke-width="2" d="M14 1C6.8 1 1 6.8 1 14c0 9 13 20 13 20s13-11 13-20C27 6.8 21.2 1 14 1Z"/><circle cx="14" cy="13" r="4.5" fill="white"/></svg>',
+        html: '<svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path fill="#7c3aed" stroke="white" stroke-width="2" d="M14 1C6.8 1 1 6.8 1 14c0 9 13 20 13 20s13-11 13-20C27 6.8 21.2 1 14 1Z"/><circle cx="14" cy="13" r="4.5" fill="white"/></svg>',
         iconSize: [28, 36], iconAnchor: [14, 35], popupAnchor: [0, -34],
     });
     const createMap = (element) => {

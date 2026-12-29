@@ -24,7 +24,7 @@
             </div>
             <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
                 @csrf
-                <button class="text-sm font-semibold text-[#c51d31]">Buka detail</button>
+                <button class="text-sm font-semibold text-accent-700">Buka detail</button>
             </form>
         </div>
     @empty
