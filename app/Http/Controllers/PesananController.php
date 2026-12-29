@@ -170,7 +170,7 @@ class PesananController extends Controller
 
         $filePath = null;
         if ($request->hasFile('file_desain')) {
-            $filePath = $request->file('file_desain')->store('desain', 'public');
+            $filePath = $request->file('file_desain')->store('desain', config('filesystems.public_disk'));
         }
 
         $sisaPiutang = $totalHarga - (int) $validated['nominal_dp'];

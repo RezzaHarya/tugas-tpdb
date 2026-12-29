@@ -150,7 +150,7 @@
             </div>
             @if($pesanan->file_desain)
                 <div>
-                    <a href="{{ asset('storage/'.$pesanan->file_desain) }}" target="_blank"
+                    <a href="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.public_disk'))->temporaryUrl($pesanan->file_desain, now()->addMinutes(10)) }}" target="_blank" rel="noopener"
                        class="text-[13px] font-semibold text-accent-600 hover:underline">
                         Lihat lampiran desain →
                     </a>

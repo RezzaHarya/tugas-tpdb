@@ -12,3 +12,9 @@ tests
 *.pdf
 *.txt
 storage/logs/*
+storage/app/public
+storage/framework/cache/data
+storage/framework/sessions
+storage/framework/views
+public/build
+public/storage

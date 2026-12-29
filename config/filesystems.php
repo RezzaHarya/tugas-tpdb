@@ -2,6 +2,8 @@
 
 return [
 
+    'public_disk' => env('PUBLIC_DISK', 'public'),
+
     /*
     |--------------------------------------------------------------------------
     | Default Filesystem Disk
