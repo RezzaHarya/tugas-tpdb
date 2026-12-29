@@ -22,6 +22,20 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $seedPassword = env('PRINTCRAFT_SEED_PASSWORD');
+
+        if (blank($seedPassword)) {
+            if (app()->environment('production')) {
+                throw new \RuntimeException('PRINTCRAFT_SEED_PASSWORD wajib diatur sebelum menjalankan seeder di production.');
+            }
+
+            $seedPassword = 'password123';
+        }
+
+        if (app()->environment('production') && strlen($seedPassword) < 12) {
+            throw new \RuntimeException('PRINTCRAFT_SEED_PASSWORD harus berisi minimal 12 karakter di production.');
+        }
+
         // 1. Cabang Workshop Duta Media
         $pusat = Cabang::create([
             'nama_cabang' => 'Pusat Yogyakarta (Bantul)',
@@ -50,7 +64,7 @@ class DatabaseSeeder extends Seeder
             'nama' => 'Gus Malik (Owner)',
             'email' => 'owner@dutamedia.com',
             'username' => 'owner',
-            'password_hash' => Hash::make('password123'),
+            'password_hash' => Hash::make($seedPassword),
             'peran' => 'Owner',
             'status' => 'Aktif',
         ]);
@@ -60,7 +74,7 @@ class DatabaseSeeder extends Seeder
             'nama' => 'Rizky Pratama',
             'email' => 'admin.pusat@dutamedia.com',
             'username' => 'adminpusat',
-            'password_hash' => Hash::make('password123'),
+            'password_hash' => Hash::make($seedPassword),
             'peran' => 'Admin',
             'status' => 'Aktif',
         ]);
@@ -70,7 +84,7 @@ class DatabaseSeeder extends Seeder
             'nama' => 'Dina Marlina',
             'email' => 'admin.sleman@dutamedia.com',
             'username' => 'adminsleman',
-            'password_hash' => Hash::make('password123'),
+            'password_hash' => Hash::make($seedPassword),
             'peran' => 'Admin',
             'status' => 'Aktif',
         ]);
