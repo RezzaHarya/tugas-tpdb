@@ -9,6 +9,7 @@ use App\Models\Pesanan;
 use App\Models\Ukuran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -30,7 +31,7 @@ class DashboardController extends Controller
              COALESCE(SUM(jumlah), 0) as total_pcs,
              COALESCE(SUM(CASE WHEN sisa_piutang > 0 THEN sisa_piutang ELSE 0 END), 0) as sisa_piutang,
              SUM(CASE WHEN sisa_piutang > 0 THEN 1 ELSE 0 END) as jumlah_piutang_invoice,
-             SUM(CASE WHEN status_pesanan != \'Selesai\' AND DATE(deadline) <= ? THEN 1 ELSE 0 END) as tenggat_kritis',
+             SUM(CASE WHEN status_pesanan != \'Selesai\' AND deadline <= ? THEN 1 ELSE 0 END) as tenggat_kritis',
             [$cutoff]
         )->first();
 
@@ -58,10 +59,13 @@ class DashboardController extends Controller
 
         // Order value by order month, including months without orders.
         $firstMonth = now()->startOfMonth()->subMonths(5);
+        $monthKeyExpression = DB::connection()->getDriverName() === 'pgsql'
+            ? "to_char(tanggal_pesan, 'YYYY-MM')"
+            : 'substr(tanggal_pesan, 1, 7)';
         $monthlyTotals = (clone $baseQuery)
             ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
             ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
-            ->selectRaw('substr(tanggal_pesan, 1, 7) as bulan, SUM(total_harga) as total')
+            ->selectRaw("{$monthKeyExpression} as bulan, SUM(total_harga) as total")
             ->groupBy('bulan')
             ->pluck('total', 'bulan');
 
@@ -76,7 +80,7 @@ class DashboardController extends Controller
         $monthlyOrderCounts = (clone $baseQuery)
             ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
             ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
-            ->selectRaw('substr(tanggal_pesan, 1, 7) as bulan, COUNT(*) as total')
+            ->selectRaw("{$monthKeyExpression} as bulan, COUNT(*) as total")
             ->groupBy('bulan')
             ->pluck('total', 'bulan');
 
