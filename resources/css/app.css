@@ -444,6 +444,9 @@ main a[class*="rounded-"].font-semibold:active,
 .production-column.drop-ready { border-color:var(--color-brand) !important; background:var(--color-brand-soft) !important; }
 .production-card { cursor:grab; overflow-wrap:anywhere; }
 .production-card.dragging { opacity:.45; }
+@media (pointer: coarse) {
+    .production-card { touch-action:none; user-select:none; -webkit-user-select:none; }
+}
 .production-help { font-size:.8rem; color:var(--color-text-secondary); margin-bottom:.8rem; }
 #production-feedback:not(:empty) { margin-bottom:.8rem; font-size:.85rem; color:var(--color-text-brand); }
 .deadline-entry { border-left:3px solid transparent; }

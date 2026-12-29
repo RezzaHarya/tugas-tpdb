@@ -156,7 +156,7 @@
             $avPalette = ['#7c3aed', '#6d28d9', '#2563eb', '#059669', '#b45309'];
         @endphp
 
-        <p class="production-help">Seret kartu ke tahap berikutnya atau gunakan tombol pada kartu. Kartu antrean terbaru tersedia pada panel ringkasan di atas.</p>
+        <p class="production-help">Seret kartu ke tahap berikutnya. Di HP, tekan dan tahan kartu lalu geser; tombol pada kartu tetap bisa digunakan. Kartu antrean terbaru tersedia pada panel ringkasan di atas.</p>
         <div id="production-feedback" role="status" aria-live="polite"></div>
         <div class="dashboard-stages">
             @foreach($kanbanStages as $stageName => $meta)
