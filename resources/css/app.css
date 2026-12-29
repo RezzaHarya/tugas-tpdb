@@ -817,6 +817,12 @@ main a[class*="rounded-"].font-semibold:active,
         top: 4rem;
         right: .75rem;
     }
+    #app-topbar-actions > #settings-menu-wrap > #settings-menu {
+        position: fixed;
+        top: 4rem;
+        right: .75rem;
+        width: min(14rem, calc(100vw - 1.5rem));
+    }
 
     .mobile-card-table thead { display: none; }
     .mobile-card-table,
