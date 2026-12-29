@@ -45,7 +45,7 @@
     <section class="dashboard-chart-card performance-card" aria-labelledby="performance-title">
         <div class="chart-heading">
             <div>
-                <h2 id="performance-title">Kinerja produksi</h2>
+                <h2 id="performance-title">{{ __('ui.production') }}</h2>
                 <p>{{ $activeTotal }} pesanan sedang diproses</p>
             </div>
             <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="Buka semua pesanan">↗</a>
@@ -79,7 +79,7 @@
     <section class="dashboard-chart-card distribution-card" aria-labelledby="distribution-title">
         <div class="chart-heading">
             <div>
-                <h2 id="distribution-title">Distribusi pesanan</h2>
+                <h2 id="distribution-title">{{ __('ui.distribution') }}</h2>
                 <p>Komposisi tahap produksi saat ini</p>
             </div>
         </div>

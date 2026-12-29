@@ -19,6 +19,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('home');
+Route::post('/bahasa', function (\Illuminate\Http\Request $request) {
+    $supported = array_keys(__('ui.languages'));
+    $locale = $request->validate(['locale' => ['required', 'string', \Illuminate\Validation\Rule::in($supported)]])['locale'];
+    $request->session()->put('locale', $locale);
+    return redirect()->back();
+})->name('locale.update');
 Route::view('/hasil-produksi', 'galeri')->name('galeri.index');
 Route::view('/kebijakan-privasi', 'legal.privacy')->name('legal.privacy');
 Route::view('/ketentuan-layanan', 'legal.terms')->name('legal.terms');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if(app()->getLocale() === 'ar') dir="rtl" @endif>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     @include('components.poppins-font')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen font-sans antialiased flex items-center justify-center p-6"
+<body class="min-h-screen font-sans antialiased flex items-center justify-center p-4 sm:p-8"
       style="background:var(--color-canvas); color:var(--color-text-primary)">
 
     @if(session('success') || session('error'))
@@ -21,28 +21,33 @@
         <script>setTimeout(() => document.getElementById('login-toast')?.remove(), 4500)</script>
     @endif
 
-    <div class="w-full max-w-sm rounded-2xl border p-7 animate-slide-up"
+    <div class="login-shell w-full max-w-5xl overflow-hidden rounded-3xl border shadow-2xl animate-slide-up grid md:grid-cols-2"
          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
-
-        {{-- Brand (Centered) --}}
-        <div class="flex flex-col items-center text-center mb-6">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-3"
-                 style="background:var(--color-surface-brand)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white"
-                     stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 6 2 18 2 18 9"/>
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                    <rect width="12" height="8" x="6" y="14"/>
-                </svg>
+      <section class="login-profile relative flex min-h-[280px] flex-col justify-between overflow-hidden p-7 sm:p-10 text-white" style="background:linear-gradient(145deg,#21143e 0%,#5422a5 55%,#7c3aed 100%)">
+        <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/15"></div>
+        <div class="absolute -right-8 -top-12 h-52 w-52 rounded-full border border-white/10"></div>
+        <div class="relative z-10 flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             </div>
-            <div class="font-display font-bold text-[18px] leading-tight" style="color:var(--color-text-primary)">PrintCraft</div>
-            <div class="text-[12px] mt-0.5" style="color:var(--color-text-secondary)">Duta Media Sablon &amp; Konveksi</div>
+            <div><div class="font-display text-xl font-bold">PrintCraft</div><div class="text-xs text-white/70">Duta Media Sablon &amp; Konveksi</div></div>
         </div>
-
+        <div class="relative z-10 my-8 md:my-0">
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[.18em] text-violet-200">Duta Media Digital</p>
+            <h2 class="font-display text-3xl font-bold leading-tight sm:text-4xl">{{ __('ui.welcome') }}</h2>
+            <p class="mt-4 max-w-sm text-sm leading-6 text-white/75">{{ __('ui.brand_intro') }}</p>
+        </div>
+        <div class="relative z-10 flex items-center justify-between gap-3 text-xs text-white/60">
+            <span>PrintCraft · Duta Media</span>
+            @include('components.language-picker', ['id' => 'login-locale-picker'])
+        </div>
+      </section>
+      <section class="p-6 sm:p-10 md:p-12">
+    <div class="w-full max-w-sm mx-auto">
         <div class="text-center mb-6">
-            <h1 class="font-display font-bold text-[20px] leading-tight" style="color:var(--color-text-primary)">Masuk ke portal</h1>
+            <h1 class="font-display font-bold text-[20px] leading-tight" style="color:var(--color-text-primary)">{{ __('ui.login_title') }}</h1>
             <p class="mt-1 text-[13px]" style="color:var(--color-text-secondary)">
-                Kelola pesanan, produksi sablon, dan keuangan workshop.
+                {{ __('ui.login_subtitle') }}
             </p>
         </div>
 
@@ -51,7 +56,7 @@
 
             <div>
                 <label for="identity" class="block text-[12px] font-semibold mb-1.5" style="color:var(--color-text-primary)">
-                    Email atau username
+                    {{ __('ui.identity') }}
                 </label>
                 <input id="identity" name="identity" type="text"
                        value="{{ old('identity') }}"
@@ -66,10 +71,10 @@
 
             <div>
                 <div class="flex items-center justify-between mb-1.5">
-                    <label for="password" class="text-[12px] font-semibold" style="color:var(--color-text-primary)">Kata sandi</label>
+                    <label for="password" class="text-[12px] font-semibold" style="color:var(--color-text-primary)">{{ __('ui.password') }}</label>
                     <a href="{{ route('password.request') }}"
                        class="text-[12px] font-medium hover:underline" style="color:var(--color-text-brand)">
-                        Lupa kata sandi?
+                        {{ __('ui.forgot') }}
                     </a>
                 </div>
                 <div class="relative">
@@ -103,7 +108,7 @@
                 <input type="checkbox" id="remember" name="remember"
                        class="w-4 h-4 rounded border-accent-300 text-accent-600 focus:ring-accent-600">
                 <label for="remember" class="text-[12px] cursor-pointer select-none" style="color:var(--color-text-secondary)">
-                    Ingat perangkat ini
+                    {{ __('ui.remember') }}
                 </label>
             </div>
 
@@ -112,13 +117,13 @@
                     style="background:var(--color-surface-brand)"
                     onmouseover="this.style.background='var(--color-surface-brand-hover)'"
                     onmouseout="this.style.background='var(--color-surface-brand)'">
-                Masuk
+                {{ __('ui.sign_in') }}
             </button>
         </form>
 
         <div class="my-5 flex items-center gap-3">
             <div class="h-px flex-1" style="background:var(--color-border-strong)"></div>
-            <span class="text-[11px] font-medium" style="color:var(--color-text-muted)">atau</span>
+            <span class="text-[11px] font-medium" style="color:var(--color-text-muted)">{{ __('ui.or') }}</span>
             <div class="h-px flex-1" style="background:var(--color-border-strong)"></div>
         </div>
 
@@ -131,12 +136,14 @@
                 <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
             </svg>
-            Masuk dengan Google
+            {{ __('ui.google_sign_in') }}
         </a>
         <p class="mt-2.5 text-center text-[11px]" style="color:var(--color-text-muted)">
-            Hanya untuk akun Google yang sudah dihubungkan di menu Profil.
+            {{ __('ui.google_note') }}
         </p>
 
+    </div>
+      </section>
     </div>
 
     <script>

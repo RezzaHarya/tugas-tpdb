@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @if(app()->getLocale() === 'ar') dir="rtl" @endif>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,11 +28,11 @@
                 </a>
 
                 <nav class="navbar-nav" aria-label="Navigasi utama">
-                    <a href="#tentang" class="nav-link">Tentang</a>
-                    <a href="#layanan" class="nav-link">Layanan</a>
-                    <a href="#karya" class="nav-link">Karya</a>
-                    <a href="#katalog" class="nav-link">Katalog</a>
-                    <a href="#estimasi" class="nav-link">Estimasi</a>
+                    <a href="#tentang" class="nav-link">{{ __('ui.landing_about') }}</a>
+                    <a href="#layanan" class="nav-link">{{ __('ui.landing_services') }}</a>
+                    <a href="#karya" class="nav-link">{{ __('ui.landing_work') }}</a>
+                    <a href="#katalog" class="nav-link">{{ __('ui.landing_catalog') }}</a>
+                    <a href="#estimasi" class="nav-link">{{ __('ui.landing_estimate') }}</a>
                 </nav>
 
                 <button type="button" id="open-search-btn" class="nav-search-btn" aria-label="Cari layanan, bahan, atau FAQ">
@@ -40,12 +40,13 @@
                 </button>
 
                 <div class="navbar-actions">
+                    @include('components.language-picker', ['id' => 'landing-locale-picker'])
                     <span class="hidden sm:inline-flex items-center gap-2">
                         <a href="{{ route('member.create') }}" class="btn btn-secondary btn-sm whitespace-nowrap">
-                            Daftar member
+                            {{ __('ui.join') }}
                         </a>
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm whitespace-nowrap">
-                            Pesan
+                            {{ __('ui.order') }}
                         </a>
                     </span>
 
@@ -58,6 +59,7 @@
         </div>
 
         <div id="mobile-menu" class="mobile-menu lg:hidden">
+            <div class="px-4 pt-3">@include('components.language-picker', ['id' => 'landing-mobile-locale-picker'])</div>
             <nav aria-label="Navigasi mobile">
                 <a href="#tentang" class="mobile-link">Tentang</a>
                 <a href="#layanan" class="mobile-link">Layanan</a>
@@ -72,7 +74,7 @@
                     Daftar member online
                 </a>
                 <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary mt-1.5 w-full">
-                    Pesan via WhatsApp
+                    {{ __('ui.hero_order') }}
                 </a>
             </nav>
         </div>
@@ -108,37 +110,37 @@
 
                     <div class="hero-actions mt-8 reveal reveal-delay-3">
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary">
-                            Pesan via WhatsApp
+                            {{ __('ui.hero_order') }}
                         </a>
                         <a href="#estimasi" class="btn btn-secondary">
-                            Hitung estimasi harga
+                            {{ __('ui.hero_estimate') }}
                         </a>
                     </div>
 
                     <dl class="hero-facts">
                         <div class="hero-fact">
-                            <dt>Cabang store</dt>
+                            <dt>{{ __('ui.branch_store') }}</dt>
                             <dd>
                                 <svg class="hero-fact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
                                 <span data-count="9">9</span>
                             </dd>
                         </div>
                         <div class="hero-fact">
-                            <dt>Pilihan bahan</dt>
+                            <dt>{{ __('ui.materials') }}</dt>
                             <dd>
                                 <svg class="hero-fact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
                                 <span data-count="4">4</span>
                             </dd>
                         </div>
                         <div class="hero-fact">
-                            <dt>Jenis sablon</dt>
+                            <dt>{{ __('ui.screen_types') }}</dt>
                             <dd>
                                 <svg class="hero-fact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                                 <span data-count="4">4</span>
                             </dd>
                         </div>
                         <div class="hero-fact">
-                            <dt>Maks. diskon member</dt>
+                            <dt>{{ __('ui.max_discount') }}</dt>
                             <dd>
                                 <svg class="hero-fact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
                                 <span data-count="8" data-suffix="%">8%</span>
@@ -755,7 +757,7 @@
                         </h2>
                     </div>
                     <p class="section-subtitle max-w-md">
-                        Pesan via WhatsApp atau datang ke cabang
+                        {{ __('ui.hero_order') }} atau datang ke cabang
                     </p>
                 </div>
 

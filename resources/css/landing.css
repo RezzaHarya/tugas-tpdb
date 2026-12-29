@@ -4,6 +4,12 @@
 @source '../../resources/views/member/*.blade.php';
 @source '../../resources/views/legal/*.blade.php';
 
+@media (max-width: 767px) {
+    .navbar-actions > .language-picker { display: none; }
+}
+
+.language-picker select { max-width: 100%; }
+
 @theme {
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-display: 'Barlow Condensed', 'DM Sans', ui-sans-serif, sans-serif;
