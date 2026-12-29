@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+database/database.sqlite
+node_modules
+vendor
+tests
+.agents
+.claude
+.kiro
+*.pdf
+*.txt
+storage/logs/*
