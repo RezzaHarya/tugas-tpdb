@@ -62,33 +62,27 @@ class DashboardController extends Controller
         $monthKeyExpression = DB::connection()->getDriverName() === 'pgsql'
             ? "to_char(tanggal_pesan, 'YYYY-MM')"
             : 'substr(tanggal_pesan, 1, 7)';
-        $monthlyTotals = (clone $baseQuery)
+        $monthlyStats = (clone $baseQuery)
             ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
             ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
-            ->selectRaw("{$monthKeyExpression} as bulan, SUM(total_harga) as total")
+            ->selectRaw("{$monthKeyExpression} as bulan, SUM(total_harga) as total_omset, COUNT(*) as total_pesanan")
             ->groupBy('bulan')
-            ->pluck('total', 'bulan');
+            ->get()
+            ->keyBy('bulan');
 
-        $trenOmzet = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyTotals) {
+        $trenOmzet = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyStats) {
             $month = $firstMonth->copy()->addMonths($offset);
             return [
                 'label' => $month->translatedFormat('M Y'),
-                'total' => (int) ($monthlyTotals[$month->format('Y-m')] ?? 0),
+                'total' => (int) ($monthlyStats[$month->format('Y-m')]->total_omset ?? 0),
             ];
         });
 
-        $monthlyOrderCounts = (clone $baseQuery)
-            ->whereDate('tanggal_pesan', '>=', $firstMonth->toDateString())
-            ->whereDate('tanggal_pesan', '<=', now()->endOfMonth()->toDateString())
-            ->selectRaw("{$monthKeyExpression} as bulan, COUNT(*) as total")
-            ->groupBy('bulan')
-            ->pluck('total', 'bulan');
-
-        $trenPesanan = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyOrderCounts) {
+        $trenPesanan = collect(range(0, 5))->map(function ($offset) use ($firstMonth, $monthlyStats) {
             $month = $firstMonth->copy()->addMonths($offset);
             return [
                 'label' => $month->translatedFormat('M'),
-                'total' => (int) ($monthlyOrderCounts[$month->format('Y-m')] ?? 0),
+                'total' => (int) ($monthlyStats[$month->format('Y-m')]->total_pesanan ?? 0),
             ];
         });
 
@@ -117,15 +111,11 @@ class DashboardController extends Controller
             'Jenis sablon' => JenisSablon::count(),
         ];
 
-        $pesananTerbaru = (clone $baseQuery)
-            ->where('status_pesanan', '!=', 'Selesai')
-            ->with(['customer', 'bahan'])
-            ->orderByDesc('created_at')
-            ->orderByDesc('id_pesanan')
-            ->limit(3)
-            ->get();
+        $pesananTerbaru = $pesananAktif
+            ->sortByDesc(fn ($pesanan) => [$pesanan->created_at?->timestamp ?? 0, $pesanan->id_pesanan])
+            ->take(3)
+            ->values();
 
-        $cabangs = $user->isOwner() ? Cabang::where('status_aktif', true)->get() : collect();
         $bebanCabang = $user->isOwner()
             ? Cabang::where('status_aktif', true)
                 ->withCount('pesanan')
@@ -133,6 +123,7 @@ class DashboardController extends Controller
                 ->orderByDesc('pesanan_sum_total_harga')
                 ->get()
             : collect();
+        $cabangs = $bebanCabang;
 
         return view('dashboard.index', compact(
             'user',
