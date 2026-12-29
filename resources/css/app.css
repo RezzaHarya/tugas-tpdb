@@ -795,7 +795,6 @@ main a[class*="rounded-"].font-semibold:active,
 }
 
 @media (max-width: 26.25rem) {
-    #app-topbar-actions #settings-menu-wrap { display: none; }
     #app-topbar-actions #profile-menu-wrap > button { width: 2.25rem; justify-content: center; padding-inline: .2rem; }
     #app-topbar-actions #profile-menu-wrap > button > svg { display: none; }
     #app-quick-create { width: 2.25rem; justify-content: center; padding-inline: 0; font-size: 0; }
@@ -803,3 +802,60 @@ main a[class*="rounded-"].font-semibold:active,
     .report-payment-pie { width: 8rem; }
     .component-bar-row { grid-template-columns: minmax(3.4rem, .8fr) minmax(2.2rem, 1fr) auto; }
 }
+
+/* Narrow screens: keep popovers inside the viewport and turn dense tables into cards. */
+@media (max-width: 47.999rem) {
+    #app-topbar-actions > #notif-menu-wrap > #notif-menu,
+    #app-topbar-actions > #settings-menu-wrap > #settings-menu,
+    #app-topbar-actions > #profile-menu-wrap > #profile-menu,
+    #app-topbar-actions > #new-menu-wrap > #new-menu {
+        width: min(20rem, calc(100vw - 1.5rem));
+        max-width: calc(100vw - 1.5rem);
+    }
+    #app-topbar-actions > #notif-menu-wrap > #notif-menu {
+        position: fixed;
+        top: 4rem;
+        right: .75rem;
+    }
+
+    .mobile-card-table thead { display: none; }
+    .mobile-card-table,
+    .mobile-card-table tbody,
+    .mobile-card-table tbody tr { display: block; width: 100%; }
+    .mobile-card-table tbody tr {
+        padding: .55rem .85rem;
+        border-bottom: 1px solid var(--color-border) !important;
+    }
+    .mobile-card-table tbody tr.hidden { display: none !important; }
+    .mobile-card-table tbody tr:last-child { border-bottom: 0 !important; }
+    .mobile-card-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(5.5rem, .72fr) minmax(0, 1.28fr);
+        align-items: start;
+        gap: .65rem;
+        width: 100%;
+        padding: .38rem 0 !important;
+        border: 0 !important;
+        text-align: left !important;
+        overflow-wrap: anywhere;
+    }
+    .mobile-card-table tbody td::before {
+        content: attr(data-label);
+        color: var(--color-text-muted);
+        font-size: .66rem;
+        font-weight: 600;
+        line-height: 1.45;
+        text-transform: uppercase;
+        letter-spacing: .035em;
+    }
+    .mobile-card-table tbody td[colspan] { display: block; }
+    .mobile-card-table tbody td[colspan]::before { content: none; }
+    .mobile-card-table tbody td[data-label="Aksi"] { display: flex; justify-content: flex-end; }
+    .mobile-card-table tbody td[data-label="Aksi"]::before { margin-right: auto; }
+}
+
+/* Normalize separators so dark mode never turns row rules into bright, heavy bars. */
+table { border-collapse: collapse; }
+table tbody > tr > td { border-bottom: 1px solid var(--color-border); }
+table tbody > tr:last-child > td { border-bottom: 0; }
+table tbody > tr + tr > td { border-top: 1px solid var(--color-border) !important; border-bottom: 0 !important; }

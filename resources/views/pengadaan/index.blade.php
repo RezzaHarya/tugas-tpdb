@@ -101,7 +101,7 @@
     {{-- ═══ Tabel pengadaan ═══ --}}
     <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm overflow-hidden animate-slide-up stagger-2">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[13px]">
+            <table class="w-full text-left border-collapse text-[13px] mobile-card-table">
                 <thead>
                     <tr class="bg-gray-50 border-b border-gray-100">
                         <th class="px-5 py-3.5 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">No. PO</th>
@@ -123,8 +123,8 @@
                             };
                         @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors">
-                            <td class="px-5 py-4 font-mono font-bold tabular-nums text-[12.5px] text-accent-600">{{ $po->nomor_po }}</td>
-                            <td class="px-5 py-4">
+                            <td data-label="No. PO" class="px-5 py-4 font-mono font-bold tabular-nums text-[12.5px] text-accent-600">{{ $po->nomor_po }}</td>
+                            <td data-label="No. pesanan" class="px-5 py-4">
                                 <a href="{{ route('pesanan.show', $po->id_pesanan) }}"
                                     class="font-mono font-bold tabular-nums text-[12px] text-gray-900 hover:text-accent-600 transition-colors">
                                     {{ $po->pesanan->nomor_pesanan }}
@@ -133,18 +133,18 @@
                                     {{ $po->pesanan->customer->nama }} &middot; {{ $po->pesanan->cabang->nama_cabang }}
                                 </div>
                             </td>
-                            <td class="px-5 py-4 font-semibold text-gray-900">{{ $po->pemasok }}</td>
-                            <td class="px-5 py-4">
+                            <td data-label="Pemasok" class="px-5 py-4 font-semibold text-gray-900">{{ $po->pemasok }}</td>
+                            <td data-label="Bahan & qty" class="px-5 py-4">
                                 <div class="font-medium text-gray-900 text-[12.5px]">{{ $po->pesanan->bahan->nama_bahan }} ({{ $po->pesanan->ukuran->nama_ukuran }})</div>
                                 <div class="font-mono font-bold tabular-nums text-[12px] text-gray-900 mt-0.5">{{ number_format($po->jumlah) }} pcs</div>
                             </td>
-                            <td class="px-5 py-4 font-mono tabular-nums text-[12px] text-gray-500">{{ $po->tanggal_pengadaan->format('d M Y') }}</td>
-                            <td class="px-5 py-4">
+                            <td data-label="Tanggal" class="px-5 py-4 font-mono tabular-nums text-[12px] text-gray-500">{{ $po->tanggal_pengadaan->format('d M Y') }}</td>
+                            <td data-label="Status" class="px-5 py-4">
                                 <span class="inline-flex items-center gap-1.5 min-h-6 px-2.5 py-1 rounded-full whitespace-nowrap leading-none {{ $poWarna[0] }} {{ $poWarna[1] }} text-[10px] font-semibold">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $poWarna[2] }}"></span>{{ $po->status_pengadaan }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <td data-label="Aksi" class="px-5 py-4 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
                                     <button type="button" onclick="openUpdateStatusModal({{ $po->id_pengadaan }}, {{ $po->status_pengadaan === 'Dipesan ke Vendor' ? 0 : ($po->status_pengadaan === 'Dalam Pengiriman' ? 1 : 2) }}, '{{ addslashes($po->nomor_po) }}')"
                                         class="inline-flex items-center h-8 px-3.5 rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 text-[12px] font-semibold">

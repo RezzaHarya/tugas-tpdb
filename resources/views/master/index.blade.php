@@ -99,7 +99,7 @@
             <div class="px-5 py-4 border-b border-gray-100">
                 <h2 class="font-bold text-[14px] text-gray-900">Bahan kain &amp; harga modal aktif</h2>
             </div>
-            <table class="w-full text-left">
+            <table class="w-full text-left mobile-card-table">
                 <thead>
                     <tr class="bg-gray-50 border-b border-gray-100">
                         <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Nama bahan</th>
@@ -111,12 +111,12 @@
                 <tbody class="divide-y divide-gray-50">
                     @foreach($bahans as $b)
                         <tr class="hover:bg-gray-50/60 transition-colors group">
-                            <td class="px-5 py-3.5 text-[13px] font-semibold text-gray-900">{{ $b->nama_bahan }}</td>
-                            <td class="px-5 py-3.5 text-[12px] text-gray-500">{{ $b->gramasi ?? '—' }}</td>
-                            <td class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">
+                            <td data-label="Nama bahan" class="px-5 py-3.5 text-[13px] font-semibold text-gray-900">{{ $b->nama_bahan }}</td>
+                            <td data-label="Gramasi" class="px-5 py-3.5 text-[12px] text-gray-500">{{ $b->gramasi ?? '—' }}</td>
+                            <td data-label="HPP kaos" class="px-5 py-3.5 text-right font-mono font-bold text-[13px] text-gray-900 tabular-nums">
                                 Rp {{ number_format($b->hargaAktif->nilai_harga ?? 0, 0, ',', '.') }}
                             </td>
-                            <td class="px-5 py-3.5">
+                            <td data-label="Aksi" class="px-5 py-3.5">
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick="toggleMasterEdit('bahan-edit-{{ $b->id_bahan }}')"
                                             class="action-icon action-icon-edit" title="Ubah" aria-label="Ubah">@include('components.action-icon', ['type' => 'edit'])</button>

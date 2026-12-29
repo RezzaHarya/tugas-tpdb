@@ -206,7 +206,7 @@
         </div>
     @else
         <div class="overflow-x-auto">
-            <table class="w-full text-left">
+            <table class="w-full text-left mobile-card-table">
                 <thead>
                     <tr class="bg-gray-50 border-b border-gray-100">
                         <th class="px-5 py-3 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Nomor</th>
@@ -232,13 +232,13 @@
                             $av       = strtoupper(substr($words[0],0,1).(isset($words[1])?substr($words[1],0,1):''));
                         @endphp
                         <tr class="hover:bg-gray-50/60 transition-colors group">
-                            <td class="px-5 py-3.5">
+                            <td data-label="Nomor" class="px-5 py-3.5">
                                 <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
                                    class="font-mono text-[12px] font-bold text-accent-600 hover:underline tabular-nums">
                                     {{ $p->nomor_pesanan }}
                                 </a>
                             </td>
-                            <td class="px-5 py-3.5">
+                            <td data-label="Pelanggan" class="px-5 py-3.5">
                                 <div class="flex items-center gap-2.5">
                                     <div class="w-7 h-7 rounded-full text-white text-[11px] font-bold
                                                 flex items-center justify-center shrink-0 select-none"
@@ -251,7 +251,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-3.5">
+                            <td data-label="Spesifikasi" class="px-5 py-3.5">
                                 <div class="text-[13px]">
                                     <span class="font-mono font-bold text-gray-900 tabular-nums">{{ $p->jumlah }} pcs</span>
                                     <span class="text-gray-400"> · {{ $p->bahan->nama_bahan }}</span>
@@ -261,15 +261,15 @@
                                 </div>
                             </td>
                             @if($user->isOwner())
-                                <td class="px-5 py-3.5 text-[12px] text-gray-500">{{ $p->cabang->nama_cabang }}</td>
+                                <td data-label="Cabang" class="px-5 py-3.5 text-[12px] text-gray-500">{{ $p->cabang->nama_cabang }}</td>
                             @endif
-                            <td class="px-5 py-3.5">
+                            <td data-label="Deadline" class="px-5 py-3.5">
                                 <span class="font-mono text-[12px] font-semibold tabular-nums
                                     {{ $overdue ? 'text-rose-600' : ($near ? 'text-orange-500' : 'text-gray-600') }}">
                                     {{ $p->deadline->format('d M Y') }}
                                 </span>
                             </td>
-                            <td class="px-5 py-3.5 text-right">
+                            <td data-label="Total" class="px-5 py-3.5 text-right">
                                 <div class="font-mono text-[13px] font-bold text-gray-900 tabular-nums">
                                     Rp {{ number_format($p->total_harga,0,',','.') }}
                                 </div>
@@ -279,7 +279,7 @@
                                     </div>
                                 @endif
                             </td>
-                            <td class="px-5 py-3.5">
+                            <td data-label="Status" class="px-5 py-3.5">
                                 @if($p->status_pembayaran === 'Lunas')
                                     <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Lunas
@@ -295,7 +295,7 @@
                                 @endif
                                 <div class="text-[11px] text-gray-400 mt-0.5">{{ $p->status_pesanan }}</div>
                             </td>
-                            <td class="px-5 py-3.5">
+                            <td data-label="Aksi" class="px-5 py-3.5">
                                 <div class="flex items-center gap-1.5 ">
                                     <a href="{{ route('pesanan.show', $p->id_pesanan) }}"
                                        class="h-7 px-3 rounded-xl bg-accent-50 text-accent-600 text-[12px] font-semibold
