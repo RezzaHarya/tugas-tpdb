@@ -1,0 +1,107 @@
+name: Deploy Laravel to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.HOSTINGER_DEPLOY_READY == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, zip, gd, intl
+          tools: composer:v2
+
+      - name: Install production dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy and run Laravel migrations
+        shell: bash
+        env:
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          HOSTINGER_SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          HOSTINGER_DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+          HOSTINGER_PHP_BIN: ${{ vars.HOSTINGER_PHP_BIN }}
+        run: |
+          set -euo pipefail
+
+          : "${HOSTINGER_SSH_HOST:?Set HOSTINGER_SSH_HOST in GitHub Actions secrets}"
+          : "${HOSTINGER_SSH_PORT:?Set HOSTINGER_SSH_PORT in GitHub Actions secrets}"
+          : "${HOSTINGER_SSH_USER:?Set HOSTINGER_SSH_USER in GitHub Actions secrets}"
+          : "${HOSTINGER_SSH_PRIVATE_KEY:?Set HOSTINGER_SSH_PRIVATE_KEY in GitHub Actions secrets}"
+          : "${HOSTINGER_DEPLOY_PATH:?Set HOSTINGER_DEPLOY_PATH in GitHub Actions secrets}"
+
+          if [[ ! "$HOSTINGER_SSH_PORT" =~ ^[0-9]+$ ]]; then
+            echo "HOSTINGER_SSH_PORT must be numeric."
+            exit 1
+          fi
+
+          if [[ ! "$HOSTINGER_DEPLOY_PATH" =~ ^/[A-Za-z0-9._/-]+$ ]]; then
+            echo "HOSTINGER_DEPLOY_PATH must be an absolute path without spaces or shell characters."
+            exit 1
+          fi
+
+          php_bin="${HOSTINGER_PHP_BIN:-php}"
+          if [[ ! "$php_bin" =~ ^(/[A-Za-z0-9._/-]+|php)$ ]]; then
+            echo "HOSTINGER_PHP_BIN must be php or an absolute PHP binary path."
+            exit 1
+          fi
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" | tr -d '\r' > "$HOME/.ssh/hostinger_deploy"
+          chmod 600 "$HOME/.ssh/hostinger_deploy"
+          ssh-keyscan -p "$HOSTINGER_SSH_PORT" -H "$HOSTINGER_SSH_HOST" >> "$HOME/.ssh/known_hosts" 2>/dev/null
+
+          target="$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST"
+          ssh_args=(-i "$HOME/.ssh/hostinger_deploy" -p "$HOSTINGER_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+
+          tar \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./.env' \
+            --exclude='./.env.*' \
+            --exclude='./node_modules' \
+            --exclude='./tests' \
+            --exclude='./public/storage' \
+            --exclude='./storage/app/public' \
+            --exclude='./storage/logs' \
+            --exclude='./storage/framework/cache/data' \
+            --exclude='./storage/framework/sessions' \
+            --exclude='./storage/framework/views' \
+            --exclude='./bootstrap/cache/config.php' \
+            --exclude='./bootstrap/cache/routes-*.php' \
+            --exclude='./bootstrap/cache/events.php' \
+            -czf - . |
+            ssh "${ssh_args[@]}" "$target" "mkdir -p '$HOSTINGER_DEPLOY_PATH' && tar -xzf - -C '$HOSTINGER_DEPLOY_PATH'"
+
+          remote_command="set -eu; cd '$HOSTINGER_DEPLOY_PATH'; '$php_bin' artisan migrate --force; if [ ! -L public/storage ]; then '$php_bin' artisan storage:link; fi; '$php_bin' artisan optimize"
+          ssh "${ssh_args[@]}" "$target" "$remote_command"
