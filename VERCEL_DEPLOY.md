@@ -17,14 +17,17 @@ The current app is a Laravel Blade application. Its browser pages and server rou
    - `LOG_CHANNEL=stderr`
    - `DB_CONNECTION=pgsql`
    - `DB_HOST`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` from the provider
+   - `PRINTCRAFT_SEED_PASSWORD=` a unique password of at least 12 characters; it will become the initial password for the seeded accounts
    - `SESSION_DRIVER=database`
    - `CACHE_STORE=database`
    - `QUEUE_CONNECTION=database`
    - `FILESYSTEM_DISK=local` only if the app does not need durable uploads; otherwise configure object storage before launch.
 
-5. Deploy. Vercel container filesystems are ephemeral. The database and uploaded files must live outside the container. Run database migrations once, after the database variables are set, using a release/one-off CLI step: `php artisan migrate --force`.
+5. Deploy. Vercel container filesystems are ephemeral. The database and uploaded files must live outside the container. Run database migrations once, after the database variables are set, using a release/one-off CLI step: `php artisan migrate --force`. On a new empty database, run `php artisan db:seed --force` once to create the initial accounts and master data. Do not run the seeder again against a database with real records.
 
 Generate the key locally with `php artisan key:generate --show`, then paste it directly into the Vercel `APP_KEY` secret field. Do not put it in Git or chat. Configure environment variables for Production (and Preview separately if needed).
+
+The initial accounts use username `owner`, `adminpusat`, and `adminsleman`. Their password is the `PRINTCRAFT_SEED_PASSWORD` secret. Change it after the first login.
 
 ## Database migration
 
