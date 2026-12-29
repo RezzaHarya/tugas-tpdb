@@ -12,8 +12,8 @@
             if (localStorage.getItem('pc_sidebar_collapsed') === '1') {
                 document.documentElement.classList.add('sb-collapsed');
             }
-            document.documentElement.dataset.theme = 'light';
-            localStorage.setItem('pc_theme', 'light');
+            const savedTheme = localStorage.getItem('pc_theme');
+            document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
         } catch (_) { /* Storage may be unavailable in private browsing. */ }
     </script>
     <style>
@@ -281,7 +281,9 @@
                     </button>
                     <div id="settings-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 p-2" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
                         <p class="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wide" style="color:var(--color-text-muted)">Tema aplikasi</p>
-                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice">Terang <span>☀</span></button>
+                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice" aria-pressed="false">Terang <span aria-hidden="true">☀</span></button>
+                        <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="theme-choice" aria-pressed="false">Gelap <span aria-hidden="true">☾</span></button>
+                        <button type="button" data-theme-choice="system" onclick="setAppTheme('system')" class="theme-choice" aria-pressed="false">Sistem <span aria-hidden="true">◐</span></button>
                     </div>
                 </div>
 
@@ -588,15 +590,18 @@ function closeTopMenus() {
     document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'false');
 }
 function setAppTheme(theme) {
-    theme = 'light';
+    if (!['light', 'dark', 'system'].includes(theme)) return;
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('pc_theme', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-choice]').forEach((button) => {
         button.classList.toggle('is-selected', button.dataset.themeChoice === theme);
+        button.setAttribute('aria-pressed', button.dataset.themeChoice === theme ? 'true' : 'false');
     });
 }
 function cycleAppTheme() {
-    setAppTheme('light');
+    const themes = ['light', 'dark', 'system'];
+    const current = document.documentElement.dataset.theme || 'system';
+    setAppTheme(themes[(themes.indexOf(current) + 1) % themes.length]);
 }
 function toggleSettingsMenu() {
     const menu = document.getElementById('settings-menu');
@@ -616,7 +621,12 @@ function toggleProfileMenu() {
         document.querySelector('#profile-menu-wrap button')?.setAttribute('aria-expanded', 'true');
     }
 }
-document.querySelectorAll('[data-theme-choice]').forEach((button) => button.classList.toggle('is-selected', button.dataset.themeChoice === 'light'));
+const initialTheme = document.documentElement.dataset.theme || 'system';
+document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+    const selected = button.dataset.themeChoice === initialTheme;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+});
 @if($errors->getBag('profile')->any())
 openProfileModal();
 @endif
