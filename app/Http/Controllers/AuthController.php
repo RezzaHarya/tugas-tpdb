@@ -6,10 +6,10 @@ use App\Models\Akun;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -33,10 +33,12 @@ class AuthController extends Controller
 
         $identity = strtolower(trim($request->input('identity')));
         $throttleKey = 'login:' . $identity . '|' . $request->ip();
+        // Keep login throttling off the Neon pooled PostgreSQL connection.
+        $limiter = new \Illuminate\Cache\RateLimiter(Cache::store('file'));
 
         // Pembatasan maksimal 5 kali percobaan gagal dalam 15 menit (RPL.pdf 5.1.2.3.d)
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
+        if ($limiter->tooManyAttempts($throttleKey, 5)) {
+            $seconds = $limiter->availableIn($throttleKey);
             $minutes = (int) ceil($seconds / 60);
             return back()
                 ->withInput($request->only('identity'))
@@ -48,7 +50,7 @@ class AuthController extends Controller
             ->first();
 
         if (!$akun || !Hash::check($request->input('password'), $akun->password_hash)) {
-            RateLimiter::hit($throttleKey, 900); // 15 menit = 900 detik
+            $limiter->hit($throttleKey, 900); // 15 menit = 900 detik
             return back()
                 ->withInput($request->only('identity'))
                 ->withErrors(['identity' => 'Username/email atau kata sandi salah.']);
@@ -60,7 +62,7 @@ class AuthController extends Controller
                 ->withErrors(['identity' => 'Akun Anda sedang dinonaktifkan oleh Owner.']);
         }
 
-        RateLimiter::clear($throttleKey);
+        $limiter->clear($throttleKey);
         Auth::login($akun, $request->boolean('remember'));
         $request->session()->regenerate();
 

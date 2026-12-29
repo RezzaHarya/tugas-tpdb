@@ -19,6 +19,20 @@ class ExampleTest extends TestCase
         $this->get('/login')->assertStatus(200);
     }
 
+    public function test_failed_login_does_not_depend_on_database_cache(): void
+    {
+        config(['cache.default' => 'database']);
+        \Illuminate\Support\Facades\Schema::dropIfExists('cache');
+
+        $this->from('/login')
+            ->post('/login', [
+                'identity' => 'missing-user',
+                'password' => 'not-a-real-password',
+            ])
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors('identity');
+    }
+
     public function test_admin_margin_is_locked_at_30_percent(): void
     {
         $tarif = [
