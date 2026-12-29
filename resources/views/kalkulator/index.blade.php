@@ -178,8 +178,8 @@
                 </div>
 
                 {{-- Total — moment utama --}}
-                <div class="mt-3 rounded-2xl bg-[#29262b] px-5 py-5">
-                    <div class="text-[12px] font-semibold text-[#f57a87] mb-1">Total estimasi ({{ $estimasi['qty'] }} pcs)</div>
+                <div class="mt-3 rounded-2xl bg-accent-600 px-5 py-5">
+                    <div class="mb-1 text-[12px] font-semibold text-white">Total estimasi ({{ $estimasi['qty'] }} pcs)</div>
                     <div class="font-mono font-bold text-[28px] text-white tabular-nums leading-none">
                         Rp {{ number_format($estimasi['total_estimasi'],0,',','.') }}
                     </div>

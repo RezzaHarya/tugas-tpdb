@@ -1,42 +1,30 @@
-# Audit PrintCraft — Kepatuhan SRS (RPL) + TPDB + Ponitail
+﻿# Audit PrintCraft
 
-Basis: RPL.pdf (SRS), TPDB.pdf (desain DB), MPTI.pdf (manajemen proyek).
-Asumsi beban: tim kecil Duta Media (Owner + 2-3 Admin), ≤20 pengguna aktif.
+Basis: catatan SRS RPL, TPDB, dan MPTI yang dirujuk versi sebelumnya. Beban asumsi: tim kecil Duta Media (Owner dan 2–3 Admin), maksimal 20 pengguna aktif.
 
-## A. Melenceng dari dokumen (Wajib diperbaiki)
+## A. Pemeriksaan fitur terhadap catatan lama
 
-1. **Landing page & pendaftaran member tidak ada** (PC-003). `GET /` redirect ke login; catatan di routes menyebut "ditunda". SRS mewajibkan landing publik (profil, katalog bahan & sablon, kalkulator estimasi mandiri, tombol Daftar Member) + `GET/POST /daftar-member` + `/daftar-member/berhasil` + model `DaftarMember` (sudah ada, tidak terpakai).
-2. **Halaman lupa password 500** — route `password.request` memanggil view `auth.forgot-password` yang tidak ada.
-3. **Tautan reset password tidak dikirim** — `AuthController::sendResetLink` hanya `logger()->info`. SRS: kirim email SMTP. Config `services.whatsapp` / `services.email_api` yang dibaca `kirimInvoice` juga tidak ada di `config/services.php`.
-4. **Master data tanpa fungsi Ubah untuk Ukuran & Potongan member** — SRS PC-002: tambah/ubah/hapus/cari. `updateUkuran`/`updatePotongan` dan route-nya tidak ada.
-5. **Rekap keuangan tanpa pengeluaran pengadaan** (D14 TPDB) — Laporan hanya omzet/piutang/estimasi HPP; biaya pembelian kaos (pengadaan) tidak masuk.
-6. **Pengadaan dibatasi 1 PO per pesanan** — TPDB: relasi 1..N; pesanan bisa dibeli sebagian dari beberapa pemasok.
-7. **Invoice tidak mengecek kelengkapan data customer** — alur alternatif SRS PC-005: data customer belum lengkap → pesan, jangan buat.
-8. **Tailwind via CDN** (`cdn.tailwindcss.com`) padahal pipeline Vite + Tailwind 4 sudah ada — CDN hanya untuk dev, dan blok `tailwind.config` inline ikut hilang di build. Font Manrope (judul, SRS 5.1.1) tidak dipakai sama sekali; `app.css` malah menyebut "Instrument Sans".
-9. **Dimensi UI melenceng dari SRS 5.1.1** — sidebar 240px (harus 256px), header 56px (harus 64px), toast bukan #0F172A.
+Poin berikut berasal dari audit terdahulu dan perlu diverifikasi terhadap SRS penuh serta diuji di aplikasi sebelum dinyatakan selesai.
 
-## B. Bug / risiko (Should fix)
+1. **Landing page dan pendaftaran member** — route `/`, `/daftar-member`, dan halaman sukses tersedia di kode saat ini. Cocokkan isi profil, katalog, kalkulator estimasi, dan formulir dengan seluruh kriteria PC-003.
+2. **Lupa/reset password** — route dan view tersedia. Pengiriman email bergantung pada konfigurasi mail deployment. Jangan mencatat token, tautan reset, atau alamat email ke log.
+3. **Master data ukuran dan potongan member** — route ubah tersedia. Verifikasi form, validasi, dan pencarian terhadap PC-002.
+4. **Invoice** — controller memiliki pemeriksaan nomor WhatsApp dan email customer. Verifikasi semua jalur pembuatan invoice dan pesan kesalahan terhadap PC-005.
+5. **Laporan biaya pengadaan**, relasi beberapa pengadaan per pesanan, serta rincian ukuran UI — belum diverifikasi ulang terhadap sumber SRS/TPDB.
 
-10. **Owner bisa mengedit peran/status akunnya sendiri** → bisa mengunci diri keluar dari sistem; tidak ada proteksi akun Owner terakhir.
-11. **Dashboard SQL `"Selesai"` pakai kutip ganda** — berbahaya bila ANSI_QUOTES aktif / pindah DB; pakai parameter/`'Selesai'`.
-12. **`biaya_setting_afdruk` = 100000 hardcoded** di ModelKalkulator — konstanta biaya tidak terdokumentasi dan tidak bisa diatur Owner.
-13. **`welcome.blade.php` mati** — tidak direferensin route mana pun.
+## B. Risiko yang perlu diperiksa
 
-## C. Slop UI (unslop)
+1. **Pengiriman email reset** — bila pengiriman gagal, pengguna tetap menerima pesan netral bahwa tautan telah dikirim. Pastikan mail transport aktif di deployment dan pantau kegagalan tanpa mencatat data sensitif.
+2. **Konfigurasi integrasi invoice** — verifikasi key layanan WhatsApp/email yang dipakai aplikasi tersedia di konfigurasi deployment.
+3. **Biaya setting afdruk** — periksa apakah nilai yang digunakan kalkulator sesuai kebijakan bisnis dan dapat dikelola jika kebutuhannya berubah.
+4. **View yang tidak dirujuk** — tinjau view lama sebelum menghapusnya; belum cukup bukti untuk menyebutnya tidak berguna.
 
-14. Judul dashboard "Halo, {nama}" — greeting headline; seharusnya konteks (periode/cabang).
-15. Keycap "⌘K" palsu di search (tidak ada handler, dan Windows).
-16. `animate-pulse` di status dot, komentar "clone Tend" di seluruh layout, badge nomor tak terpakai.
-17. Label uppercase + tracking-widest di sidebar, ikon berwarna-warni di stat cards (harus quiet chrome; warna hanya di momen).
-18. Banyak nilai spacing off-grid (pt-1.5, gap-2.5, h-9 → 36px ok tapi campur dengan 10px).
+## C. Keputusan desain yang tercatat
 
-## D. Tidak dikerjakan (disengaja, dicatat)
-
-- Audit log (NFR-14): TPDB tidak menyediakan tabelnya — keputusan desain, bukan kelalaian implementasi.
-- `harga_beli_kaos` tanpa `id_ukuran`: mengikuti struktur tabel 5b (acuan TPDB).
-- Status pembayaran awal: implementasi paksa DP ≥50% saat buat pesanan (C10), jadi 'Belum Bayar' hanya transien.
+- Audit log (NFR-14) belum diverifikasi terhadap kebutuhan terbaru.
+- Struktur harga beli kaos mengikuti desain tabel yang dipakai proyek.
+- Aturan pembayaran awal mengikuti validasi DP pada alur pembuatan pesanan.
 
 ## Verdict
-Fitur inti (PC-001/002/004/005/006) sudah solid dan dekat dengan SRS; yang bolong adalah PC-003 publik, beberapa alur alternatif, dan build frontend. Perbaiki A.1–A.9 dulu, lalu B, lalu passes unslop C.
 
-Lean: -1 view mati, -CDN, +Vite build. Tidak menambah dependensi baru.
+Ini adalah daftar pemeriksaan, bukan hasil uji penerimaan. Temuan berstatus “belum diverifikasi” memerlukan pencocokan dengan dokumen requirement dan pengujian alur aplikasi.

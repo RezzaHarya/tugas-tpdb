@@ -110,7 +110,7 @@ class AuthController extends Controller
                 ]
             );
             $resetUrl = route('password.reset', ['token' => $token, 'email' => $akun->email]);
-            // Pengiriman tautan reset via email SMTP (RPL.pdf 4.3.1); fallback ke log lokal
+            // Pengiriman tautan reset via email SMTP (RPL.pdf 4.3.1).
             try {
                 Mail::raw(
                     "Halo {$akun->nama},\n\nTautan reset kata sandi PrintCraft Anda:\n{$resetUrl}\n\nBerlaku 60 menit dan hanya bisa dipakai satu kali. Jika Anda tidak meminta reset ini, abaikan email ini.\n\n— PrintCraft Duta Media",
@@ -118,9 +118,9 @@ class AuthController extends Controller
                         $message->to($akun->email)->subject('Reset Kata Sandi PrintCraft');
                     }
                 );
-            } catch (\Throwable $e) {
-                logger()->warning("Gagal mengirim email reset ke {$akun->email}: {$e->getMessage()}");
-                logger()->info("Reset Password PrintCraft ({$akun->email}): {$resetUrl}");
+            } catch (\Throwable) {
+                // Jangan catat alamat email atau tautan reset ke log.
+                logger()->warning('Gagal mengirim email reset kata sandi.');
             }
         }
 
