@@ -23,7 +23,8 @@
         <div class="container-x">
             <div class="navbar">
                 <a href="#beranda" class="nav-brand" aria-label="Duta Media Digital, kembali ke beranda">
-                    <span class="nav-brand-name">Duta Media</span>
+                    <img class="nav-brand-logo" src="{{ asset('images/duta-media-logo.webp') }}" alt="" width="46" height="46" fetchpriority="high">
+                    <span class="nav-brand-name">Duta Media Digital</span>
                 </a>
 
                 <nav class="navbar-nav" aria-label="Navigasi utama">
@@ -152,7 +153,10 @@
         {{-- ─── TRUST STRIP ─── --}}
         <section class="trust-strip" aria-label="Sektor yang dilayani Duta Media Digital">
             <div class="container-x">
-                <p class="trust-label reveal">Dipercaya untuk kebutuhan pakaian dan cetak di Yogyakarta</p>
+                <div class="trust-heading reveal">
+                    <span class="trust-eyebrow">Duta Media Digital</span>
+                    <p class="trust-label">Dipercaya untuk kebutuhan pakaian dan cetak di Yogyakarta</p>
+                </div>
                 <ul class="trust-list reveal">
                     @foreach (['Komunitas & Angkatan', 'Sekolah & Kampus', 'UMKM & Brand Lokal', 'Instansi & Organisasi', 'Event & Kepanitiaan', 'Wisuda & Souvenir', 'Club Olahraga', 'Toko & Reseller'] as $item)
                         <li>{{ $item }}</li>
@@ -162,6 +166,36 @@
         </section>
 
         {{-- ─── 2. LAYANAN & PRODUK ─── --}}
+        <section id="karya" class="section promo-section" aria-labelledby="promo-title">
+            <div class="container-x">
+                <div class="promo-heading reveal">
+                    <span class="trust-eyebrow">Karya &amp; aktivitas</span>
+                    <h2 id="promo-title" class="section-title">Lihat yang sedang kami kerjakan</h2>
+                    <p class="section-subtitle mt-4">Dari sablon kaos dan merchandise sampai desain kreatif untuk kebutuhanmu.</p>
+                </div>
+
+                <div class="promo-grid">
+                    @php
+                        $promos = [
+                            ['image' => 'landing-promo-1.webp', 'alt' => 'Poster layanan sablon kaos custom dengan contoh kaos hitam', 'title' => 'Sablon kaos custom'],
+                            ['image' => 'landing-promo-2.webp', 'alt' => 'Poster layanan cetak custom mug dan souvenir', 'title' => 'Mug custom'],
+                            ['image' => 'landing-promo-3.webp', 'alt' => 'Poster layanan desain banner, logo, kartu nama, brosur, dan merchandise', 'title' => 'Jasa desain'],
+                            ['image' => 'landing-promo-4.webp', 'alt' => 'Poster open order kaos PSIM Jogja', 'title' => 'Kaos komunitas'],
+                            ['image' => 'landing-promo-5.webp', 'alt' => 'Poster open recruitment Duta Media Magang 2027', 'title' => 'Duta Media Magang 2027'],
+                        ];
+                    @endphp
+                    @foreach ($promos as $promo)
+                        <figure class="promo-card reveal">
+                            <div class="promo-image-wrap">
+                                <img src="{{ asset('images/' . $promo['image']) }}" alt="{{ $promo['alt'] }}" width="668" height="800" loading="lazy">
+                            </div>
+                            <figcaption>{{ $promo['title'] }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
         <section id="layanan" class="section">
             <div class="container-x">
                 <div class="reveal">
@@ -965,7 +999,7 @@
                 <div class="mt-12 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-12">
                     <div class="lg:col-span-4">
                         <a href="#beranda" class="inline-flex items-center gap-3">
-                            <img class="brand-logo brand-logo--lg" src="{{ asset('images/duta-media-logo.png') }}" alt="Logo Duta Media Digital" width="46" height="46" loading="lazy">
+                            <img class="brand-logo brand-logo--lg" src="{{ asset('images/duta-media-logo.webp') }}" alt="Logo Duta Media Digital" width="46" height="46" loading="lazy">
                             <span class="flex flex-col leading-tight">
                                 <span class="text-[17px] font-semibold tracking-[-0.02em] text-white">Duta Media Digital</span>
                                 <span class="mt-0.5 text-[12px] text-slate-400">Sablon, konveksi &amp; merchandise</span>

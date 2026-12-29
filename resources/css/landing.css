@@ -146,6 +146,16 @@
     align-items: center;
     flex: none;
     border-radius: 8px;
+    gap: 0.65rem;
+}
+
+.nav-brand-logo {
+    display: block;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .nav-brand-name {
@@ -2352,31 +2362,118 @@ select.field-input {
 }
 
 .trust-label {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+}
+
+.trust-heading {
+    max-width: 760px;
+    margin-inline: auto;
     text-align: center;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-ink-muted);
+}
+
+.trust-eyebrow {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--color-brand-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .trust-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6rem 0.65rem;
-    margin: 1.35rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    max-width: 920px;
+    margin: 1.5rem auto 0;
     padding: 0;
     list-style: none;
 }
 
 .trust-list li {
-    padding: 0.45rem 0.85rem;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
     border: 1px solid var(--color-line);
-    border-radius: 8px;
-    background: #ffffff;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.78);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
     color: var(--color-ink-soft);
+}
+
+.promo-section {
+    background: var(--color-paper-deep);
+}
+
+.promo-heading {
+    max-width: 650px;
+    margin-bottom: 2rem;
+}
+
+.promo-heading .section-title {
+    margin-top: 0.25rem;
+}
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.promo-card {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.promo-image-wrap {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f1f0f4;
+}
+
+.promo-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.promo-card figcaption {
+    padding: 0.8rem 0.9rem;
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (min-width: 640px) {
+    .trust-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .promo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .promo-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 }
 
 /* ───────────── Consultation band ───────────── */
