@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#fbfaf7">
     <meta name="description" content="Duta Media Digital, pusat sablon kaos Jogja, konveksi, merchandise, dan percetakan. Katalog bahan kain & sablon, estimasi harga mandiri, dan pendaftaran member online">
     <title>Duta Media Digital — Sablon Kaos Jogja, Konveksi &amp; Merchandise</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/landing.css'])
 </head>
 <body id="beranda" class="bg-white text-[var(--color-ink)]">
@@ -30,6 +30,7 @@
                 <nav class="navbar-nav" aria-label="Navigasi utama">
                     <a href="#tentang" class="nav-link">Tentang</a>
                     <a href="#layanan" class="nav-link">Layanan</a>
+                    <a href="#karya" class="nav-link">Karya</a>
                     <a href="#katalog" class="nav-link">Katalog</a>
                     <a href="#estimasi" class="nav-link">Estimasi</a>
                 </nav>
@@ -60,6 +61,7 @@
             <nav aria-label="Navigasi mobile">
                 <a href="#tentang" class="mobile-link">Tentang</a>
                 <a href="#layanan" class="mobile-link">Layanan</a>
+                <a href="#karya" class="mobile-link">Karya &amp; aktivitas</a>
                 <a href="#katalog" class="mobile-link">Katalog bahan &amp; sablon</a>
                 <a href="#estimasi" class="mobile-link">Estimasi harga</a>
                 <a href="{{ route('galeri.index') }}" class="mobile-link">Hasil produksi</a>
@@ -93,9 +95,6 @@
     <main>
         {{-- ─── 1. HERO ─── --}}
         <section class="hero" aria-label="Produk Duta Media">
-            <div class="hero-bg" aria-hidden="true">
-                <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="heroWave1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f4efff" /><stop offset="100%" stop-color="#fbf9ff" /></linearGradient><linearGradient id="heroWave2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ede4ff" /><stop offset="100%" stop-color="#f7f3ff" /></linearGradient><linearGradient id="heroWave3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e4d8ff" /><stop offset="100%" stop-color="#f1ebff" /></linearGradient><linearGradient id="heroWave4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0eaff" /><stop offset="100%" stop-color="#fcfbff" /></linearGradient><linearGradient id="heroWave5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9dfff" /><stop offset="100%" stop-color="#f6f2ff" /></linearGradient></defs><rect width="1440" height="900" fill="#f8f5ff" /><path d="M0,283.5 C20,283 80,284 120,282 C160,280 200,274 240,272 C280,270 320,271 360,269 C400,267 440,267 480,260 C520,254 560,241 600,232 C640,222 680,207 720,202 C760,198 800,199 840,205 C880,211 920,228 960,239 C1000,250 1040,265 1080,271 C1120,278 1160,278 1200,279 C1240,279 1280,275 1320,274 C1360,274 1420,275 1440,276 L1440,900 L0,900 Z" fill="url(#heroWave1)" /><path d="M0,436.3 C20,435 80,434 120,426 C160,419 200,404 240,391 C280,378 320,360 360,350 C400,340 440,333 480,333 C520,333 560,341 600,349 C640,357 680,372 720,381 C760,390 800,399 840,404 C880,408 920,408 960,410 C1000,412 1040,412 1080,415 C1120,419 1160,425 1200,430 C1240,435 1280,443 1320,444 C1360,445 1420,437 1440,436 L1440,900 L0,900 Z" fill="url(#heroWave2)" /><path d="M0,523.6 C20,523 80,523 120,521 C160,518 200,512 240,509 C280,506 320,501 360,501 C400,501 440,504 480,510 C520,516 560,528 600,539 C640,550 680,565 720,575 C760,585 800,595 840,599 C880,602 920,601 960,597 C1000,592 1040,581 1080,572 C1120,563 1160,550 1200,541 C1240,533 1280,525 1320,521 C1360,517 1420,518 1440,518 L1440,900 L0,900 Z" fill="url(#heroWave3)" /><path d="M0,672.0 C20,672 80,667 120,669 C160,671 200,676 240,684 C280,692 320,708 360,717 C400,726 440,737 480,739 C520,741 560,736 600,729 C640,722 680,707 720,698 C760,689 800,679 840,675 C880,671 920,673 960,673 C1000,673 1040,676 1080,674 C1120,673 1160,668 1200,665 C1240,661 1280,654 1320,654 C1360,655 1420,665 1440,667 L1440,900 L0,900 Z" fill="url(#heroWave4)" /><path d="M0,834.1 C20,832 80,827 120,820 C160,813 200,802 240,792 C280,782 320,770 360,761 C400,752 440,744 480,740 C520,736 560,736 600,738 C640,741 680,749 720,757 C760,766 800,779 840,790 C880,801 920,814 960,824 C1000,833 1040,841 1080,845 C1120,849 1160,850 1200,847 C1240,845 1280,838 1320,830 C1360,823 1420,807 1440,803 L1440,900 L0,900 Z" fill="url(#heroWave5)" /></svg>
-            </div>
 
             <div class="container-x">
                 <div class="hero-stage reveal reveal-delay-2">
@@ -177,17 +176,17 @@
                 <div class="promo-grid">
                     @php
                         $promos = [
-                            ['image' => 'landing-promo-1.webp', 'alt' => 'Poster layanan sablon kaos custom dengan contoh kaos hitam', 'title' => 'Sablon kaos custom'],
-                            ['image' => 'landing-promo-2.webp', 'alt' => 'Poster layanan cetak custom mug dan souvenir', 'title' => 'Mug custom'],
-                            ['image' => 'landing-promo-3.webp', 'alt' => 'Poster layanan desain banner, logo, kartu nama, brosur, dan merchandise', 'title' => 'Jasa desain'],
-                            ['image' => 'landing-promo-4.webp', 'alt' => 'Poster open order kaos PSIM Jogja', 'title' => 'Kaos komunitas'],
-                            ['image' => 'landing-promo-5.webp', 'alt' => 'Poster open recruitment Duta Media Magang 2027', 'title' => 'Duta Media Magang 2027'],
+                            ['image' => 'landing-promo-1.webp', 'width' => 668, 'height' => 846, 'alt' => 'Poster layanan sablon kaos custom dengan contoh kaos hitam', 'title' => 'Sablon kaos custom'],
+                            ['image' => 'landing-promo-2.webp', 'width' => 668, 'height' => 674, 'alt' => 'Poster layanan cetak custom mug dan souvenir', 'title' => 'Mug custom'],
+                            ['image' => 'landing-promo-3.webp', 'width' => 666, 'height' => 672, 'alt' => 'Poster layanan desain banner, logo, kartu nama, brosur, dan merchandise', 'title' => 'Jasa desain'],
+                            ['image' => 'landing-promo-4.webp', 'width' => 664, 'height' => 664, 'alt' => 'Poster open order kaos PSIM Jogja', 'title' => 'Kaos komunitas'],
+                            ['image' => 'landing-promo-5.webp', 'width' => 672, 'height' => 834, 'alt' => 'Poster open recruitment Duta Media Magang 2027', 'title' => 'Duta Media Magang 2027'],
                         ];
                     @endphp
                     @foreach ($promos as $promo)
                         <figure class="promo-card reveal">
                             <div class="promo-image-wrap">
-                                <img src="{{ asset('images/' . $promo['image']) }}" alt="{{ $promo['alt'] }}" width="668" height="800" loading="lazy">
+                                <img src="{{ asset('images/' . $promo['image']) }}" alt="{{ $promo['alt'] }}" width="{{ $promo['width'] }}" height="{{ $promo['height'] }}" loading="lazy" decoding="async">
                             </div>
                             <figcaption>{{ $promo['title'] }}</figcaption>
                         </figure>
@@ -482,7 +481,7 @@
                             'name' => 'Lacoste CVC (Polo)',
                             'gsm' => '210–220 gsm',
                             'image' => 'images/fabric-lacoste-cvc.svg',
-                            'alt' => 'Kaos polo berkerah bahan Lacoste CVC dengan tekstur piqué',
+                            'alt' => 'Kaos polo berkerah bahan Lacoste CVC dengan tekstur piquÃ©',
                             'detail' => 'Permukaan berpori khas polo shirt dengan kerah tegas untuk seragam kantor dan komunitas',
                             'estimator' => 'Lacoste CVC (Polo)',
                             'filter' => 'lacoste cvc polo 210 220 gsm berpori kerah seragam',
@@ -558,10 +557,10 @@
                     </div>
                     <dl class="print-list">
                         @foreach ([
-                            ['Sablon Plastisol', 'Tebal, tahan lama, hasil tidak mengilap · Area hingga A3 (30×42 cm)'],
-                            ['Sablon DTF (Transfer Film)', 'Warna penuh untuk gambar detail atau foto · Area hingga A3'],
-                            ['Sablon Cabut Warna', 'Tinta meresap ke serat kain, terasa ringan · Area hingga A3'],
-                            ['Bordir Komputer', 'Jahitan benang rapat dan rapi · Posisi dada kiri atau punggung'],
+                            ['Sablon Plastisol', 'Tebal, tahan lama, hasil tidak mengilap Â· Area hingga A3 (30Ã—42 cm)'],
+                            ['Sablon DTF (Transfer Film)', 'Warna penuh untuk gambar detail atau foto Â· Area hingga A3'],
+                            ['Sablon Cabut Warna', 'Tinta meresap ke serat kain, terasa ringan Â· Area hingga A3'],
+                            ['Bordir Komputer', 'Jahitan benang rapat dan rapi Â· Posisi dada kiri atau punggung'],
                         ] as [$nama, $detail])
                             <div class="print-item" data-catalog-item="{{ strtolower($nama . ' ' . $detail) }}">
                                 <dt class="catalog-name">{{ $nama }}</dt>
@@ -1015,6 +1014,7 @@
                         <ul class="mt-4 space-y-2.5 text-[13.5px]">
                             <li><a href="#tentang" class="footer-link">Tentang</a></li>
                             <li><a href="#layanan" class="footer-link">Layanan</a></li>
+                            <li><a href="#karya" class="footer-link">Karya &amp; aktivitas</a></li>
                             <li><a href="#katalog" class="footer-link">Katalog</a></li>
                             <li><a href="#estimasi" class="footer-link">Estimasi</a></li>
                             <li><a href="{{ route('galeri.index') }}" class="footer-link">Hasil Produksi</a></li>
@@ -1041,6 +1041,8 @@
                             <li><a href="https://shopee.co.id/duta_mediajogja" target="_blank" rel="noopener" class="footer-link">Shopee Duta Media Jogja</a></li>
                             <li><a href="https://www.facebook.com/Percetakan-dan-Merchandise-Jogja-1801568993209637" target="_blank" rel="noopener" class="footer-link">Facebook Duta Media</a></li>
                             <li><a href="https://twitter.com/dutamediajogja" target="_blank" rel="noopener" class="footer-link">X / Twitter @dutamediajogja</a></li>
+                            <li><a href="{{ route('legal.privacy') }}" class="footer-link">Kebijakan privasi</a></li>
+                            <li><a href="{{ route('legal.terms') }}" class="footer-link">Ketentuan layanan</a></li>
                         </ul>
                     </div>
                 </div>
@@ -1055,12 +1057,6 @@
                 </div>
             </div>
         </footer>
-    </div>
-
-    {{-- Watermark --}}
-    <div class="printcraft-watermark" aria-label="Dibuat dengan PrintCraft">
-        <span class="printcraft-mark" aria-hidden="true">PC</span>
-        <span>Dibuat dengan <strong>PrintCraft</strong></span>
     </div>
 
     {{-- Floating Back to Top Button --}}
@@ -1173,7 +1169,7 @@
             { title: 'Cotton Combed 24s', desc: '180–190 gsm · lebih tebal', tag: 'Bahan', target: '#katalog' },
             { title: 'Cotton Bamboo 30s', desc: '150–160 gsm · lembut & antibakteri', tag: 'Bahan', target: '#katalog' },
             { title: 'Lacoste CVC (Polo)', desc: '210–220 gsm · untuk polo shirt', tag: 'Bahan', target: '#katalog' },
-            { title: 'Sablon Plastisol Doff', desc: 'Area A3 (30×42 cm)', tag: 'Sablon', target: '#katalog' },
+            { title: 'Sablon Plastisol Doff', desc: 'Area A3 (30Ã—42 cm)', tag: 'Sablon', target: '#katalog' },
             { title: 'Sablon DTF Premium', desc: 'Area A3 full color', tag: 'Sablon', target: '#katalog' },
             { title: 'Discharge Waterbased', desc: 'Area A3 cabut warna', tag: 'Sablon', target: '#katalog' },
             { title: 'Bordir Komputer Presisi', desc: 'Dada kiri & punggung', tag: 'Sablon', target: '#katalog' },

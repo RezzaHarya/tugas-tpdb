@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#fbfaf7">
     <meta name="description" content="Galeri hasil produksi sablon kaos, konveksi seragam, merchandise, dan workshop Duta Media Digital Yogyakarta">
     <title>Hasil Produksi — Duta Media Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/landing.css'])
 </head>
 <body class="bg-white text-[var(--color-ink)]">
@@ -91,8 +91,9 @@
                 </a>
 
                 <nav class="navbar-nav" aria-label="Navigasi galeri">
-                    <a href="{{ route('home') }}#tentang" class="nav-link">Tentang</a>
+                <a href="{{ route('home') }}#tentang" class="nav-link">Tentang</a>
                     <a href="{{ route('home') }}#layanan" class="nav-link">Layanan</a>
+                <a href="{{ route('home') }}#karya" class="nav-link">Karya</a>
                     <a href="{{ route('home') }}#katalog" class="nav-link">Katalog</a>
                     <a href="{{ route('home') }}#estimasi" class="nav-link">Estimasi</a>
                     <a href="{{ route('galeri.index') }}" class="nav-link font-semibold text-[var(--color-brand)]">Hasil Produksi</a>

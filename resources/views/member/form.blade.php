@@ -8,14 +8,14 @@
     <title>Daftar Member Online — Duta Media Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/landing.css'])
 </head>
 <body class="member-page">
     <header class="member-header">
         <div class="container-x member-header-inner">
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="Duta Media Digital — Beranda">
-                <img class="brand-logo" src="{{ asset('images/duta-media-logo.png') }}" alt="Logo Duta Media Digital" width="40" height="40">
+                <img class="brand-logo" src="{{ asset('images/duta-media-logo.webp') }}" alt="Logo Duta Media Digital" width="40" height="40">
                 <span class="flex flex-col leading-none">
                     <span class="brand-wordmark">Duta Media Digital</span>
                     <span class="brand-tag hidden sm:block">Sablon kaos &amp; konveksi Jogja</span>
@@ -110,7 +110,7 @@
                             Daftar member
                         </button>
                         <p class="text-[12.5px] leading-relaxed text-[var(--color-ink-muted)]">
-                            Tidak perlu login, data dipakai untuk pencatatan member dan pesanan
+                            Tidak perlu login. Data dipakai untuk pencatatan member dan pesanan. Baca <a class="legal-inline-link" href="{{ route('legal.privacy') }}">kebijakan privasi</a>.
                         </p>
                     </div>
                 </form>
@@ -124,13 +124,11 @@
             <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span>Dibuat dengan <strong class="font-semibold text-[var(--color-ink)]">PrintCraft</strong></span>
                 <span>Jl. Wates Km. 7, Yogyakarta</span>
+                <a class="legal-inline-link" href="{{ route('legal.privacy') }}">Kebijakan privasi</a>
+                <a class="legal-inline-link" href="{{ route('legal.terms') }}">Ketentuan layanan</a>
             </span>
         </div>
     </footer>
 
-    <div class="printcraft-watermark" aria-label="Dibuat dengan PrintCraft">
-        <span class="printcraft-mark" aria-hidden="true">PC</span>
-        <span>Dibuat dengan <strong>PrintCraft</strong></span>
-    </div>
 </body>
 </html>

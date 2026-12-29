@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingPageController::class, 'index'])->name('home');
 Route::view('/hasil-produksi', 'galeri')->name('galeri.index');
+Route::view('/kebijakan-privasi', 'legal.privacy')->name('legal.privacy');
+Route::view('/ketentuan-layanan', 'legal.terms')->name('legal.terms');
 
 // Pendaftaran member online tanpa login (PC-003)
 Route::get('/daftar-member', [DaftarMemberController::class, 'create'])->name('member.create');
