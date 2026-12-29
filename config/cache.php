@@ -15,7 +15,10 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    // Use instance-local cache by default on serverless deployments. The
+    // database cache store uses row-locking transactions that can fail with
+    // pooled PostgreSQL connections (for example Neon on Vercel).
+    'default' => env('CACHE_STORE', 'file'),
 
     /*
     |--------------------------------------------------------------------------
