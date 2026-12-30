@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './language-picker.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -868,3 +869,35 @@ table { border-collapse: collapse; }
 table tbody > tr > td { border-bottom: 1px solid var(--color-border); }
 table tbody > tr:last-child > td { border-bottom: 0; }
 table tbody > tr + tr > td { border-top: 1px solid var(--color-border) !important; border-bottom: 0 !important; }
+
+/* Refined PrintCraft sign-in */
+.login-shell { width:min(1040px,calc(100vw - 48px));min-height:620px;border-radius:26px;box-shadow:0 28px 90px rgb(32 24 54 / .14); }
+.login-shell>.login-profile { min-height:620px;padding:clamp(30px,4vw,52px);background:radial-gradient(circle at 95% 5%,rgb(255 255 255 / .12),transparent 35%),linear-gradient(150deg,#20133d 0%,#5424a3 56%,#7838e8 100%) !important; }
+.login-profile h2 { max-width:10ch;font-size:clamp(36px,4vw,54px);letter-spacing:-.045em;line-height:1.08; }
+.login-profile p { max-width:34ch;font-size:15px;line-height:1.75; }
+.login-shell>section:nth-child(2) { display:flex;align-items:center;padding:clamp(28px,5vw,62px); }
+.login-shell>section:nth-child(2)>div { width:100%;max-width:390px; }
+.login-shell h1 { font-size:clamp(25px,2.6vw,32px);letter-spacing:-.04em; }
+.login-shell form { margin-top:28px; }
+.login-shell form label { font-size:13px; }
+.login-shell form input:not([type=checkbox]) { height:50px;border-radius:12px;font-size:14px; }
+.login-shell form input:focus { border-color:var(--color-brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-brand) 13%,transparent); }
+.login-shell form button[type=submit] { height:50px;margin-top:6px;border-radius:12px;font-size:14px;box-shadow:0 8px 20px rgb(124 58 237 / .2); }
+.login-shell a[href*="google"] { height:50px;border-radius:12px; }
+.login-preferences { display:flex;align-items:center;gap:8px; }
+.login-theme-toggle { display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid rgb(255 255 255 / .24);border-radius:10px;background:rgb(255 255 255 / .1);color:#fff;font-size:11px;font-weight:700;cursor:pointer; }
+.login-theme-toggle:hover { background:rgb(255 255 255 / .18); }
+.login-preferences .language-picker-trigger { min-height:36px; }
+html[data-theme="dark"] body:has(.login-shell) { background:var(--color-canvas)!important; }
+html[data-theme="dark"] .login-shell { background:var(--color-surface-base)!important;border-color:var(--color-border)!important; }
+html[data-theme="dark"] .login-shell>section:nth-child(2) { background:var(--color-surface-base); }
+html[data-theme="dark"] .login-shell form input:not([type=checkbox]) { background:var(--color-surface-subtle)!important;color:var(--color-text-primary)!important; }
+html[data-theme="dark"] .login-shell a[href*="google"] { background:var(--color-surface-subtle)!important;color:var(--color-text-primary)!important; }
+@media(max-width:767px) {
+    .login-shell { width:min(520px,calc(100vw - 28px));min-height:0;margin-block:14px;border-radius:20px; }
+    .login-shell>.login-profile { min-height:310px;padding:26px; }
+    .login-profile h2 { max-width:none;font-size:36px; }
+    .login-shell>section:nth-child(2) { padding:28px 24px 32px; }
+    .login-shell form { margin-top:22px; }
+}
+@media(prefers-reduced-motion:reduce) { .login-shell { animation:none!important; } }

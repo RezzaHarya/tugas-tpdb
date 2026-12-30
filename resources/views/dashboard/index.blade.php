@@ -10,9 +10,9 @@
         <p class="text-sm mb-1" style="color:var(--color-text-secondary)">
             {{ now()->translatedFormat('l, d F Y') }}
             @if($user->isOwner())
-                · {{ $cabangId ? ($cabangs->firstWhere('id_cabang', $cabangId)?->nama_cabang ?? 'Cabang') : 'Semua cabang' }}
+                · {{ $cabangId ? ($cabangs->firstWhere('id_cabang', $cabangId)?->nama_cabang ?? __('ui.branches')) : __('ui.all_branches_option') }}
             @else
-                · {{ $user->cabang->nama_cabang ?? 'Cabang aktif' }}
+                · {{ $user->cabang->nama_cabang ?? __('ui.active_branch') }}
             @endif
         </p>
         <h1 class="font-display font-bold text-[28px] leading-tight tracking-tight" style="color:var(--color-text-primary)">
@@ -26,7 +26,7 @@
                 <select name="cabang_id" onchange="this.form.submit()"
                         class="h-9 pl-3.5 pr-8 rounded-full border text-sm font-medium focus:outline-none"
                         style="background:var(--color-surface-base); border-color:var(--color-border-strong); color:var(--color-text-primary)">
-                    <option value="">Semua cabang</option>
+                    <option value="">{{ __('ui.all_branches_option') }}</option>
                     @foreach($cabangs as $c)
                         <option value="{{ $c->id_cabang }}" {{ (string)$cabangId === (string)$c->id_cabang ? 'selected' : '' }}>{{ $c->nama_cabang }}</option>
                     @endforeach
@@ -64,7 +64,7 @@
             [
                 'label' => __('ui.total_revenue'),
                 'value' => 'Rp '.number_format($totalOmset, 0, ',', '.'),
-                'pill'  => number_format($totalPesanan).' order',
+                'pill'  => number_format($totalPesanan).' '.__('ui.order_count'),
                 'pillStyle' => 'badge-brand',
                 'mono'  => true,
                 'icon'  => 'M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z',
@@ -72,7 +72,7 @@
             [
                 'label' => __('ui.receivables'),
                 'value' => 'Rp '.number_format($sisaPiutang, 0, ',', '.'),
-                'pill'  => $jumlahPiutangInvoice.' belum lunas',
+                'pill'  => $jumlahPiutangInvoice.' '.__('ui.unpaid'),
                 'pillStyle' => $jumlahPiutangInvoice > 0 ? 'badge-warning' : 'badge-success',
                 'mono'  => true,
                 'icon'  => 'M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
@@ -80,7 +80,7 @@
             [
                 'label' => __('ui.active_production'),
                 'value' => (string) $aktifTotal,
-                'pill'  => number_format($totalPcs).' total pcs',
+                'pill'  => number_format($totalPcs).' '.__('ui.total_pcs'),
                 'pillStyle' => 'badge-brand',
                 'mono'  => false,
                 'icon'  => 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085',
@@ -88,7 +88,7 @@
             [
                 'label' => __('ui.critical_deadline'),
                 'value' => (string) $tenggatKritis,
-                'pill'  => $tahapanProduksi['Selesai'].' selesai',
+                'pill'  => $tahapanProduksi['Selesai'].' '.__('ui.finished'),
                 'pillStyle' => $tenggatKritis > 0 ? 'badge-danger' : 'badge-success',
                 'mono'  => false,
                 'icon'  => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
@@ -128,14 +128,14 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-brand)">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                 </svg>
-                <h2 class="font-display font-bold text-base" style="color:var(--color-text-primary)">Alur produksi</h2>
+                <h2 class="font-display font-bold text-base" style="color:var(--color-text-primary)">{{ __('ui.production_flow') }}</h2>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-sm" style="color:var(--color-text-secondary)">
-                    {{ $aktifTotal }} aktif · {{ $tahapanProduksi['Selesai'] }} selesai
+                    {{ $aktifTotal }} {{ __('ui.active') }} · {{ $tahapanProduksi['Selesai'] }} {{ __('ui.finished') }}
                 </span>
                 <a href="{{ route('pesanan.index') }}"
-                   title="Lihat semua pesanan"
+                   title="{{ __('ui.view_all_orders') }}"
                    class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-accent-50"
                    style="border-color:var(--color-border-strong); color:var(--color-text-primary)">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -147,17 +147,17 @@
 
         @php
             $kanbanStages = [
-                'Menunggu Bahan'  => ['dot' => '#9ca3af', 'next' => 'Produksi Sablon', 'btn' => 'Mulai sablon', 'btnOutline' => true],
-                'Produksi Sablon' => ['dot' => '#d97706', 'next' => 'Selesai Sablon',  'btn' => 'Selesai sablon', 'btnOutline' => false],
-                'Selesai Sablon'  => ['dot' => '#2563eb', 'next' => 'Siap Diambil',    'btn' => 'Siap diambil', 'btnOutline' => false],
-                'Siap Diambil'    => ['dot' => '#16a34a', 'next' => 'Selesai',         'btn' => 'Selesaikan', 'btnOutline' => false],
+                'Menunggu Bahan'  => ['label' => __('ui.stage_waiting'), 'dot' => '#9ca3af', 'next' => 'Produksi Sablon', 'btn' => __('ui.start_print'), 'btnOutline' => true],
+                'Produksi Sablon' => ['label' => __('ui.stage_printing'), 'dot' => '#d97706', 'next' => 'Selesai Sablon',  'btn' => __('ui.finish_print'), 'btnOutline' => false],
+                'Selesai Sablon'  => ['label' => __('ui.stage_printed'), 'dot' => '#2563eb', 'next' => 'Siap Diambil',    'btn' => __('ui.ready_pickup'), 'btnOutline' => false],
+                'Siap Diambil'    => ['label' => __('ui.stage_pickup'), 'dot' => '#16a34a', 'next' => 'Selesai',         'btn' => __('ui.complete'), 'btnOutline' => false],
             ];
             $groupedOrders = $pesananAktif->groupBy('status_pesanan');
             $avPalette = ['#7c3aed', '#6d28d9', '#2563eb', '#059669', '#b45309'];
         @endphp
 
-        <p class="production-help">Seret kartu ke tahap berikutnya. Di HP, tekan dan tahan kartu lalu geser; tombol pada kartu tetap bisa digunakan. Kartu antrean terbaru tersedia pada panel ringkasan di atas.</p>
-        <div id="production-feedback" role="status" aria-live="polite"></div>
+        <p class="production-help">{{ __('ui.drag_help') }}</p>
+        <div id="production-feedback" data-updating="{{ __('ui.updating') }}" data-failed="{{ __('ui.update_failed') }}" role="status" aria-live="polite"></div>
         <div class="dashboard-stages">
             @foreach($kanbanStages as $stageName => $meta)
                 @php
@@ -168,7 +168,7 @@
                     <div class="flex items-center justify-between gap-2 px-1 pt-0.5">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span class="w-2 h-2 rounded-full shrink-0" style="background:{{ $meta['dot'] }}"></span>
-                            <span class="text-sm font-semibold" style="color:var(--color-text-primary)">{{ $stageName }}</span>
+                            <span class="text-sm font-semibold" style="color:var(--color-text-primary)">{{ $meta['label'] }}</span>
                         </div>
                         <span class="px-1.5 py-0.5 rounded-md text-xs font-mono font-semibold tabular-nums"
                               style="background:var(--color-surface-base); color:var(--color-text-secondary); border:1px solid var(--color-border)">
@@ -224,7 +224,7 @@
                             </div>
                         @empty
                             <div class="py-6 text-center text-xs" style="color:var(--color-text-muted)">
-                                Kosong
+                                {{ __('ui.empty') }}
                             </div>
                         @endforelse
                     </div>
@@ -239,8 +239,8 @@
         @if($user->isOwner() && $bebanCabang->isNotEmpty())
             <div class="dashboard-branch-card rounded-2xl border px-5 py-4" style="background:var(--color-surface-base); border-color:var(--color-border)">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">Kontribusi cabang</h3>
-                    <a href="{{ route('laporan.index') }}" class="text-sm font-semibold" style="color:var(--color-text-brand)">Laporan &rsaquo;</a>
+                    <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">{{ __('ui.branch_contribution') }}</h3>
+                    <a href="{{ route('laporan.index') }}" class="text-sm font-semibold" style="color:var(--color-text-brand)">{{ __('ui.report') }} &rsaquo;</a>
                 </div>
                 @php $maxOmzet = max(1, $bebanCabang->max('pesanan_sum_total_harga') ?? 1); @endphp
                 <div class="dashboard-branch-list space-y-3.5">

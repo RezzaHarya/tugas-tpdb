@@ -1,0 +1,23 @@
+.language-picker {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+}
+
+.language-picker select {
+    max-width: 100%;
+    appearance: none;
+    padding-inline-end: 2.25rem !important;
+}
+
+.language-picker-chevron {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary, var(--color-ink-soft, #475569));
+    pointer-events: none;
+    transform: translateY(-50%);
+}

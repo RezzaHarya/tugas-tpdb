@@ -112,15 +112,15 @@
            style="height:100vh; height:100dvh; width:280px; min-width:280px; background:var(--color-sidebar-bg)">
 
         <div class="sb-brand-wrap flex items-center justify-between gap-2 px-3 shrink-0">
-            <a class="sb-brand-logo flex items-center gap-2.5 min-w-0" href="{{ route('home') }}" aria-label="PrintCraft, beranda">
+            <a class="sb-brand-logo flex items-center gap-2.5 min-w-0" href="{{ route('home') }}" aria-label="{{ __('ui.copy_149') }}">
                 @include('components.printcraft-mark', ['class' => 'sb-mark'])
                 <span class="sb-text">
                     <strong class="sb-brand-name">PrintCraft</strong>
                     <small class="sb-brand-subtitle">Duta Media Konveksi</small>
                 </span>
             </a>
-            <button type="button" id="sidebar-collapse-toggle" onclick="toggleSidebarCollapse()" title="Sembunyikan / tampilkan sidebar" aria-controls="app-sidebar" aria-expanded="true"
-                    aria-label="Sembunyikan atau tampilkan sidebar"
+            <button type="button" id="sidebar-collapse-toggle" onclick="toggleSidebarCollapse()" title="{{ __('ui.copy_150') }}" aria-controls="app-sidebar" aria-expanded="true"
+                    aria-label="{{ __('ui.copy_151') }}"
                     class="hidden lg:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 cursor-pointer"
                     style="color:var(--color-sidebar-text)">
                 {{-- Panel-left-close icon (when expanded) --}}
@@ -136,9 +136,9 @@
                     <path d="m14 9 3 3-3 3"/>
                 </svg>
             </button>
-            <button type="button" onclick="closeSidebar()" aria-label="Tutup menu" class="lg:hidden p-2 shrink-0" style="color:var(--color-sidebar-text)">✕</button>
+            <button type="button" onclick="closeSidebar()" aria-label="{{ __('ui.mobile_menu_close') }}" class="lg:hidden p-2 shrink-0" style="color:var(--color-sidebar-text)">✕</button>
         </div>
-        <nav aria-label="Menu utama" class="flex-1 sidebar-scroll overflow-y-auto px-3 py-3 space-y-1">
+        <nav aria-label="{{ __('ui.copy_152') }}" class="flex-1 sidebar-scroll overflow-y-auto px-3 py-3 space-y-1">
             @php
                 $navItems = [
                 ['route'=>'dashboard', 'label'=>__('ui.dashboard'), 'match'=>'dashboard*', 'icon'=>'M4 6h16M4 12h16M4 18h16', 'owner'=>false],
@@ -176,20 +176,20 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                 <div class="min-w-0">
                     <div class="text-xs font-semibold" style="color:var(--color-sidebar-active-text)">{{ __('ui.workshop_active') }}</div>
-                    <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->isOwner() ? 'Semua cabang terhubung' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</div>
+                    <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->isOwner() ? __('ui.all_branches_connected') : ($authUser->cabang->nama_cabang ?? __('ui.active_branch')) }}</div>
                 </div>
             </div>
             <div class="sb-user-row flex items-center gap-2.5 px-2 py-1.5">
-                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg hover:bg-accent-50 transition-colors p-0.5 -m-0.5" title="Profil &amp; keamanan akun">
+                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg hover:bg-accent-50 transition-colors p-0.5 -m-0.5" title="{{ __('ui.profile_security') }}">
                     <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold" style="background:var(--color-brand); color:white">
                         {{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}
                     </span>
                     <div class="sb-user-meta min-w-0 flex-1">
                         <div class="text-sm font-medium truncate" style="color:var(--color-text-primary)">{{ $authUser->nama }}</div>
-                        <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->peran }} &middot; Profil</div>
+                        <div class="text-[11px] truncate" style="color:var(--color-sidebar-muted)">{{ $authUser->peran }} &middot; {{ __('ui.profile') }}</div>
                     </div>
                 </a>
-                <button type="button" onclick="openLogoutModal()" class="p-1.5 rounded-lg hover:bg-accent-50 shrink-0" style="color:var(--color-sidebar-muted)" aria-label="Keluar" title="Keluar">
+                <button type="button" onclick="openLogoutModal()" class="p-1.5 rounded-lg hover:bg-accent-50 shrink-0" style="color:var(--color-sidebar-muted)" aria-label="{{ __('ui.copy_153') }}" title="{{ __('ui.copy_153') }}">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>
                     </svg>
@@ -209,7 +209,7 @@
             <div class="flex items-center gap-3 flex-1 min-w-0">
 
 
-                <button type="button" id="sidebar-mobile-toggle" onclick="openSidebar()" aria-label="Buka menu" aria-controls="app-sidebar" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-lg border flex items-center justify-center"
+                <button type="button" id="sidebar-mobile-toggle" onclick="openSidebar()" aria-label="{{ __('ui.copy_154') }}" aria-controls="app-sidebar" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-lg border flex items-center justify-center"
                         style="border-color:var(--color-border); color:var(--color-text-secondary)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                 </button>
@@ -221,7 +221,7 @@
                         <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-muted)">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
-                        <span class="text-[13px] truncate" style="color:var(--color-text-muted)">Cari pesanan, pelanggan, halaman...</span>
+                        <span class="text-[13px] truncate" style="color:var(--color-text-muted)">{{ __('ui.search_admin') }}</span>
                     </span>
                     <kbd class="px-1.5 py-0.5 text-[11px] font-mono rounded border shrink-0"
                          style="background:var(--color-surface-base); border-color:var(--color-border-strong); color:var(--color-text-secondary)">Ctrl K</kbd>
@@ -239,7 +239,7 @@
 
                 {{-- Notifications Popover --}}
                 <div class="relative" id="notif-menu-wrap">
-                    <button type="button" onclick="toggleNotifMenu()" title="Notifikasi"
+                    <button type="button" onclick="toggleNotifMenu()" title="{{ __('ui.copy_155') }}"
                             class="relative w-9 h-9 rounded-full border flex items-center justify-center hover:bg-accent-50/50 cursor-pointer"
                             style="border-color:var(--color-border); color:var(--color-text-secondary)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
@@ -252,11 +252,11 @@
                          class="hidden absolute right-0 top-full mt-2 w-80 rounded-xl border shadow-lg z-50 overflow-hidden"
                          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
                         <div class="flex items-center justify-between px-4 py-3 border-b" style="border-color:var(--color-border)">
-                            <span class="font-semibold text-[13px]" style="color:var(--color-text-primary)">Notifikasi</span>
+                            <span class="font-semibold text-[13px]" style="color:var(--color-text-primary)">{{ __('ui.notifications') }}</span>
                             @if($unreadCount > 0)
                                 <form method="POST" action="{{ route('notifications.read-all') }}">
                                     @csrf
-                                    <button class="text-xs font-semibold" style="color:var(--color-text-brand)">Tandai semua dibaca</button>
+                                    <button class="text-xs font-semibold" style="color:var(--color-text-brand)">{{ __('ui.mark_all_read') }}</button>
                                 </form>
                             @endif
                         </div>
@@ -270,31 +270,31 @@
                                     </button>
                                 </form>
                             @empty
-                                <p class="px-4 py-6 text-center text-sm text-gray-500">Tidak ada notifikasi baru.</p>
+                                <p class="px-4 py-6 text-center text-sm text-gray-500">{{ __('ui.no_notifications') }}</p>
                             @endforelse
                         </div>
-                        <a href="{{ route('notifications.index') }}" class="block px-4 py-3 text-sm font-semibold border-t" style="color:var(--color-text-brand); border-color:var(--color-border)">Lihat riwayat notifikasi</a>
+                        <a href="{{ route('notifications.index') }}" class="block px-4 py-3 text-sm font-semibold border-t" style="color:var(--color-text-brand); border-color:var(--color-border)">{{ __('ui.notification_history') }}</a>
                     </div>
                 </div>
 
                 {{-- Settings menu: explicit theme choices --}}
                 <div class="relative" id="settings-menu-wrap">
-                    <button type="button" onclick="toggleSettingsMenu()" title="Pengaturan tampilan" aria-label="Pengaturan tampilan" aria-expanded="false"
+                    <button type="button" onclick="toggleSettingsMenu()" title="{{ __('ui.copy_156') }}" aria-label="{{ __('ui.copy_156') }}" aria-expanded="false"
                             class="w-9 h-9 rounded-full border flex items-center justify-center hover:bg-accent-50/50 cursor-pointer"
                             style="border-color:var(--color-border); color:var(--color-text-secondary)">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 01-2.4 2.4l-.1-.1a1.7 1.7 0 00-2.9 1.2v.2a1.7 1.7 0 01-3.4 0v-.2a1.7 1.7 0 00-2.9-1.2l-.1.1a1.7 1.7 0 01-2.4-2.4l.1-.1a1.7 1.7 0 00-1.2-2.9H4a1.7 1.7 0 010-3.4h.2a1.7 1.7 0 001.2-2.9l-.1-.1a1.7 1.7 0 012.4-2.4l.1.1a1.7 1.7 0 002.9-1.2V2a1.7 1.7 0 013.4 0v.2a1.7 1.7 0 002.9 1.2l.1-.1a1.7 1.7 0 012.4 2.4l-.1.1a1.7 1.7 0 001.2 2.9h.2a1.7 1.7 0 010 3.4h-.2a1.7 1.7 0 00-1.2 2.9z"/></svg>
                     </button>
                     <div id="settings-menu" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 p-2" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
-                        <p class="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wide" style="color:var(--color-text-muted)">Tema aplikasi</p>
-                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice" aria-pressed="false">Terang <span aria-hidden="true">☀</span></button>
-                        <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="theme-choice" aria-pressed="false">Gelap <span aria-hidden="true">☾</span></button>
-                        <button type="button" data-theme-choice="system" onclick="setAppTheme('system')" class="theme-choice" aria-pressed="false">Sistem <span aria-hidden="true">◐</span></button>
+                        <p class="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wide" style="color:var(--color-text-muted)">{{ __('ui.app_theme') }}</p>
+                        <button type="button" data-theme-choice="light" onclick="setAppTheme('light')" class="theme-choice" aria-pressed="false">{{ __('ui.light') }} <span aria-hidden="true">☀</span></button>
+                        <button type="button" data-theme-choice="dark" onclick="setAppTheme('dark')" class="theme-choice" aria-pressed="false">{{ __('ui.dark') }} <span aria-hidden="true">☾</span></button>
+                        <button type="button" data-theme-choice="system" onclick="setAppTheme('system')" class="theme-choice" aria-pressed="false">{{ __('ui.system') }} <span aria-hidden="true">◐</span></button>
                     </div>
                 </div>
 
                 {{-- Profile + logout menu --}}
                 <div class="relative" id="profile-menu-wrap">
-                    <button type="button" onclick="toggleProfileMenu()" title="Profil dan sesi" aria-label="Profil dan sesi" aria-expanded="false" class="flex items-center gap-2 h-9 pl-1 pr-2 rounded-full border cursor-pointer hover:bg-accent-50/50" style="border-color:var(--color-border)">
+                    <button type="button" onclick="toggleProfileMenu()" title="{{ __('ui.copy_157') }}" aria-label="{{ __('ui.copy_157') }}" aria-expanded="false" class="flex items-center gap-2 h-9 pl-1 pr-2 rounded-full border cursor-pointer hover:bg-accent-50/50" style="border-color:var(--color-border)">
                         <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold text-white" style="background:var(--color-surface-brand)">{{ collect(explode(' ', trim($authUser->nama)))->filter()->take(2)->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))->implode('') }}</span>
                         <span class="hidden xl:block max-w-32 truncate text-[12px] font-semibold" style="color:var(--color-text-primary)">{{ $authUser->nama }}</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-text-muted)"><path d="m6 9 6 6 6-6"/></svg>
@@ -302,13 +302,13 @@
                     <div id="profile-menu" class="hidden absolute right-0 top-full mt-2 w-64 rounded-xl border shadow-lg z-50 overflow-hidden" style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
                         <div class="px-4 py-3 border-b" style="border-color:var(--color-border)">
                             <div class="text-[13px] font-semibold" style="color:var(--color-text-primary)">{{ $authUser->nama }}</div>
-                            <div class="mt-0.5 text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? 'Semua cabang' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</div>
+                            <div class="mt-0.5 text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? __('ui.all_branches_option') : ($authUser->cabang->nama_cabang ?? __('ui.active_branch')) }}</div>
                         </div>
-                        <button type="button" onclick="openProfileModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">Edit profil</button>
+                        <button type="button" onclick="openProfileModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">{{ __('ui.edit_profile') }}</button>
                         @if($authUser->isOwner())
-                            <a href="{{ route('akun.index') }}" class="block px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">Manajemen akun</a>
+                            <a href="{{ route('akun.index') }}" class="block px-4 py-2.5 text-[12px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">{{ __('ui.accounts') }}</a>
                         @endif
-                        <button type="button" onclick="openLogoutModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] font-semibold hover:bg-rose-50" style="color:var(--color-status-danger)">Keluar dari akun</button>
+                        <button type="button" onclick="openLogoutModal(); closeTopMenus()" class="w-full text-left px-4 py-2.5 text-[12px] font-semibold hover:bg-rose-50" style="color:var(--color-status-danger)">{{ __('ui.logout') }}</button>
                     </div>
                 </div>
 
@@ -321,27 +321,27 @@
                             onmouseover="this.style.background='var(--color-surface-brand-hover)'"
                             onmouseout="this.style.background='var(--color-surface-brand)'">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                        Baru
+                        {{ __('ui.copy_148') }}
                     </button>
                     <div id="new-menu"
                          class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 py-1.5 overflow-hidden"
                          style="background:var(--color-surface-base); border-color:var(--color-border-strong)">
                         <a href="{{ route('pesanan.create') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-brand)"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                            <span>Buat pesanan baru</span>
+                            <span>{{ __('ui.create_order') }}</span>
                         </a>
                         <a href="{{ route('customer.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
-                            <span>Tambah pelanggan</span>
+                            <span>{{ __('ui.add_customer') }}</span>
                         </a>
                         <a href="{{ route('pengadaan.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
-                            <span>PO pengadaan kaos</span>
+                            <span>{{ __('ui.procurement_order') }}</span>
                         </a>
                         <div class="my-1 border-t" style="border-color:var(--color-border)"></div>
                         <a href="{{ route('kalkulator.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-[13px] hover:bg-accent-50/60" style="color:var(--color-text-primary)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-secondary)"><path d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm2.498-2.25h.008v.008h-.008v-.008zM8.25 6h7.5v2.25h-7.5V6zM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.613 4.5 4.698V18a2.25 2.25 0 002.25 2.25h10.5A2.25 2.25 0 0019.5 18V4.698c0-1.085-.807-1.998-1.907-2.126A48.507 48.507 0 0012 2.25z"/></svg>
-                            <span>Kalkulator estimasi</span>
+                            <span>{{ __('ui.estimate_calculator') }}</span>
                         </a>
                     </div>
                 </div>
@@ -354,7 +354,7 @@
                 @if($errors->any())
                     <div class="mb-5 rounded-xl border px-4 py-3 text-[13px] animate-slide-up"
                          style="background:#fef2f2; border-color:#fecaca; color:#991b1b">
-                        <div class="font-semibold mb-1">Periksa kembali isian berikut</div>
+                        <div class="font-semibold mb-1">{{ __('ui.check_fields') }}</div>
                         <ul class="list-disc list-inside space-y-0.5 text-[12px]" style="color:#dc2626">
                             @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
                         </ul>
@@ -373,31 +373,31 @@
         <form action="{{ route('pesanan.index') }}" method="GET" class="flex items-center gap-3 px-4 h-12 border-b" style="border-color:var(--color-border)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-text-muted)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="cmd-input" name="q" type="text" autocomplete="off"
-                   placeholder="Cari nomor pesanan, nama pelanggan, atau lompat ke halaman..."
+                   placeholder="{{ __('ui.copy_158') }}"
                    class="flex-1 bg-transparent text-[14px] focus:outline-none"
                    style="color:var(--color-text-primary)">
             <button type="button" onclick="closeCommandPalette()" class="px-2 py-0.5 text-[11px] font-mono rounded border"
                     style="border-color:var(--color-border); color:var(--color-text-muted)">ESC</button>
         </form>
         <div class="max-h-80 overflow-y-auto p-2" id="cmd-list">
-            <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style="color:var(--color-text-muted)">Halaman</div>
+            <div class="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style="color:var(--color-text-muted)">{{ __('ui.page') }}</div>
             @php
                 $cmdPages = [
-                    ['label'=>'Ringkasan operasional', 'sub'=>'Halaman utama', 'url'=>route('dashboard')],
-                    ['label'=>'Data pesanan', 'sub'=>'Daftar & status pesanan', 'url'=>route('pesanan.index')],
-                    ['label'=>'Buat pesanan baru', 'sub'=>'Input order sablon', 'url'=>route('pesanan.create')],
-                    ['label'=>'Pelanggan', 'sub'=>'Data member & non-member', 'url'=>route('customer.index')],
-                    ['label'=>'Kalkulator harga', 'sub'=>'Hitung HPP & estimasi', 'url'=>route('kalkulator.index')],
-                    ['label'=>'Pengadaan kaos', 'sub'=>'PO kaos polos ke pemasok', 'url'=>route('pengadaan.index')],
-                    ['label'=>'Faktur & invoice', 'sub'=>'Tagihan & kirim PDF', 'url'=>route('invoice.index')],
-                    ['label'=>'SPK sablon (WOP)', 'sub'=>'Work order produksi', 'url'=>route('wop.index')],
-                    ['label'=>'Rekap keuangan', 'sub'=>'Laporan omzet & pengadaan', 'url'=>route('laporan.index')],
-                    ['label'=>'Profil & keamanan', 'sub'=>'Hubungkan login Google', 'url'=>route('profile.index')],
+                    ['label'=>__('ui.copy_122'), 'sub'=>__('ui.copy_123'), 'url'=>route('dashboard')],
+                    ['label'=>__('ui.copy_124'), 'sub'=>__('ui.copy_125'), 'url'=>route('pesanan.index')],
+                    ['label'=>__('ui.copy_126'), 'sub'=>__('ui.copy_127'), 'url'=>route('pesanan.create')],
+                    ['label'=>__('ui.copy_128'), 'sub'=>__('ui.copy_129'), 'url'=>route('customer.index')],
+                    ['label'=>__('ui.copy_130'), 'sub'=>__('ui.copy_131'), 'url'=>route('kalkulator.index')],
+                    ['label'=>__('ui.copy_132'), 'sub'=>__('ui.copy_133'), 'url'=>route('pengadaan.index')],
+                    ['label'=>__('ui.copy_134'), 'sub'=>__('ui.copy_135'), 'url'=>route('invoice.index')],
+                    ['label'=>__('ui.copy_136'), 'sub'=>__('ui.copy_137'), 'url'=>route('wop.index')],
+                    ['label'=>__('ui.copy_138'), 'sub'=>__('ui.copy_139'), 'url'=>route('laporan.index')],
+                    ['label'=>__('ui.copy_140'), 'sub'=>__('ui.copy_141'), 'url'=>route('profile.index')],
                 ];
                 if ($authUser->isOwner()) {
-                    $cmdPages[] = ['label'=>'Master komponen', 'sub'=>'Bahan, ukuran, sablon, potongan', 'url'=>route('master.index')];
-                    $cmdPages[] = ['label'=>'Cabang workshop', 'sub'=>'Kelola cabang', 'url'=>route('cabang.index')];
-                    $cmdPages[] = ['label'=>'Akun pengguna', 'sub'=>'Owner & admin cabang', 'url'=>route('akun.index')];
+                    $cmdPages[] = ['label'=>__('ui.copy_142'), 'sub'=>__('ui.copy_143'), 'url'=>route('master.index')];
+                    $cmdPages[] = ['label'=>__('ui.copy_144'), 'sub'=>__('ui.copy_145'), 'url'=>route('cabang.index')];
+                    $cmdPages[] = ['label'=>__('ui.copy_146'), 'sub'=>__('ui.copy_147'), 'url'=>route('akun.index')];
                 }
             @endphp
             @foreach($cmdPages as $cp)
@@ -418,20 +418,20 @@
 <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4" onclick="if(event.target===this) closeProfileModal()">
     <div class="w-full max-w-lg rounded-3xl p-6 shadow-2xl animate-slide-up" style="background:var(--color-surface-base); border:1px solid var(--color-border)">
         <div class="mb-5">
-            <h3 class="font-bold text-[16px]" style="color:var(--color-text-primary)">Edit profil</h3>
-            <p class="mt-1 text-[12px]" style="color:var(--color-text-muted)">Perbarui nama, username, dan email akun Anda.</p>
+            <h3 class="font-bold text-[16px]" style="color:var(--color-text-primary)">{{ __('ui.edit_profile') }}</h3>
+            <p class="mt-1 text-[12px]" style="color:var(--color-text-muted)">{{ __('ui.profile_description') }}</p>
         </div>
         <form action="{{ route('profile.update') }}" method="POST" class="space-y-4">
             @csrf
             @method('PATCH')
             <div>
-                <label for="profile-name" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">Nama lengkap</label>
+                <label for="profile-name" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">{{ __('ui.full_name') }}</label>
                 <input id="profile-name" name="nama" type="text" required maxlength="100" value="{{ old('nama', $authUser->nama) }}" class="profile-input">
                 @error('nama', 'profile')<p class="mt-1 text-[11px] text-rose-600">{{ $message }}</p>@enderror
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label for="profile-username" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">Username</label>
+                    <label for="profile-username" class="mb-1.5 block text-[12px] font-semibold" style="color:var(--color-text-secondary)">{{ __('ui.username') }}</label>
                     <input id="profile-username" name="username" type="text" required minlength="4" maxlength="30" pattern="[a-z0-9]+" value="{{ old('username', $authUser->username) }}" class="profile-input">
                     @error('username', 'profile')<p class="mt-1 text-[11px] text-rose-600">{{ $message }}</p>@enderror
                 </div>
@@ -442,10 +442,10 @@
                 </div>
             </div>
             <div class="flex items-center justify-between gap-3 border-t pt-4" style="border-color:var(--color-border)">
-                <span class="text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? 'Semua cabang' : ($authUser->cabang->nama_cabang ?? 'Cabang aktif') }}</span>
+                <span class="text-[11px]" style="color:var(--color-text-muted)">{{ $authUser->peran }} · {{ $authUser->isOwner() ? __('ui.all_branches_option') : ($authUser->cabang->nama_cabang ?? __('ui.active_branch')) }}</span>
                 <div class="flex justify-end gap-2">
-                    <button type="button" onclick="closeProfileModal()" class="h-9 px-4 rounded-full border text-[12px] font-semibold" style="border-color:var(--color-border-strong); color:var(--color-text-secondary)">Batal</button>
-                    <button type="submit" class="h-9 px-5 rounded-full text-white text-[12px] font-semibold" style="background:var(--color-surface-brand)">Simpan</button>
+                    <button type="button" onclick="closeProfileModal()" class="h-9 px-4 rounded-full border text-[12px] font-semibold" style="border-color:var(--color-border-strong); color:var(--color-text-secondary)">{{ __('ui.cancel') }}</button>
+                    <button type="submit" class="h-9 px-5 rounded-full text-white text-[12px] font-semibold" style="background:var(--color-surface-brand)">{{ __('ui.save') }}</button>
                 </div>
             </div>
         </form>
@@ -455,13 +455,13 @@
 {{-- Modal Logout --}}
 <div id="logout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
     <div class="w-full max-w-sm rounded-2xl p-6 shadow-xl animate-slide-up" style="background:var(--color-surface-base)">
-        <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">Keluar dari sesi?</h3>
-        <p class="mt-2 text-[13px]" style="color:var(--color-text-secondary)">Anda harus masuk kembali untuk mengakses data workshop.</p>
+        <h3 class="font-display font-bold text-base" style="color:var(--color-text-primary)">{{ __('ui.logout_confirm') }}</h3>
+        <p class="mt-2 text-[13px]" style="color:var(--color-text-secondary)">{{ __('ui.login_again') }}</p>
         <div class="mt-6 flex justify-end gap-2">
-            <button type="button" onclick="closeLogoutModal()" class="h-9 px-4 rounded-xl border text-[13px] font-medium cursor-pointer" style="border-color:var(--color-border); color:var(--color-text-primary)">Batal</button>
+            <button type="button" onclick="closeLogoutModal()" class="h-9 px-4 rounded-xl border text-[13px] font-medium cursor-pointer" style="border-color:var(--color-border); color:var(--color-text-primary)">{{ __('ui.cancel') }}</button>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="h-9 px-4 rounded-xl text-[13px] font-semibold text-white cursor-pointer" style="background:var(--color-status-danger)">Ya, keluar</button>
+                <button type="submit" class="h-9 px-4 rounded-xl text-[13px] font-semibold text-white cursor-pointer" style="background:var(--color-status-danger)">{{ __('ui.yes_logout') }}</button>
             </form>
         </div>
     </div>

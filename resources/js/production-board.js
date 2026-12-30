@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         if (busy) return;
         busy = true;
-        feedback.textContent = 'Memperbarui status…';
+        feedback.textContent = feedback.dataset.updating;
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
@@ -103,10 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: new FormData(form)
             });
             const data = await response.json();
-            if (!response.ok) throw new Error(data.message || 'Status gagal diperbarui.');
+            if (!response.ok) throw new Error(data.message || feedback.dataset.failed);
             window.location.reload();
         } catch (error) {
-            feedback.textContent = error.message || 'Gagal memperbarui status. Muat ulang halaman.';
+            feedback.textContent = error.message || feedback.dataset.failed;
             busy = false;
         }
     });

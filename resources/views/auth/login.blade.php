@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — PrintCraft</title>
+    <title>{{ __('ui.login_page_title') }}</title>
     @include('components.poppins-font')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('pc_theme_v2');
+            document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
+        } catch (_) { document.documentElement.dataset.theme = 'light'; }
+    </script>
 </head>
 <body class="min-h-screen font-sans antialiased flex items-center justify-center p-4 sm:p-8"
       style="background:var(--color-canvas); color:var(--color-text-primary)">
@@ -30,16 +36,19 @@
             <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             </div>
-            <div><div class="font-display text-xl font-bold">PrintCraft</div><div class="text-xs text-white/70">Duta Media Sablon &amp; Konveksi</div></div>
+            <div><div class="font-display text-xl font-bold">PrintCraft</div><div class="text-xs text-white/70">Duta Media · {{ __('ui.gallery_print_apparel') }}</div></div>
         </div>
         <div class="relative z-10 my-8 md:my-0">
             <p class="mb-3 text-sm font-semibold uppercase tracking-[.18em] text-violet-200">Duta Media Digital</p>
             <h2 class="font-display text-3xl font-bold leading-tight sm:text-4xl">{{ __('ui.welcome') }}</h2>
             <p class="mt-4 max-w-sm text-sm leading-6 text-white/75">{{ __('ui.brand_intro') }}</p>
         </div>
-        <div class="relative z-10 flex items-center justify-between gap-3 text-xs text-white/60">
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/75">
             <span>PrintCraft · Duta Media</span>
-            @include('components.language-picker', ['id' => 'login-locale-picker'])
+            <div class="login-preferences">
+                <button id="login-theme-toggle" type="button" onclick="cycleLoginTheme()" class="login-theme-toggle" aria-label="Ganti tema" title="Ganti tema"><span id="login-theme-icon" aria-hidden="true">◐</span><span id="login-theme-label">System</span></button>
+                @include('components.language-picker', ['id' => 'login-locale-picker'])
+            </div>
         </div>
       </section>
       <section class="p-6 sm:p-10 md:p-12">
@@ -82,9 +91,9 @@
                            required autocomplete="current-password"
                            class="w-full h-10 pl-3.5 pr-10 rounded-lg border text-[13px] focus:outline-none transition-colors"
                            style="background:var(--color-surface-subtle); border-color:{{ $errors->has('password') ? 'var(--color-status-danger)' : 'var(--color-border-strong)' }}; color:var(--color-text-primary)"
-                           placeholder="Minimal 8 karakter">
+                           placeholder="{{ __('ui.password_minimum') }}">
                     <button type="button" onclick="togglePasswordVisibility()"
-                            aria-label="Tampilkan atau sembunyikan kata sandi"
+                            aria-label="{{ __('ui.show_password') }}"
                             class="absolute inset-y-0 right-0 px-3 flex items-center justify-center cursor-pointer"
                             style="color:var(--color-text-muted)">
                         <svg id="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -147,6 +156,21 @@
     </div>
 
     <script>
+        function cycleLoginTheme() {
+            const themes = ['light', 'dark', 'system'];
+            const current = document.documentElement.dataset.theme || 'system';
+            const next = themes[(themes.indexOf(current) + 1) % themes.length];
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem('pc_theme_v2', next); } catch (_) {}
+            updateLoginThemeLabel();
+        }
+        function updateLoginThemeLabel() {
+            const theme = document.documentElement.dataset.theme || 'system';
+            const label = document.getElementById('login-theme-label');
+            const icon = document.getElementById('login-theme-icon');
+            if (label) label.textContent = theme === 'dark' ? 'Dark' : theme === 'light' ? 'Light' : 'System';
+            if (icon) icon.textContent = theme === 'dark' ? '☾' : theme === 'light' ? '☀' : '◐';
+        }
         function togglePasswordVisibility() {
             const input = document.getElementById('password');
             const openIcon = document.getElementById('eye-open');
@@ -156,6 +180,7 @@
             openIcon.classList.toggle('hidden', isHidden);
             closedIcon.classList.toggle('hidden', !isHidden);
         }
+        updateLoginThemeLabel();
     </script>
 </body>
 </html>

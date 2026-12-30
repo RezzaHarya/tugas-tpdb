@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './language-picker.css';
 
 @source '../../resources/views/landing.blade.php';
 @source '../../resources/views/member/*.blade.php';
@@ -9,34 +10,10 @@
     .navbar-actions > .language-picker { display: none; }
 }
 
-.language-picker {
-    position: relative;
-    display: inline-flex;
-    max-width: 100%;
-}
-
-.language-picker select {
-    max-width: 100%;
-    appearance: none;
-    padding-inline-end: 2.25rem !important;
-}
-
-.language-picker-chevron {
-    position: absolute;
-    inset-inline-end: 0.75rem;
-    top: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-ink-soft);
-    pointer-events: none;
-    transform: translateY(-50%);
-}
-
 @theme {
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-display: 'Barlow Condensed', 'DM Sans', ui-sans-serif, sans-serif;
-    --font-mono: 'DM Sans', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
     /* White paper + slate ink + violet accent (original palette) */
     --color-paper: #fbfaf7;
@@ -1933,6 +1910,11 @@ select.field-input {
 }
 
 /* ───────────── Member registration pages ───────────── */
+.member-page,
+.member-page :where(*) {
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif !important;
+}
+
 .member-page {
     display: flex;
     flex-direction: column;
@@ -1998,6 +1980,13 @@ select.field-input {
 .member-nav a:focus-visible {
     color: var(--color-ink);
     background: rgba(15, 23, 42, 0.045);
+}
+
+.member-header-actions > .language-picker select {
+    min-height: 42px;
+    max-width: 150px;
+    padding: 0.55rem 2rem 0.55rem 0.7rem !important;
+    font-size: 12px;
 }
 
 .member-header-actions {
@@ -2163,6 +2152,11 @@ select.field-input {
 @media (max-width: 480px) {
     .member-header-inner {
         gap: 0.5rem;
+    }
+
+    .member-header-actions > .language-picker select {
+        max-width: 112px;
+        font-size: 11px;
     }
 
     .member-back {

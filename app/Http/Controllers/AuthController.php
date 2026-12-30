@@ -26,9 +26,9 @@ class AuthController extends Controller
             'identity' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8'],
         ], [
-            'identity.required' => 'Username atau email wajib diisi.',
-            'password.required' => 'Kata sandi wajib diisi.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'identity.required' => __('ui.identity_required'),
+            'password.required' => __('ui.password_required'),
+            'password.min' => __('ui.password_min'),
         ]);
 
         $identity = strtolower(trim($request->input('identity')));
@@ -42,7 +42,7 @@ class AuthController extends Controller
             $minutes = (int) ceil($seconds / 60);
             return back()
                 ->withInput($request->only('identity'))
-                ->withErrors(['identity' => "Terlalu banyak percobaan login gagal. Akun dikunci sementara selama {$minutes} menit."]);
+                ->withErrors(['identity' => __('ui.login_locked', ['minutes' => $minutes])]);
         }
 
         $akun = Akun::where('username', $identity)
@@ -53,13 +53,13 @@ class AuthController extends Controller
             $limiter->hit($throttleKey, 900); // 15 menit = 900 detik
             return back()
                 ->withInput($request->only('identity'))
-                ->withErrors(['identity' => 'Username/email atau kata sandi salah.']);
+                ->withErrors(['identity' => __('ui.login_invalid')]);
         }
 
         if (!$akun->isAktif()) {
             return back()
                 ->withInput($request->only('identity'))
-                ->withErrors(['identity' => 'Akun Anda sedang dinonaktifkan oleh Owner.']);
+                ->withErrors(['identity' => __('ui.login_inactive')]);
         }
 
         $limiter->clear($throttleKey);
@@ -94,7 +94,7 @@ class AuthController extends Controller
         $request->validate([
             'username' => ['required', 'string'],
         ], [
-            'username.required' => 'Username atau email wajib diisi.',
+            'username.required' => __('ui.identity_required'),
         ]);
 
         $identity = strtolower(trim($request->input('username')));

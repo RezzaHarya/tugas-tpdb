@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fbfaf7">
-    <meta name="description" content="Duta Media Digital, pusat sablon kaos Jogja, konveksi, merchandise, dan percetakan. Katalog bahan kain & sablon, estimasi harga mandiri, dan pendaftaran member online">
-    <title>Duta Media Digital — Sablon Kaos Jogja, Konveksi &amp; Merchandise</title>
+    <meta name="description" content="{{ __('ui.copy_96') }}">
+    <title>Duta Media Digital — {{ __('ui.copy_95') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/landing.css'])
 </head>
 <body id="beranda" class="bg-white text-[var(--color-ink)]">
     @php
-        $waLink = 'https://wa.me/6283104278639?text=' . rawurlencode('Halo Duta Media Digital, saya ingin memesan.');
+        $waLink = 'https://wa.me/6283104278639?text=' . rawurlencode(__('ui.wa_order_message'));
         $cartIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
         $searchIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
     @endphp
@@ -22,12 +22,12 @@
     <header class="site-header" id="site-header">
         <div class="container-x">
             <div class="navbar">
-                <a href="#beranda" class="nav-brand" aria-label="Duta Media Digital, kembali ke beranda">
+                <a href="#beranda" class="nav-brand" aria-label="{{ __('ui.copy_97') }}">
                     <img class="nav-brand-logo" src="{{ asset('images/duta-media-logo.webp') }}" alt="" width="46" height="46" fetchpriority="high">
                     <span class="nav-brand-name">Duta Media Digital</span>
                 </a>
 
-                <nav class="navbar-nav" aria-label="Navigasi utama">
+                <nav class="navbar-nav" aria-label="{{ __('ui.copy_98') }}">
                     <a href="#tentang" class="nav-link">{{ __('ui.landing_about') }}</a>
                     <a href="#layanan" class="nav-link">{{ __('ui.landing_services') }}</a>
                     <a href="#karya" class="nav-link">{{ __('ui.landing_work') }}</a>
@@ -35,7 +35,7 @@
                     <a href="#estimasi" class="nav-link">{{ __('ui.landing_estimate') }}</a>
                 </nav>
 
-                <button type="button" id="open-search-btn" class="nav-search-btn" aria-label="Cari layanan, bahan, atau FAQ">
+                <button type="button" id="open-search-btn" class="nav-search-btn" aria-label="{{ __('ui.quick_search') }}">
                     {!! $searchIcon !!}
                 </button>
 
@@ -50,7 +50,7 @@
                         </a>
                     </span>
 
-                    <button id="mobile-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" class="menu-toggle">
+                    <button id="mobile-menu-toggle" type="button" aria-label="{{ __('ui.mobile_menu_open') }}" aria-expanded="false" aria-controls="mobile-menu" class="menu-toggle">
                         <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
                         <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
@@ -60,18 +60,18 @@
 
         <div id="mobile-menu" class="mobile-menu">
             <div class="px-4 pt-3">@include('components.language-picker', ['id' => 'landing-mobile-locale-picker'])</div>
-            <nav aria-label="Navigasi mobile">
-                <a href="#tentang" class="mobile-link">Tentang</a>
-                <a href="#layanan" class="mobile-link">Layanan</a>
-                <a href="#karya" class="mobile-link">Karya &amp; aktivitas</a>
-                <a href="#katalog" class="mobile-link">Katalog bahan &amp; sablon</a>
-                <a href="#estimasi" class="mobile-link">Estimasi harga</a>
-                <a href="{{ route('galeri.index') }}" class="mobile-link">Hasil produksi</a>
-                <a href="#alur" class="mobile-link">Alur pemesanan</a>
-                <a href="#member" class="mobile-link">Daftar member</a>
-                <a href="#faq" class="mobile-link">FAQ</a>
+            <nav aria-label="{{ __('ui.copy_99') }}">
+                <a href="#tentang" class="mobile-link">{{ __('ui.landing_about') }}</a>
+                <a href="#layanan" class="mobile-link">{{ __('ui.landing_services') }}</a>
+                <a href="#karya" class="mobile-link">{{ __('ui.landing_work') }}</a>
+                <a href="#katalog" class="mobile-link">{{ __('ui.catalog_title') }}</a>
+                <a href="#estimasi" class="mobile-link">{{ __('ui.landing_estimate') }}</a>
+                <a href="{{ route('galeri.index') }}" class="mobile-link">{{ __('ui.gallery_title') }}</a>
+                <a href="#alur" class="mobile-link">{{ __('ui.order_steps_title') }}</a>
+                <a href="#member" class="mobile-link">{{ __('ui.member_register') }}</a>
+                <a href="#faq" class="mobile-link">{{ __('ui.faq_title') }}</a>
                 <a href="{{ route('member.create') }}" class="btn btn-secondary mt-2 w-full">
-                    Daftar member online
+                    {{ __('ui.member_register') }}
                 </a>
                 <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary mt-1.5 w-full">
                     {{ __('ui.hero_order') }}
@@ -81,22 +81,22 @@
     </header>
 
     {{-- ─── QUICK SEARCH OVERLAY (Ctrl+K / Klik Cari) ─── --}}
-    <div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ __('ui.copy_100') }}">
         <div class="search-modal">
             <div class="search-modal-head">
                 {!! $searchIcon !!}
-                <input id="global-search-input" type="search" class="search-modal-input" placeholder="Cari layanan, bahan (Combed 30s), sablon, atau FAQ..." autocomplete="off">
-                <button type="button" id="close-search-btn" class="text-[12px] font-medium text-[var(--color-ink-muted)] px-2 py-1 rounded-md hover:bg-slate-100 cursor-pointer" aria-label="Tutup pencarian">
+                <input id="global-search-input" type="search" class="search-modal-input" placeholder="{{ __('ui.quick_search_placeholder') }}" autocomplete="off">
+                <button type="button" id="close-search-btn" class="text-[12px] font-medium text-[var(--color-ink-muted)] px-2 py-1 rounded-md hover:bg-slate-100 cursor-pointer" aria-label="{{ __('ui.copy_101') }}">
                     Esc
                 </button>
             </div>
-            <div id="search-results" class="search-modal-body" aria-live="polite"></div>
+            <div id="search-results" class="search-modal-body" aria-live="polite" data-empty-message="{{ __('ui.no_search_results') }}"></div>
         </div>
     </div>
 
     <main>
         {{-- ─── 1. HERO ─── --}}
-        <section class="hero" aria-label="Produk Duta Media">
+        <section class="hero" aria-label="{{ __('ui.copy_102') }}">
 
             <div class="container-x">
                 <div class="hero-stage reveal reveal-delay-2">
@@ -104,7 +104,7 @@
                     <figure class="hero-figure">
                         <img class="hero-person hero-product"
                              src="{{ asset('images/hero-kaos-glass.svg') }}"
-                             alt="Kaos putih dengan desain grafis glass dan blur khas Duta Media"
+                             alt="{{ __('ui.copy_103') }}"
                              width="1000" height="1200" fetchpriority="high" decoding="async">
                     </figure>
 
@@ -152,14 +152,14 @@
         </section>
 
         {{-- ─── TRUST STRIP ─── --}}
-        <section class="trust-strip" aria-label="Sektor yang dilayani Duta Media Digital">
+        <section class="trust-strip" aria-label="{{ __('ui.copy_104') }}">
             <div class="container-x">
                 <div class="trust-heading reveal">
                     <span class="trust-eyebrow">Duta Media Digital</span>
-                    <p class="trust-label">Dipercaya untuk kebutuhan pakaian dan cetak di Yogyakarta</p>
+                    <p class="trust-label">{{ __('ui.trust_title') }}</p>
                 </div>
                 <ul class="trust-list reveal">
-                    @foreach (['Komunitas & Angkatan', 'Sekolah & Kampus', 'UMKM & Brand Lokal', 'Instansi & Organisasi', 'Event & Kepanitiaan', 'Wisuda & Souvenir', 'Club Olahraga', 'Toko & Reseller'] as $item)
+                    @foreach ([__('ui.copy_84'), __('ui.copy_85'), __('ui.copy_86'), __('ui.copy_87'), __('ui.copy_88'), __('ui.copy_89'), __('ui.copy_90'), __('ui.copy_91')] as $item)
                         <li>{{ $item }}</li>
                     @endforeach
                 </ul>
@@ -170,19 +170,19 @@
         <section id="karya" class="section promo-section" aria-labelledby="promo-title">
             <div class="container-x">
                 <div class="promo-heading reveal">
-                    <span class="trust-eyebrow">Karya &amp; aktivitas</span>
-                    <h2 id="promo-title" class="section-title">Lihat yang sedang kami kerjakan</h2>
-                    <p class="section-subtitle mt-4">Dari sablon kaos dan merchandise sampai desain kreatif untuk kebutuhanmu.</p>
+                    <span class="trust-eyebrow">{{ __('ui.landing_work') }}</span>
+                    <h2 id="promo-title" class="section-title">{{ __('ui.promo_title') }}</h2>
+                    <p class="section-subtitle mt-4">{{ __('ui.promo_subtitle') }}</p>
                 </div>
 
                 <div class="promo-grid">
                     @php
                         $promos = [
-                            ['image' => 'landing-promo-1.webp', 'width' => 668, 'height' => 846, 'alt' => 'Poster layanan sablon kaos custom dengan contoh kaos hitam', 'title' => 'Sablon kaos custom'],
-                            ['image' => 'landing-promo-2.webp', 'width' => 668, 'height' => 674, 'alt' => 'Poster layanan cetak custom mug dan souvenir', 'title' => 'Mug custom'],
-                            ['image' => 'landing-promo-3.webp', 'width' => 666, 'height' => 672, 'alt' => 'Poster layanan desain banner, logo, kartu nama, brosur, dan merchandise', 'title' => 'Jasa desain'],
-                            ['image' => 'landing-promo-4.webp', 'width' => 664, 'height' => 664, 'alt' => 'Poster open order kaos PSIM Jogja', 'title' => 'Kaos komunitas'],
-                            ['image' => 'landing-promo-5.webp', 'width' => 672, 'height' => 834, 'alt' => 'Poster open recruitment Duta Media Magang 2027', 'title' => 'Duta Media Magang 2027'],
+                            ['image' => 'landing-promo-1.webp', 'width' => 668, 'height' => 846, 'alt' => __('ui.copy_46'), 'title' => __('ui.copy_47')],
+                            ['image' => 'landing-promo-2.webp', 'width' => 668, 'height' => 674, 'alt' => __('ui.copy_48'), 'title' => __('ui.copy_49')],
+                            ['image' => 'landing-promo-3.webp', 'width' => 666, 'height' => 672, 'alt' => __('ui.copy_50'), 'title' => __('ui.copy_51')],
+                            ['image' => 'landing-promo-4.webp', 'width' => 664, 'height' => 664, 'alt' => __('ui.copy_52'), 'title' => __('ui.copy_53')],
+                            ['image' => 'landing-promo-5.webp', 'width' => 672, 'height' => 834, 'alt' => __('ui.copy_54'), 'title' => __('ui.copy_55')],
                         ];
                     @endphp
                     @foreach ($promos as $promo)
@@ -201,42 +201,42 @@
             <div class="container-x">
                 <div class="reveal">
                     <h2 class="section-title">
-                        Layanan sablon &amp; produksi
+                        {{ __('ui.services_title') }}
                     </h2>
                     <p class="section-subtitle mt-4 max-w-xl">
-                        Pilih layanan yang dibutuhkan, lalu tombol pesan mengisi detail formulir pemesanan
+                        {{ __('ui.services_intro') }}
                     </p>
                 </div>
 
                 @php
                     $serviceCards = [
                         [
-                            'title' => 'Sablon',
-                            'desc' => 'Satuan sampai partai dengan plastisol doff, DTF premium, hingga discharge waterbased',
+                            'title' => __('ui.service_screen'),
+                            'desc' => __('ui.service_screen_desc'),
                             'img' => asset('images/portfolio-sablon.webp'),
-                            'alt' => 'Layanan sablon kaos manual dan DTF di Duta Media Digital',
-                            'prefill' => 'Sablon kaos, mohon info estimasi untuk desain dan jumlah berikut: ',
+                            'alt' => __('ui.copy_56'),
+                            'prefill' => __('ui.copy_57'),
                         ],
                         [
-                            'title' => 'Percetakan',
-                            'desc' => 'Digital printing untuk promosi, banner, atribut event, kado wisuda, dan souvenir',
+                            'title' => __('ui.service_print'),
+                            'desc' => __('ui.service_print_desc'),
                             'img' => asset('images/about-workshop.webp'),
-                            'alt' => 'Layanan percetakan dan digital printing Duta Media Digital',
-                            'prefill' => 'Percetakan dan digital printing, saya ingin memesan: ',
+                            'alt' => __('ui.copy_58'),
+                            'prefill' => __('ui.copy_59'),
                         ],
                         [
-                            'title' => 'Merchandise',
-                            'desc' => 'Totebag, topi, tumbler, mug, gantungan kunci, ID card, dan aneka souvenir custom',
+                            'title' => __('ui.service_merch'),
+                            'desc' => __('ui.service_merch_desc'),
                             'img' => asset('images/portfolio-merch.webp'),
-                            'alt' => 'Produk merchandise totebag dan label pakaian custom',
-                            'prefill' => 'Merchandise custom, jenis produk dan jumlah: ',
+                            'alt' => __('ui.copy_60'),
+                            'prefill' => __('ui.copy_61'),
                         ],
                         [
-                            'title' => 'Konveksi',
-                            'desc' => 'Kaos polos, polo shirt, hoodie, kemeja, jaket, dan seragam komunitas atau perusahaan',
+                            'title' => __('ui.service_apparel'),
+                            'desc' => __('ui.service_apparel_desc'),
                             'img' => asset('images/portfolio-apparel.webp'),
-                            'alt' => 'Produksi konveksi kaos custom dan seragam',
-                            'prefill' => 'Konveksi (kaos, polo, hoodie, seragam), detail pesanan: ',
+                            'alt' => __('ui.copy_62'),
+                            'prefill' => __('ui.copy_63'),
                         ],
                     ];
                 @endphp
@@ -253,7 +253,7 @@
                             </div>
                             <button type="button" class="service-card-btn" data-order-prefill="{{ $card['prefill'] }}">
                                 {!! $cartIcon !!}
-                                <span>Pesan sekarang</span>
+                                <span>{{ __('ui.order_now') }}</span>
                             </button>
                         </article>
                     @endforeach
@@ -261,19 +261,19 @@
 
                 @php
                     $categories = [
-                        ['Kaos', 'Sablon plastisol, DTF, discharge, bordir', 'Kaos custom, mohon info estimasi untuk desain dan jumlah berikut: '],
-                        ['Polo Shirt', 'Lacoste CVC, kerah rajut, bordir dada', 'Polo shirt custom, detail pesanan: '],
-                        ['Kemeja & Seragam', 'Seragam komunitas, instansi, dan sekolah', 'Kemeja atau seragam custom, detail pesanan: '],
-                        ['Jaket & Hoodie', 'Bomber, hoodie, varsity, bordir komputer', 'Jaket atau hoodie custom, detail pesanan: '],
-                        ['Jas & Almamater', 'Almamater kampus, jas formal, rompi', 'Jas atau almamater custom, detail pesanan: '],
-                        ['Topi & Merchandise', 'Topi bordir, totebag, tumbler, mug, ID card', 'Topi atau merchandise custom, detail pesanan: '],
-                        ['Percetakan', 'Banner, atribut event, kado wisuda, souvenir', 'Percetakan atau digital printing, saya ingin memesan: '],
-                        ['Partai Besar', 'Satuan sampai partai, pembayaran DP atau lunas', 'Konveksi partai besar, detail pesanan: '],
+                        [__('ui.category_shirt'), __('ui.copy_68'), __('ui.copy_69')],
+                        [__('ui.category_polo'), __('ui.copy_70'), __('ui.copy_71')],
+                        [__('ui.category_uniform'), __('ui.copy_72'), __('ui.copy_73')],
+                        [__('ui.category_outerwear'), __('ui.copy_74'), __('ui.copy_75')],
+                        [__('ui.category_formal'), __('ui.copy_76'), __('ui.copy_77')],
+                        [__('ui.category_merch'), __('ui.copy_78'), __('ui.copy_79')],
+                        [__('ui.category_print'), __('ui.copy_80'), __('ui.copy_81')],
+                        [__('ui.category_bulk'), __('ui.copy_82'), __('ui.copy_83')],
                     ];
                 @endphp
 
                 <div class="category-strip reveal mt-10">
-                    <span class="category-strip-label">Konsultasi cepat:</span>
+                    <span class="category-strip-label">{{ __('ui.quick_consult') }}</span>
                     <div class="category-chips">
                         @foreach ($categories as [$catTitle, $catDesc, $catPrefill])
                             <button type="button"
@@ -295,24 +295,24 @@
                     <figure class="video-card m-0">
                         <div class="video-cover" data-yt-embed="2b7oJdz4N2E">
                             <img src="https://i.ytimg.com/vi/2b7oJdz4N2E/hqdefault.jpg"
-                                 alt="Sampul video perbandingan sablon plastisol dan sablon DTF"
+                                 alt="{{ __('ui.copy_105') }}"
                                  width="480" height="360" loading="lazy" decoding="async">
-                            <button type="button" class="video-play-btn" aria-label="Putar video perbandingan sablon plastisol dan DTF">
+                            <button type="button" class="video-play-btn" aria-label="{{ __('ui.copy_106') }}">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                             </button>
                         </div>
                         <figcaption class="video-meta mt-4">
                             <div class="video-meta-head">
-                                <p class="video-meta-title">Sablon Plastisol vs DTF: mana yang lebih awet?</p>
+                                <p class="video-meta-title">{{ __('ui.video_title') }}</p>
                                 <a href="https://youtube.com/@gayatexkonveksijogja?si=mNqDYIRFEXXOwjwW"
                                    target="_blank"
                                    rel="noopener"
                                    class="video-meta-link">
-                                    Kanal YouTube
+                                    {{ __('ui.youtube_channel') }}
                                 </a>
                             </div>
                             <p class="video-meta-desc">
-                                Penjelasan perbedaan tekstur, daya tahan cuci, dan hasil cetak antara sablon plastisol dan DTF untuk membantu Anda memilih teknik yang tepat.
+                                {{ __('ui.video_caption') }}
                             </p>
                         </figcaption>
                     </figure>
@@ -320,24 +320,24 @@
 
                 <div class="reveal-right lg:col-span-7">
                     <h2 class="section-title">
-                        Pusat sablon kaos, konveksi &amp; merchandise di Jogja
+                        {{ __('ui.about_title') }}
                     </h2>
                     <p class="section-subtitle mt-4 max-w-[38rem]">
-                        Duta Media Digital bergerak di bidang konveksi, digital printing, dan merchandise di Jogja, dengan layanan utama sablon kaos untuk pesanan satuan maupun jumlah besar dan harga terjangkau
+                        {{ __('ui.about_description') }}
                     </p>
 
                     <ul class="fact-list mt-8">
                         <li class="fact-row reveal reveal-delay-1">
-                            Sablon satuan maupun partai untuk komunitas, club, dan organisasi
+                            {{ __('ui.about_item_1') }}
                         </li>
                         <li class="fact-row reveal reveal-delay-2">
-                            9 cabang store tersebar di Yogyakarta, Sleman, dan Bantul
+                            {{ __('ui.about_item_2') }}
                         </li>
                         <li class="fact-row reveal reveal-delay-3">
-                            Melayani pemesanan online ke seluruh Indonesia
+                            {{ __('ui.about_item_3') }}
                         </li>
                         <li class="fact-row reveal reveal-delay-4">
-                            Pendaftaran member online tanpa membuat akun, potongan dihitung dari nilai pesanan
+                            {{ __('ui.about_item_4') }}
                         </li>
                     </ul>
                 </div>
@@ -349,13 +349,13 @@
             <div class="container-x grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
                 <div class="reveal lg:col-span-5">
                     <h2 class="section-title max-w-md">
-                        Pertanyaan yang sering muncul
+                        {{ __('ui.faq_title') }}
                     </h2>
                     <p class="section-subtitle mt-4 max-w-sm">
-                        Belum menemukan jawabannya? Chat admin langsung via WhatsApp
+                        {{ __('ui.faq_subtitle') }}
                     </p>
                     <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-outline mt-6">
-                        Tanya admin
+                        {{ __('ui.ask_admin') }}
                     </a>
                 </div>
 
@@ -363,68 +363,68 @@
                     <div class="faq-list">
                         <details class="faq-item" open>
                             <summary>
-                                Bahan kaos apa yang digunakan?
+                                {{ __('ui.faq_fabric_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Tersedia Cotton Combed 30s (140–150 gsm), Cotton Combed 24s (180–190 gsm), Cotton Bamboo 30s (150–160 gsm), dan Lacoste CVC (Polo) 210–220 gsm
+                                {{ __('ui.faq_fabric_a') }}
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary>
-                                Jenis sablon apa yang tersedia?
+                                {{ __('ui.faq_print_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Sablon Plastisol, Sablon DTF (Transfer Film), Sablon Cabut Warna, dan Bordir Komputer
+                                {{ __('ui.faq_print_a') }}
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary>
-                                Apakah menerima pesanan satuan?
+                                {{ __('ui.faq_single_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Ya, kami melayani sablon kaos satuan maupun partai untuk komunitas, club, organisasi, dan perusahaan
+                                {{ __('ui.faq_single_a') }}
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary>
-                                Bagaimana cara daftar member dan berapa potongannya?
+                                {{ __('ui.faq_member_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Klik Daftar member lalu isi data singkat tanpa membuat akun, potongan aktif 5% mulai Rp 1.000.000 dan 8% mulai Rp 5.000.000
+                                {{ __('ui.faq_member_a') }}
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary>
-                                Apakah estimasi di website sudah harga final?
+                                {{ __('ui.faq_estimate_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Belum, kalkulator estimasi hanya simulasi awal dan harga final dihitung admin berdasarkan spesifikasi lengkap lalu dikonfirmasi via WhatsApp
+                                {{ __('ui.faq_estimate_a') }}
                             </p>
                         </details>
                         <details class="faq-item">
                             <summary>
-                                Bagaimana pembayaran dan invoice?
+                                {{ __('ui.faq_payment_q') }}
                                 <span class="faq-icon" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                                 </span>
                             </summary>
                             <p class="faq-answer">
-                                Pembayaran bisa DP atau lunas, pesanan diproduksi berdasarkan WOP, lalu invoice PDF dikirim melalui WhatsApp atau email
+                                {{ __('ui.faq_payment_a') }}
                             </p>
                         </details>
                     </div>
@@ -438,15 +438,15 @@
                 <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between reveal">
                     <div>
                         <h2 class="section-title max-w-xl">
-                            Pilih bahan kain &amp; jenis sablon
+                            {{ __('ui.catalog_title') }}
                         </h2>
                         <p class="section-subtitle mt-4 max-w-xl">
-                            Geser ke kanan untuk ganti bahan, klik bahannya untuk langsung masuk ke kalkulator harga
+                            {{ __('ui.catalog_intro') }}
                         </p>
                     </div>
                     <div class="inline-search">
                         {!! $searchIcon !!}
-                        <input id="catalog-filter-input" type="search" placeholder="Filter bahan atau sablon" aria-label="Filter bahan kain atau jenis sablon">
+                        <input id="catalog-filter-input" type="search" placeholder="{{ __('ui.copy_107') }}" aria-label="{{ __('ui.copy_108') }}">
                     </div>
                 </div>
 
@@ -456,8 +456,8 @@
                             'name' => 'Cotton Combed 30s',
                             'gsm' => '140–150 gsm',
                             'image' => 'images/fabric-combed-30s.svg',
-                            'alt' => 'Kaos crewneck putih bahan Cotton Combed 30s yang ringan dan adem',
-                            'detail' => 'Ringan, adem, dan jatuh rapi di badan untuk kaos komunitas harian maupun event',
+                            'alt' => __('ui.copy_64'),
+                            'detail' => __('ui.fabric_30_desc'),
                             'estimator' => 'Cotton Combed 30s',
                             'filter' => 'cotton combed 30s 140 150 gsm ringan adem kaos',
                         ],
@@ -465,8 +465,8 @@
                             'name' => 'Cotton Combed 24s',
                             'gsm' => '180–190 gsm',
                             'image' => 'images/fabric-combed-24s.svg',
-                            'alt' => 'Kaos crewneck bahan Cotton Combed 24s yang lebih tebal dan kokoh',
-                            'detail' => 'Lebih tebal dan kokoh, pas untuk kaos partai, seragam angkatan, dan kaos oblong',
+                            'alt' => __('ui.copy_65'),
+                            'detail' => __('ui.fabric_24_desc'),
                             'estimator' => 'Cotton Combed 24s',
                             'filter' => 'cotton combed 24s 180 190 gsm tebal kaos partai seragam',
                         ],
@@ -474,8 +474,8 @@
                             'name' => 'Cotton Bamboo 30s',
                             'gsm' => '150–160 gsm',
                             'image' => 'images/fabric-bamboo-30s.svg',
-                            'alt' => 'Kaos crewneck bahan Cotton Bamboo 30s yang lembut dan jatuh halus',
-                            'detail' => 'Serat bambu yang lembut dan antibakteri, nyaman dipakai lama untuk souvenir premium',
+                            'alt' => __('ui.copy_66'),
+                            'detail' => __('ui.fabric_bamboo_desc'),
                             'estimator' => 'Cotton Bamboo 30s',
                             'filter' => 'cotton bamboo 30s 150 160 gsm lembut antibakteri souvenir',
                         ],
@@ -483,8 +483,8 @@
                             'name' => 'Lacoste CVC (Polo)',
                             'gsm' => '210–220 gsm',
                             'image' => 'images/fabric-lacoste-cvc.svg',
-                            'alt' => 'Kaos polo berkerah bahan Lacoste CVC dengan tekstur piquÃ©',
-                            'detail' => 'Permukaan berpori khas polo shirt dengan kerah tegas untuk seragam kantor dan komunitas',
+                            'alt' => __('ui.copy_67'),
+                            'detail' => __('ui.fabric_polo_desc'),
                             'estimator' => 'Lacoste CVC (Polo)',
                             'filter' => 'lacoste cvc polo 210 220 gsm berpori kerah seragam',
                         ],
@@ -493,10 +493,10 @@
 
                 <div class="lookbook reveal reveal-delay-1">
                     <div class="lookbook-stage">
-                        <div class="lookbook-rail" id="lookbook-rail" role="group" aria-label="Pilihan bahan kain, geser ke kanan untuk melihat bahan lain">
+                        <div class="lookbook-rail" id="lookbook-rail" role="group" aria-label="{{ __('ui.copy_109') }}">
                             @foreach ($fabrics as $i => $fabric)
                                 <article class="fabric-look fabric-look--tone-{{ $i + 1 }} {{ $i === 0 ? 'is-active' : '' }}"
-                                         data-catalog-item="{{ $fabric['filter'] }}"
+                                         data-catalog-item="{{ $fabric['filter'].' '.$fabric['detail'] }}"
                                          data-fabric-look="{{ $i }}"
                                          data-name="{{ $fabric['name'] }}"
                                          data-detail="{{ $fabric['detail'] }}"
@@ -504,7 +504,7 @@
                                          role="button"
                                          tabindex="0"
                                          aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"
-                                         aria-label="Pakai bahan {{ $fabric['name'] }}, {{ $fabric['gsm'] }}, langsung ke kalkulator harga">
+                                         aria-label="{{ __('ui.copy_112') }} {{ $fabric['name'] }}, {{ $fabric['gsm'] }}, {{ __('ui.calculator') }}">
                                     <img class="fabric-photo"
                                          src="{{ asset($fabric['image']) }}"
                                          alt="{{ $fabric['alt'] }}"
@@ -513,7 +513,7 @@
                                         <span class="fabric-index">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                         <span class="fabric-name">{{ $fabric['name'] }}</span>
                                         <span class="fabric-gsm">{{ $fabric['gsm'] }}</span>
-                                        <span class="fabric-cta">Klik untuk hitung harga
+                                        <span class="fabric-cta">{{ __('ui.copy_94') }}
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                                         </span>
                                     </span>
@@ -521,23 +521,23 @@
                             @endforeach
                         </div>
 
-                        <button type="button" id="fabric-prev" class="lookbook-arrow lookbook-arrow--prev" aria-label="Bahan sebelumnya">
+                        <button type="button" id="fabric-prev" class="lookbook-arrow lookbook-arrow--prev" aria-label="{{ __('ui.copy_110') }}">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
                         </button>
-                        <button type="button" id="fabric-next" class="lookbook-arrow lookbook-arrow--next" aria-label="Bahan berikutnya">
+                        <button type="button" id="fabric-next" class="lookbook-arrow lookbook-arrow--next" aria-label="{{ __('ui.copy_111') }}">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                         </button>
                     </div>
                     <div class="lookbook-floor" aria-hidden="true"></div>
 
                     <div class="lookbook-controls">
-                        <div class="fabric-dots" id="fabric-dots" role="group" aria-label="Pilih bahan kain">
+                        <div class="fabric-dots" id="fabric-dots" role="group" aria-label="{{ __('ui.copy_112') }}">
                             @foreach ($fabrics as $i => $fabric)
                                 <button type="button"
                                         class="fabric-dot fabric-dot--tone-{{ $i + 1 }} {{ $i === 0 ? 'is-active' : '' }}"
                                         data-fabric-dot="{{ $i }}"
                                         aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"
-                                        aria-label="Pilih {{ $fabric['name'] }}"></button>
+                                        aria-label="{{ __('ui.copy_112') }} {{ $fabric['name'] }}"></button>
                             @endforeach
                         </div>
 
@@ -547,22 +547,22 @@
                         </div>
 
                         <button type="button" id="fabric-use-btn" class="btn btn-secondary fabric-use-btn" data-estimator-label="{{ $fabrics[0]['estimator'] }}">
-                            Pakai di estimasi
+                            {{ __('ui.use_in_estimate') }}
                         </button>
                     </div>
                 </div>
 
                 <div class="print-block reveal">
                     <div class="print-head">
-                        <h3 class="catalog-heading">Pilihan sablon &amp; bordir</h3>
-                        <span class="caption">Teknik cetak dan jahit yang tersedia</span>
+                        <h3 class="catalog-heading">{{ __('ui.print_choices') }}</h3>
+                        <span class="caption">{{ __('ui.print_caption') }}</span>
                     </div>
                     <dl class="print-list">
                         @foreach ([
-                            ['Sablon Plastisol', 'Tebal, tahan lama, hasil tidak mengilap Â· Area hingga A3 (30Ã—42 cm)'],
-                            ['Sablon DTF (Transfer Film)', 'Warna penuh untuk gambar detail atau foto Â· Area hingga A3'],
-                            ['Sablon Cabut Warna', 'Tinta meresap ke serat kain, terasa ringan Â· Area hingga A3'],
-                            ['Bordir Komputer', 'Jahitan benang rapat dan rapi Â· Posisi dada kiri atau punggung'],
+                            [__('ui.copy_42'), __('ui.print_plastisol_desc')],
+                            [__('ui.copy_43'), __('ui.print_dtf_desc')],
+                            [__('ui.copy_44'), __('ui.print_discharge_desc')],
+                            [__('ui.copy_45'), __('ui.print_embroidery_desc')],
                         ] as [$nama, $detail])
                             <div class="print-item" data-catalog-item="{{ strtolower($nama . ' ' . $detail) }}">
                                 <dt class="catalog-name">{{ $nama }}</dt>
@@ -573,7 +573,7 @@
                 </div>
 
                 <p id="catalog-empty" class="hidden mt-4 text-[13.5px] text-[var(--color-ink-muted)]">
-                    Tidak ada bahan atau sablon yang cocok dengan pencarian
+                    {{ __('ui.catalog_empty') }}
                 </p>
             </div>
         </section>
@@ -584,11 +584,11 @@
                 <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between reveal">
                     <div>
                         <h2 class="section-title max-w-xl">
-                            Cek perkiraan harga sebelum order
+                            {{ __('ui.estimate_title') }}
                         </h2>
                     </div>
                     <p class="section-subtitle max-w-sm">
-                        Hitung perkiraan sebelum admin konfirmasi
+                        {{ __('ui.estimate_intro') }}
                     </p>
                 </div>
 
@@ -596,8 +596,8 @@
                     <div class="estimator-grid">
                         <div class="estimator-controls">
                             <div>
-                                <div class="field-label"><span>Bahan kaos</span></div>
-                                <div class="option-group" role="group" aria-label="Pilihan bahan kaos">
+                                <div class="field-label"><span>{{ __('ui.fabric') }}</span></div>
+                                <div class="option-group" role="group" aria-label="{{ __('ui.copy_113') }}">
                                     <button type="button" class="option-btn" data-fabric="48000" data-label="Cotton Combed 30s" aria-pressed="true">Combed 30s</button>
                                     <button type="button" class="option-btn" data-fabric="54000" data-label="Cotton Combed 24s" aria-pressed="false">Combed 24s</button>
                                     <button type="button" class="option-btn" data-fabric="62000" data-label="Cotton Bamboo 30s" aria-pressed="false">Bamboo 30s</button>
@@ -606,26 +606,26 @@
                             </div>
 
                             <div>
-                                <div class="field-label"><span>Jenis sablon</span></div>
-                                <div class="option-group" role="group" aria-label="Pilihan jenis sablon">
-                                    <button type="button" class="option-btn" data-print="12000" data-print-label="Sablon Plastisol Doff" aria-pressed="true">Plastisol Doff</button>
-                                    <button type="button" class="option-btn" data-print="15000" data-print-label="Sablon DTF Premium" aria-pressed="false">DTF Premium</button>
+                                <div class="field-label"><span>{{ __('ui.print_type') }}</span></div>
+                                <div class="option-group" role="group" aria-label="{{ __('ui.copy_114') }}">
+                                    <button type="button" class="option-btn" data-print="12000" data-print-label="{{ __('ui.copy_18') }}" aria-pressed="true">{{ __('ui.copy_92') }}</button>
+                                    <button type="button" class="option-btn" data-print="15000" data-print-label="{{ __('ui.copy_21') }}" aria-pressed="false">DTF Premium</button>
                                     <button type="button" class="option-btn" data-print="14000" data-print-label="Discharge Waterbased" aria-pressed="false">Discharge</button>
-                                    <button type="button" class="option-btn" data-print="16000" data-print-label="Bordir Komputer Presisi" aria-pressed="false">Bordir</button>
+                                    <button type="button" class="option-btn" data-print="16000" data-print-label="{{ __('ui.copy_25') }}" aria-pressed="false">{{ __('ui.copy_93') }}</button>
                                 </div>
                             </div>
 
                             <div>
-                                <div class="field-label"><span>Status pelanggan</span></div>
-                                <div class="option-group" role="group" aria-label="Pilihan status pelanggan">
-                                    <button type="button" class="option-btn" data-member="false" aria-pressed="true">Non-member</button>
-                                    <button type="button" class="option-btn" data-member="true" aria-pressed="false">Member</button>
+                                <div class="field-label"><span>{{ __('ui.customer_status') }}</span></div>
+                                <div class="option-group" role="group" aria-label="{{ __('ui.copy_115') }}">
+                                    <button type="button" class="option-btn" data-member="false" aria-pressed="true">{{ __('ui.non_member') }}</button>
+                                    <button type="button" class="option-btn" data-member="true" aria-pressed="false">{{ __('ui.member') }}</button>
                                 </div>
                             </div>
 
                             <div>
                                 <div class="field-label">
-                                    <label for="est-qty">Jumlah pesanan</label>
+                                    <label for="est-qty">{{ __('ui.order_quantity') }}</label>
                                     <span id="est-qty-label" class="qty-value">24 pcs</span>
                                 </div>
                                 <input id="est-qty" type="range" min="12" max="200" step="4" value="24" class="range">
@@ -637,40 +637,40 @@
                             </div>
                         </div>
 
-                        <aside class="estimator-summary" aria-label="Ringkasan estimasi harga">
+                        <aside class="estimator-summary" aria-label="{{ __('ui.copy_116') }}">
                             <p class="summary-label">
-                                Perkiraan total (simulasi)
+                                {{ __('ui.estimated_total') }}
                             </p>
                             <div id="est-total" class="summary-total">Rp 1.440.000</div>
 
                             <dl class="summary-list">
                                 <div class="summary-row">
-                                    <dt>Bahan</dt>
+                                    <dt>{{ __('ui.fabric_label') }}</dt>
                                     <dd id="est-summary-fabric">Cotton Combed 30s</dd>
                                 </div>
                                 <div class="summary-row">
-                                    <dt>Sablon</dt>
-                                    <dd id="est-summary-print">Sablon Plastisol Doff</dd>
+                                    <dt>{{ __('ui.print_label') }}</dt>
+                                    <dd id="est-summary-print">{{ __('ui.copy_18') }}</dd>
                                 </div>
                                 <div class="summary-row">
-                                    <dt>Status</dt>
-                                    <dd id="est-summary-status">Non-member</dd>
+                                    <dt>{{ __('ui.status_label') }}</dt>
+                                    <dd id="est-summary-status">{{ __('ui.non_member') }}</dd>
                                 </div>
                                 <div class="summary-row">
-                                    <dt>Potongan member</dt>
+                                    <dt>{{ __('ui.member_discount') }}</dt>
                                     <dd id="est-summary-discount" class="mono">—</dd>
                                 </div>
                                 <div class="summary-row">
-                                    <dt>Estimasi satuan</dt>
+                                    <dt>{{ __('ui.unit_estimate') }}</dt>
                                     <dd id="est-unit" class="mono">Rp 60.000 / pcs</dd>
                                 </div>
                             </dl>
 
                             <button type="button" id="use-estimate-btn" class="btn btn-light mt-7 w-full">
-                                Lanjut pesan dengan estimasi ini
+                                {{ __('ui.continue_estimate') }}
                             </button>
                             <p class="summary-note">
-                                Perkiraan awal, potongan member 5% mulai Rp 1.000.000 dan 8% mulai Rp 5.000.000, dikonfirmasi admin
+                                {{ __('ui.estimate_note') }}
                             </p>
                         </aside>
                     </div>
@@ -684,14 +684,14 @@
                 <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between reveal">
                     <div>
                         <h2 class="section-title max-w-xl">
-                            Hasil produksi yang rapi
+                            {{ __('ui.gallery_title') }}
                         </h2>
                         <p class="section-subtitle mt-2 max-w-md">
-                            Contoh sablon kaos, konveksi, dan merchandise dari workshop kami
+                            {{ __('ui.gallery_intro') }}
                         </p>
                     </div>
                     <a href="{{ route('galeri.index') }}" class="btn btn-secondary self-start md:self-auto whitespace-nowrap">
-                        Lihat semua hasil produksi →
+                        {{ __('ui.all_work') }}
                     </a>
                 </div>
 
@@ -699,48 +699,48 @@
                     <figure class="gallery-item reveal-left m-0 md:col-span-7">
                         <div class="media-frame aspect-[4/3]">
                             <img src="{{ asset('images/portfolio-apparel.webp') }}"
-                                 alt="Kaos custom hasil produksi sablon Duta Media Digital"
+                                 alt="{{ __('ui.copy_117') }}"
                                  width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
-                            <span class="gallery-title">Kaos komunitas &amp; seragam</span>
-                            <span class="gallery-meta">Sablon &amp; konveksi</span>
+                            <span class="gallery-title">{{ __('ui.gallery_apparel') }}</span>
+                            <span class="gallery-meta">{{ __('ui.gallery_print_apparel') }}</span>
                         </figcaption>
                     </figure>
 
                     <figure class="gallery-item reveal-right m-0 md:col-span-5 md:mt-14">
                         <div class="media-frame aspect-[4/3]">
                             <img src="{{ asset('images/portfolio-merch.webp') }}"
-                                 alt="Produk merchandise totebag dan label pakaian custom"
+                                 alt="{{ __('ui.copy_60') }}"
                                  width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
-                            <span class="gallery-title">Merchandise &amp; totebag</span>
-                            <span class="gallery-meta">Cenderamata custom</span>
+                            <span class="gallery-title">{{ __('ui.gallery_merch') }}</span>
+                            <span class="gallery-meta">{{ __('ui.gallery_custom_gift') }}</span>
                         </figcaption>
                     </figure>
 
                     <figure class="gallery-item reveal-left m-0 md:col-span-5">
                         <div class="media-frame aspect-[4/3]">
                             <img src="{{ asset('images/portfolio-sablon.webp') }}"
-                                 alt="Proses pengerjaan sablon kaos manual di Duta Media Digital"
+                                 alt="{{ __('ui.copy_118') }}"
                                  width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
-                            <span class="gallery-title">Sablon plastisol &amp; DTF</span>
-                            <span class="gallery-meta">Cetak presisi</span>
+                            <span class="gallery-title">{{ __('ui.gallery_plastisol') }}</span>
+                            <span class="gallery-meta">{{ __('ui.gallery_precision') }}</span>
                         </figcaption>
                     </figure>
 
                     <figure class="gallery-item reveal-right m-0 md:col-span-7 md:mt-10">
                         <div class="media-frame aspect-[4/3]">
                             <img src="{{ asset('images/about-workshop.webp') }}"
-                                 alt="Tim Duta Media Digital memeriksa bahan kain dan hasil produksi"
+                                 alt="{{ __('ui.copy_119') }}"
                                  width="1152" height="864" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="gallery-caption">
-                            <span class="gallery-title">Kontrol bahan &amp; jahitan</span>
-                            <span class="gallery-meta">Workshop Yogyakarta</span>
+                            <span class="gallery-title">{{ __('ui.gallery_quality') }}</span>
+                            <span class="gallery-meta">{{ __('ui.gallery_workshop') }}</span>
                         </figcaption>
                     </figure>
                 </div>
@@ -753,34 +753,34 @@
                 <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end reveal">
                     <div>
                         <h2 class="section-title max-w-xl">
-                            Empat langkah mudah memesan
+                            {{ __('ui.order_steps_title') }}
                         </h2>
                     </div>
                     <p class="section-subtitle max-w-md">
-                        {{ __('ui.hero_order') }} atau datang ke cabang
+                        {{ __('ui.steps_subtitle') }}
                     </p>
                 </div>
 
                 <ol class="steps mt-10">
                     <li class="step reveal reveal-delay-1">
                         <span class="step-num">01</span>
-                        <h3>Spesifikasi pesanan</h3>
-                        <p>Sampaikan bahan, ukuran, jenis sablon, jumlah, dan tenggat waktu lewat WhatsApp atau datang ke cabang</p>
+                        <h3>{{ __('ui.step1_title') }}</h3>
+                        <p>{{ __('ui.step1_desc') }}</p>
                     </li>
                     <li class="step reveal reveal-delay-2">
                         <span class="step-num">02</span>
-                        <h3>Estimasi &amp; member</h3>
-                        <p>Admin menghitung estimasi berdasarkan spesifikasi, status member, dan tarif aktif lalu mengonfirmasi harga</p>
+                        <h3>{{ __('ui.step2_title') }}</h3>
+                        <p>{{ __('ui.step2_desc') }}</p>
                     </li>
                     <li class="step reveal reveal-delay-3">
                         <span class="step-num">03</span>
-                        <h3>Pembayaran DP / lunas</h3>
-                        <p>Setelah harga disepakati, lakukan pembayaran DP atau lunas, lalu admin mencatat detail dan status pembayaran</p>
+                        <h3>{{ __('ui.step3_title') }}</h3>
+                        <p>{{ __('ui.step3_desc') }}</p>
                     </li>
                     <li class="step reveal reveal-delay-4">
                         <span class="step-num">04</span>
-                        <h3>Produksi &amp; invoice</h3>
-                        <p>Pesanan diproduksi berdasarkan WOP, invoice PDF dikirim via WhatsApp atau email, lalu pesanan siap diambil atau dikirim</p>
+                        <h3>{{ __('ui.step4_title') }}</h3>
+                        <p>{{ __('ui.step4_desc') }}</p>
                     </li>
                 </ol>
             </div>
@@ -791,55 +791,55 @@
             <div class="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 <div class="reveal-left lg:col-span-7">
                     <h2 class="section-title max-w-xl">
-                        Daftar member online, dapatkan potongan harga
+                        {{ __('ui.member_title') }}
                     </h2>
                     <p class="section-subtitle mt-4 max-w-xl">
-                        Tidak perlu membuat akun login, isi nama, nomor WhatsApp, email, dan alamat, lalu status member tercatat dan berlaku saat admin menghitung pesanan
+                        {{ __('ui.member_intro') }}
                     </p>
 
                     <ul class="fact-list mt-8">
                         <li class="fact-row">
-                            Pendaftaran tanpa login, cukup isi formulir singkat
+                            {{ __('ui.member_benefit_1') }}
                         </li>
                         <li class="fact-row">
-                            Potongan member dihitung bertingkat dari nilai pesanan
+                            {{ __('ui.member_benefit_2') }}
                         </li>
                         <li class="fact-row">
-                            Konfirmasi status member dan potongan dilakukan admin
+                            {{ __('ui.member_benefit_3') }}
                         </li>
                     </ul>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3">
                         <a href="{{ route('member.create') }}" class="btn btn-primary">
-                            Daftar member online
+                            {{ __('ui.member_register') }}
                         </a>
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-secondary">
-                            Tanya admin via WhatsApp
+                            {{ __('ui.ask_whatsapp') }}
                         </a>
                     </div>
                 </div>
 
                 <div class="reveal-right lg:col-span-5">
                     <div class="member-card">
-                        <h3 class="catalog-heading">Potongan member aktif</h3>
-                        <div class="member-tiers" aria-label="Potongan harga member">
+                        <h3 class="catalog-heading">{{ __('ui.member_tier_title') }}</h3>
+                        <div class="member-tiers" aria-label="{{ __('ui.copy_120') }}">
                             <div class="member-tier">
                                 <span class="member-tier-pct" data-count="5" data-suffix="%">5%</span>
                                 <span class="member-tier-desc">
-                                    nilai pesanan minimal<br>
+                                    {{ __('ui.minimum_order') }}<br>
                                     <strong>Rp 1.000.000</strong>
                                 </span>
                             </div>
                             <div class="member-tier">
                                 <span class="member-tier-pct" data-count="8" data-suffix="%">8%</span>
                                 <span class="member-tier-desc">
-                                    nilai pesanan minimal<br>
+                                    {{ __('ui.minimum_order') }}<br>
                                     <strong>Rp 5.000.000</strong>
                                 </span>
                             </div>
                         </div>
                         <p class="mt-4 text-[12.5px] leading-relaxed text-[var(--color-ink-muted)]">
-                            Potongan dihitung dari nilai pesanan dan dikonfirmasi admin sebelum pembayaran
+                            {{ __('ui.member_discount_note') }}
                         </p>
                     </div>
                 </div>
@@ -851,17 +851,17 @@
             <div class="container-x">
                 <div class="consult-glass reveal">
                     <div class="consult-copy">
-                        <h2 id="consult-title" class="section-title">Masih ragu? Konsultasi dulu, gratis</h2>
+                        <h2 id="consult-title" class="section-title">{{ __('ui.consult_title') }}</h2>
                         <p class="section-subtitle mt-4 max-w-xl">
-                            Ceritakan kebutuhan kaos, seragam, merchandise, atau percetakan, tim kami bantu pilih bahan, teknik, dan estimasi paling pas sebelum memesan
+                            {{ __('ui.consult_intro') }}
                         </p>
                     </div>
                     <div class="consult-actions">
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary">
-                            Konsultasi via WhatsApp
+                            {{ __('ui.consult_whatsapp') }}
                         </a>
                         <a href="#estimasi" class="btn btn-secondary">
-                            Hitung estimasi
+                            {{ __('ui.estimate_button') }}
                         </a>
                     </div>
                 </div>
@@ -875,10 +875,10 @@
                 <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between reveal">
                     <div>
                         <h2 class="section-title max-w-xl">
-                            Lokasi 6 cabang Duta Media
+                            {{ __('ui.branches_title') }}
                         </h2>
                         <p class="section-subtitle mt-3 max-w-xl">
-                            Klik cabang di bawah untuk melihat lokasi di Google Maps atau langsung buka petunjuk arah
+                            {{ __('ui.branches_intro') }}
                         </p>
                     </div>
                 </div>
@@ -905,7 +905,7 @@
                                    rel="noopener"
                                    class="branch-item-link"
                                    onclick="event.stopPropagation()">
-                                    Buka di Google Maps →
+                                    {{ __('ui.open_google_maps') }}
                                 </a>
                             </div>
                         @endforeach
@@ -930,7 +930,7 @@
                                target="_blank"
                                rel="noopener"
                                class="btn btn-primary btn-sm whitespace-nowrap shrink-0">
-                                Buka Google Maps
+                                {{ __('ui.open_maps') }}
                             </a>
                         </div>
                     </div>
@@ -942,7 +942,7 @@
     @include('components.site-footer')
 
     {{-- Floating Back to Top Button --}}
-    <button type="button" id="back-to-top" class="back-to-top" aria-label="Kembali ke atas">
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="{{ __('ui.copy_121') }}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
     </button>
 
@@ -1043,23 +1043,23 @@
         const closeSearchBtn = document.getElementById('close-search-btn');
 
         const searchIndex = [
-            { title: 'Sablon Kaos', desc: 'Plastisol doff, DTF premium, discharge waterbased', tag: 'Layanan', target: '#layanan' },
-            { title: 'Percetakan & Digital Printing', desc: 'Banner, promosi, atribut event & souvenir', tag: 'Layanan', target: '#layanan' },
-            { title: 'Merchandise Custom', desc: 'Totebag, topi, tumbler, mug, ID card', tag: 'Layanan', target: '#layanan' },
-            { title: 'Konveksi', desc: 'Kaos polos, polo shirt, hoodie, kemeja, seragam', tag: 'Layanan', target: '#layanan' },
-            { title: 'Cotton Combed 30s', desc: '140–150 gsm · ringan & adem', tag: 'Bahan', target: '#katalog' },
-            { title: 'Cotton Combed 24s', desc: '180–190 gsm · lebih tebal', tag: 'Bahan', target: '#katalog' },
-            { title: 'Cotton Bamboo 30s', desc: '150–160 gsm · lembut & antibakteri', tag: 'Bahan', target: '#katalog' },
-            { title: 'Lacoste CVC (Polo)', desc: '210–220 gsm · untuk polo shirt', tag: 'Bahan', target: '#katalog' },
-            { title: 'Sablon Plastisol Doff', desc: 'Area A3 (30Ã—42 cm)', tag: 'Sablon', target: '#katalog' },
-            { title: 'Sablon DTF Premium', desc: 'Area A3 full color', tag: 'Sablon', target: '#katalog' },
-            { title: 'Discharge Waterbased', desc: 'Area A3 cabut warna', tag: 'Sablon', target: '#katalog' },
-            { title: 'Bordir Komputer Presisi', desc: 'Dada kiri & punggung', tag: 'Sablon', target: '#katalog' },
-            { title: 'Kalkulator Estimasi Harga', desc: 'Simulasi biaya berdasarkan bahan, sablon & qty', tag: 'Fitur', target: '#estimasi' },
-            { title: 'Daftar Member Online', desc: 'Diskon 5% (min Rp 1 jt) & 8% (min Rp 5 jt)', tag: 'Member', target: '#member' },
-            { title: 'Alur Pemesanan', desc: '4 langkah dari spesifikasi hingga invoice PDF', tag: 'Panduan', target: '#alur' },
-            { title: 'FAQ & Pertanyaan Umum', desc: 'Pesanan satuan, DP/lunas, estimasi pengerjaan', tag: 'FAQ', target: '#faq' },
-            { title: 'Lokasi 6 Cabang & Maps', desc: 'Alamat lengkap cabang Yogyakarta, Sleman & Bantul', tag: 'Lokasi', target: '#cabang' },
+            { title: @js(__('ui.copy_0')), desc: @js(__('ui.copy_1')), tag: @js(__('ui.copy_2')), target: '#layanan' },
+            { title: @js(__('ui.copy_3')), desc: @js(__('ui.copy_4')), tag: @js(__('ui.copy_2')), target: '#layanan' },
+            { title: @js(__('ui.copy_5')), desc: @js(__('ui.copy_6')), tag: @js(__('ui.copy_2')), target: '#layanan' },
+            { title: @js(__('ui.copy_7')), desc: @js(__('ui.copy_8')), tag: @js(__('ui.copy_2')), target: '#layanan' },
+            { title: @js(__('ui.copy_9')), desc: @js(__('ui.copy_10')), tag: @js(__('ui.copy_11')), target: '#katalog' },
+            { title: @js(__('ui.copy_12')), desc: @js(__('ui.copy_13')), tag: @js(__('ui.copy_11')), target: '#katalog' },
+            { title: @js(__('ui.copy_14')), desc: @js(__('ui.copy_15')), tag: @js(__('ui.copy_11')), target: '#katalog' },
+            { title: @js(__('ui.copy_16')), desc: @js(__('ui.copy_17')), tag: @js(__('ui.copy_11')), target: '#katalog' },
+            { title: @js(__('ui.copy_18')), desc: @js(__('ui.copy_19')), tag: @js(__('ui.copy_20')), target: '#katalog' },
+            { title: @js(__('ui.copy_21')), desc: @js(__('ui.copy_22')), tag: @js(__('ui.copy_20')), target: '#katalog' },
+            { title: @js(__('ui.copy_23')), desc: @js(__('ui.copy_24')), tag: @js(__('ui.copy_20')), target: '#katalog' },
+            { title: @js(__('ui.copy_25')), desc: @js(__('ui.copy_26')), tag: @js(__('ui.copy_20')), target: '#katalog' },
+            { title: @js(__('ui.copy_27')), desc: @js(__('ui.copy_28')), tag: @js(__('ui.copy_29')), target: '#estimasi' },
+            { title: @js(__('ui.copy_30')), desc: @js(__('ui.copy_31')), tag: @js(__('ui.copy_32')), target: '#member' },
+            { title: @js(__('ui.copy_33')), desc: @js(__('ui.copy_34')), tag: @js(__('ui.copy_35')), target: '#alur' },
+            { title: @js(__('ui.copy_36')), desc: @js(__('ui.copy_37')), tag: @js(__('ui.copy_38')), target: '#faq' },
+            { title: @js(__('ui.copy_39')), desc: @js(__('ui.copy_40')), tag: @js(__('ui.copy_41')), target: '#cabang' },
         ];
 
         const renderSearchResults = (query = '') => {
@@ -1070,7 +1070,7 @@
                 : searchIndex.slice(0, 7);
 
             if (!matches.length) {
-                searchResults.innerHTML = `<p class="px-4 py-6 text-center text-[13.5px] text-[var(--color-ink-muted)]">Tidak ditemukan hasil untuk "${q.replace(/[<>]/g, '')}"</p>`;
+                searchResults.innerHTML = `<p class="px-4 py-6 text-center text-[13.5px] text-[var(--color-ink-muted)]">${searchResults.dataset.emptyMessage} "${q.replace(/[<>]/g, '')}"</p>`;
                 return;
             }
             searchResults.innerHTML = matches.map((item) => `
@@ -1322,7 +1322,7 @@
         document.querySelectorAll('[data-order-prefill]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const detail = btn.getAttribute('data-order-prefill') || '';
-                const text = `Halo Duta Media Digital, saya ingin memesan:\n${detail}`;
+                const text = `${@js(__('ui.wa_order_message'))} \n${detail}`;
                 window.open(`https://wa.me/6283104278639?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
             });
         });
@@ -1335,7 +1335,7 @@
             btn.addEventListener('click', () => {
                 const iframe = document.createElement('iframe');
                 iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-                iframe.title = 'Video perbandingan sablon plastisol dan DTF';
+                iframe.title = @js(__('ui.video_title'));
                 iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
                 iframe.allowFullscreen = true;
                 box.replaceChildren(iframe);
@@ -1382,7 +1382,7 @@
         let fabricPrice = 48000;
         let fabricLabel = 'Cotton Combed 30s';
         let printPrice = 12000;
-        let printLabel = 'Sablon Plastisol Doff';
+        let printLabel = document.querySelector('[data-print][aria-pressed="true"]').dataset.printLabel;
         let isMember = false;
         const memberTiers = [
             { min: 1000000, pct: 5 },
@@ -1417,7 +1417,7 @@
             if (totalEl) totalEl.textContent = formatIdr(total);
             if (sumFabricEl) sumFabricEl.textContent = fabricLabel;
             if (sumPrintEl) sumPrintEl.textContent = printLabel;
-            if (sumStatusEl) sumStatusEl.textContent = isMember ? 'Member' : 'Non-member';
+            if (sumStatusEl) sumStatusEl.textContent = document.querySelector('[data-member][aria-pressed="true"]').textContent;
             if (sumDiscountEl) {
                 sumDiscountEl.textContent = discountRate > 0
                     ? `-${formatIdr(discountAmount)} (${discountRate}%)`
@@ -1460,9 +1460,9 @@
         // Kirim estimasi langsung ke WhatsApp
         document.getElementById('use-estimate-btn')?.addEventListener('click', () => {
             const { qty, discountRate, total } = computeEstimate();
-            const status = isMember ? 'Member' : 'Non-member';
-            const discount = discountRate > 0 ? `, potongan member ${discountRate}%` : '';
-            const text = `Halo Duta Media Digital, saya ingin memesan dengan estimasi berikut:\nBahan: ${fabricLabel}\nSablon: ${printLabel}\nJumlah: ${qty} pcs\nStatus: ${status}${discount}\nPerkiraan total: ${formatIdr(total)}`;
+            const status = document.querySelector('[data-member][aria-pressed="true"]').textContent;
+            const discount = discountRate > 0 ? `, ${@js(__('ui.member_discount'))}  ${discountRate}%` : '';
+            const text = `${@js(__('ui.wa_order_message'))} \n${@js(__('ui.fabric_label'))}  ${fabricLabel}\n${@js(__('ui.print_label'))}  ${printLabel}\n${@js(__('ui.order_quantity'))}  ${qty} pcs\n${@js(__('ui.status_label'))}  ${status}${discount}\n${@js(__('ui.estimated_total'))}  ${formatIdr(total)}`;
             window.open(`https://wa.me/6283104278639?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         });
     </script>

@@ -6,6 +6,13 @@
         'Siap Diambil' => '#16a34a',
         'Selesai' => 'var(--color-brand)',
     ];
+    $stageDisplay = [
+        'Menunggu Bahan' => __('ui.stage_waiting'),
+        'Produksi Sablon' => __('ui.stage_printing'),
+        'Selesai Sablon' => __('ui.stage_printed'),
+        'Siap Diambil' => __('ui.stage_pickup'),
+        'Selesai' => __('ui.stage_done'),
+    ];
     $chartTotal = $tahapanProduksi->sum();
     $activeTotal = $tahapanProduksi->except('Selesai')->sum();
     $offset = 0;
@@ -34,11 +41,11 @@
         return 'Rp '.number_format($value, 0, ',', '.');
     };
     $queueTabs = [
-        'Semua' => null,
-        'Menunggu' => 'Menunggu Bahan',
-        'Produksi' => 'Produksi Sablon',
-        'Finishing' => 'Selesai Sablon',
-        'Siap diambil' => 'Siap Diambil',
+        __('ui.all') => null,
+        __('ui.waiting') => 'Menunggu Bahan',
+        __('ui.production_tab') => 'Produksi Sablon',
+        __('ui.finishing') => 'Selesai Sablon',
+        __('ui.ready_pickup') => 'Siap Diambil',
     ];
 @endphp
 <div class="dashboard-overview-grid mb-6">
@@ -46,9 +53,9 @@
         <div class="chart-heading">
             <div>
                 <h2 id="performance-title">{{ __('ui.production') }}</h2>
-                <p>{{ $activeTotal }} pesanan sedang diproses</p>
+                <p>{{ $activeTotal }} {{ __('ui.processing_orders') }}</p>
             </div>
-            <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="Buka semua pesanan">↗</a>
+            <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="{{ __('ui.view_all_orders') }}">↗</a>
         </div>
         <div class="performance-list">
             @foreach($chartColors as $stage => $color)
@@ -61,8 +68,8 @@
                         <i></i>
                     </span>
                     <div class="performance-copy">
-                        <div><span>{{ $stage }}</span><strong>{{ $count }}</strong></div>
-                        <div class="performance-track" role="progressbar" aria-label="{{ $stage }}" aria-valuenow="{{ $share }}" aria-valuemin="0" aria-valuemax="100">
+                        <div><span>{{ $stageDisplay[$stage] ?? $stage }}</span><strong>{{ $count }}</strong></div>
+                        <div class="performance-track" role="progressbar" aria-label="{{ $stageDisplay[$stage] ?? $stage }}" aria-valuenow="{{ $share }}" aria-valuemin="0" aria-valuemax="100">
                             <span data-motion="bar" style="width:{{ $share }}%; --performance-color:{{ $color }}"></span>
                         </div>
                     </div>
@@ -71,8 +78,8 @@
             @endforeach
         </div>
         <div class="performance-footer">
-            <span>Deadline kritis</span>
-            <strong>{{ $tenggatKritis }} pesanan</strong>
+            <span>{{ __('ui.critical_deadlines') }}</span>
+            <strong>{{ $tenggatKritis }} {{ __('ui.order_count') }}</strong>
         </div>
     </section>
 
@@ -80,11 +87,11 @@
         <div class="chart-heading">
             <div>
                 <h2 id="distribution-title">{{ __('ui.distribution') }}</h2>
-                <p>Komposisi tahap produksi saat ini</p>
+                <p>{{ __('ui.current_production_mix') }}</p>
             </div>
         </div>
         <div class="distribution-content">
-            <div class="donut-wrap" role="img" aria-label="Distribusi {{ $chartTotal }} pesanan berdasarkan tahap produksi">
+            <div class="donut-wrap" role="img" aria-label="{{ __('ui.distribution_alt', ['count' => $chartTotal]) }}">
                 <svg viewBox="0 0 120 120" aria-hidden="true">
                     <circle cx="60" cy="60" r="46" fill="none" stroke="#e5e7eb" stroke-width="15"/>
                     @foreach($segments as $segment)
@@ -93,26 +100,26 @@
                             stroke-dashoffset="{{ -$segment['offset'] }}" transform="rotate(-90 60 60)"/>
                     @endforeach
                 </svg>
-                <div class="donut-center"><strong>{{ $chartTotal }}</strong><span>pesanan</span></div>
+                <div class="donut-center"><strong>{{ $chartTotal }}</strong><span>{{ __('ui.order_count') }}</span></div>
             </div>
             <ul class="distribution-legend">
                 @foreach($chartColors as $stage => $color)
-                    <li><span class="chart-dot" style="background:{{ $color }}"></span><span>{{ $stage }}</span><strong>{{ $tahapanProduksi[$stage] ?? 0 }}</strong></li>
+                    <li><span class="chart-dot" style="background:{{ $color }}"></span><span>{{ $stageDisplay[$stage] ?? $stage }}</span><strong>{{ $tahapanProduksi[$stage] ?? 0 }}</strong></li>
                 @endforeach
             </ul>
         </div>
-        <div class="distribution-footnote">Data mengikuti cabang yang dipilih</div>
+        <div class="distribution-footnote">{{ __('ui.current_branch_data') }}</div>
     </section>
 
     <section class="dashboard-chart-card orders-country-card" aria-labelledby="orders-country-title">
         <div class="chart-heading orders-country-heading">
             <div>
-                <h2 id="orders-country-title">Antrean &amp; tenggat</h2>
-                <p>{{ $pesananTerbaru->count() }} pesanan aktif terbaru</p>
+                <h2 id="orders-country-title">{{ __('ui.queue_deadline') }}</h2>
+                <p>{{ $pesananTerbaru->count() }} {{ __('ui.active_recent_orders') }}</p>
             </div>
             <span class="orders-live"><i></i> Live</span>
         </div>
-        <div class="order-tabs" role="tablist" aria-label="Filter tahap pesanan">
+        <div class="order-tabs" role="tablist" aria-label="{{ __('ui.filter_order_stage') }}">
             @foreach($queueTabs as $label => $stage)
                 <button type="button" role="tab" aria-selected="{{ $loop->first ? 'true' : 'false' }}"
                     class="order-tab {{ $loop->first ? 'is-active' : '' }}" data-order-filter="{{ $stage ?? 'all' }}">{{ $label }}</button>
@@ -121,7 +128,7 @@
         <div class="country-order-list">
             @forelse($pesananTerbaru as $order)
                 @php
-                    $customerName = trim($order->customer->nama ?? 'Pelanggan');
+                    $customerName = trim($order->customer->nama ?? __('ui.copy_128'));
                     $initials = collect(explode(' ', $customerName))->filter()->take(2)->map(fn ($word) => mb_substr($word, 0, 1))->implode('');
                     $overdue = $order->deadline && $order->deadline->lt(now()->startOfDay());
                     $near = $order->deadline && $order->deadline->lte(now()->addDays(3));
@@ -130,33 +137,33 @@
                     <div class="country-order-top">
                         <span class="country-avatar">{{ mb_strtoupper($initials) }}</span>
                         <span class="country-order-id">{{ $order->nomor_pesanan }}</span>
-                        <span class="country-deadline {{ $overdue ? 'is-overdue' : ($near ? 'is-near' : '') }}">{{ $order->deadline?->format('d M') ?? 'Tanpa deadline' }}</span>
+                        <span class="country-deadline {{ $overdue ? 'is-overdue' : ($near ? 'is-near' : '') }}">{{ $order->deadline?->translatedFormat('d M') ?? __('ui.no_deadline') }}</span>
                     </div>
                     <strong class="country-customer">{{ $customerName }}</strong>
-                    <span class="country-product">{{ $order->jumlah }} pcs · {{ $order->bahan->nama_bahan ?? 'Bahan' }}</span>
+                    <span class="country-product">{{ $order->jumlah }} {{ __('ui.pieces') }} · {{ $order->bahan->nama_bahan ?? __('ui.material_generic') }}</span>
                     <div class="country-route">
                         <span class="route-symbol route-start">✓</span>
-                        <div><small>ASAL PESANAN</small><strong>{{ $order->cabang->nama_cabang ?? 'Cabang' }}</strong></div>
+                        <div><small>{{ __('ui.order_origin') }}</small><strong>{{ $order->cabang->nama_cabang ?? __('ui.copy_159') }}</strong></div>
                         <span class="route-symbol route-end">⌖</span>
-                        <div><small>TAHAP SEKARANG</small><strong>{{ $order->status_pesanan }}</strong></div>
+                        <div><small>{{ __('ui.current_stage') }}</small><strong>{{ $stageDisplay[$order->status_pesanan] ?? $order->status_pesanan }}</strong></div>
                     </div>
                     <div class="country-order-footer">
-                        <span class="order-status-pill" style="--performance-color:{{ $chartColors[$order->status_pesanan] ?? '#94a3b8' }}">{{ $order->status_pesanan }}</span>
+                        <span class="order-status-pill" style="--performance-color:{{ $chartColors[$order->status_pesanan] ?? '#94a3b8' }}">{{ $stageDisplay[$order->status_pesanan] ?? $order->status_pesanan }}</span>
                         @if($overdue)
-                            <span class="badge badge-danger">Terlambat</span>
+                            <span class="badge badge-danger">{{ __('ui.overdue') }}</span>
                         @elseif($near)
-                            <span class="badge badge-warning">Tenggat dekat</span>
+                            <span class="badge badge-warning">{{ __('ui.deadline_near') }}</span>
                         @endif
                     </div>
                 </a>
             @empty
-                <div class="orders-empty">Belum ada pesanan aktif.</div>
+                <div class="orders-empty">{{ __('ui.no_active_orders') }}</div>
             @endforelse
-            <div class="orders-filter-empty" hidden>Tidak ada pesanan terbaru pada tahap ini.</div>
+            <div class="orders-filter-empty" hidden>{{ __('ui.no_filtered_orders') }}</div>
         </div>
         <div class="queue-footer">
             <a href="{{ route('pesanan.index', array_filter(['urut' => 'terbaru', 'cabang_id' => $cabangId], fn ($value) => $value !== null && $value !== '')) }}">
-                Show more <span aria-hidden="true">→</span><span class="sr-only">lihat semua pesanan</span>
+                {{ __('ui.show_more') }} <span aria-hidden="true">→</span><span class="sr-only">{{ __('ui.view_all_orders') }}</span>
             </a>
         </div>
     </section>
@@ -165,10 +172,10 @@
 <section class="dashboard-chart-card revenue-card mb-6" aria-labelledby="trend-title">
     <div class="chart-heading">
         <div>
-            <h2 id="trend-title">Grafik omzet</h2>
-            <p>Nilai pesanan per bulan · 6 bulan terakhir</p>
+            <h2 id="trend-title">{{ __('ui.revenue_trend') }}</h2>
+            <p>{{ __('ui.monthly_order_value') }}</p>
         </div>
-        <span class="chart-key"><i></i> Omzet</span>
+        <span class="chart-key"><i></i> {{ __('ui.revenue') }}</span>
     </div>
     <div class="trend-plot">
         <div class="trend-axis" aria-hidden="true">
@@ -177,7 +184,7 @@
             @endforeach
         </div>
         <div class="trend-graph">
-            <svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Grafik omzet enam bulan terakhir">
+            <svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="{{ __('ui.revenue_chart') }}">
                 <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-brand)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--color-brand)" stop-opacity=".02"/></linearGradient></defs>
                 @foreach([14, 47, 80, 113, 146] as $y)
                     <line x1="0" x2="600" y1="{{ $y }}" y2="{{ $y }}" class="trend-gridline"/>
@@ -192,7 +199,7 @@
         </div>
     </div>
     <details class="chart-data">
-        <summary>Lihat data omzet</summary>
+        <summary>{{ __('ui.revenue_data') }}</summary>
         <ul>@foreach($trenOmzet as $month)<li><span>{{ $month['label'] }}</span><strong>Rp {{ number_format($month['total'], 0, ',', '.') }}</strong></li>@endforeach</ul>
     </details>
 </section>
@@ -211,19 +218,19 @@
     <section class="dashboard-chart-card insight-card" aria-labelledby="payment-chart-title">
         <div class="chart-heading">
             <div>
-                <h2 id="payment-chart-title">Rekap keuangan</h2>
-                <p>Terbayar dan sisa piutang</p>
+                <h2 id="payment-chart-title">{{ __('ui.financial_summary') }}</h2>
+                <p>{{ __('ui.paid_and_receivables') }}</p>
             </div>
-            <a class="chart-link" href="{{ route('laporan.index') }}" aria-label="Buka rekap keuangan">↗</a>
+            <a class="chart-link" href="{{ route('laporan.index') }}" aria-label="{{ __('ui.copy_161') }}">↗</a>
         </div>
         <div class="insight-pie-row">
-            <div class="insight-pie insight-pie-donut" role="img" aria-label="{{ $paidShare }} persen omzet terbayar"
+            <div class="insight-pie insight-pie-donut" role="img" aria-label="{{ $paidShare }}% {{ __('ui.paid') }}"
                  style="--pie-share:{{ $paidShare }}%; --pie-primary:#16a34a; --pie-secondary:#f59e0b">
                 <span>{{ $paidShare }}<small>%</small></span>
             </div>
             <ul class="insight-legend">
-                <li><i style="background:#16a34a"></i><span>Terbayar</span><strong>Rp {{ number_format($ringkasanPembayaran['terbayar'], 0, ',', '.') }}</strong></li>
-                <li><i style="background:#f59e0b"></i><span>Sisa piutang</span><strong>Rp {{ number_format($ringkasanPembayaran['piutang'], 0, ',', '.') }}</strong></li>
+                <li><i style="background:#16a34a"></i><span>{{ __('ui.paid') }}</span><strong>Rp {{ number_format($ringkasanPembayaran['terbayar'], 0, ',', '.') }}</strong></li>
+                <li><i style="background:#f59e0b"></i><span>{{ __('ui.outstanding') }}</span><strong>Rp {{ number_format($ringkasanPembayaran['piutang'], 0, ',', '.') }}</strong></li>
             </ul>
         </div>
     </section>
@@ -231,14 +238,14 @@
     <section class="dashboard-chart-card insight-card" aria-labelledby="orders-chart-title">
         <div class="chart-heading">
             <div>
-                <h2 id="orders-chart-title">Aktivitas pesanan</h2>
-                <p>Jumlah pesanan per bulan · 6 bulan</p>
+                <h2 id="orders-chart-title">{{ __('ui.order_activity') }}</h2>
+                <p>{{ __('ui.orders_per_month') }}</p>
             </div>
-            <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="Buka data pesanan">↗</a>
+            <a class="chart-link" href="{{ route('pesanan.index') }}" aria-label="{{ __('ui.copy_162') }}">↗</a>
         </div>
-        <div class="monthly-bars" role="img" aria-label="Grafik jumlah pesanan enam bulan terakhir">
+        <div class="monthly-bars" role="img" aria-label="{{ __('ui.copy_163') }}">
             @foreach($trenPesanan as $month)
-                <div class="monthly-bar-column" title="{{ $month['label'] }}: {{ $month['total'] }} pesanan">
+                <div class="monthly-bar-column" title="{{ $month['label'] }}: {{ $month['total'] }} {{ __('ui.order_count') }}">
                     <strong>{{ $month['total'] }}</strong>
                     <div class="monthly-bar-track"><i style="height:{{ max(5, round($month['total'] / $maxMonthlyOrders * 100)) }}%"></i></div>
                     <span>{{ $month['label'] }}</span>
@@ -250,11 +257,11 @@
     <section class="dashboard-chart-card insight-card" aria-labelledby="components-chart-title">
         <div class="chart-heading">
             <div>
-                <h2 id="components-chart-title">Master komponen</h2>
-                <p>Pemakaian bahan dari pesanan</p>
+                <h2 id="components-chart-title">{{ __('ui.components') }}</h2>
+                <p>{{ __('ui.component_usage') }}</p>
             </div>
             @if(auth()->user()?->isOwner())
-                <a class="chart-link" href="{{ route('master.index') }}" aria-label="Buka master komponen">↗</a>
+                <a class="chart-link" href="{{ route('master.index') }}" aria-label="{{ __('ui.copy_164') }}">↗</a>
             @endif
         </div>
         <div class="component-bars">
@@ -265,12 +272,12 @@
                     <strong>{{ number_format($material->total) }} pcs</strong>
                 </div>
             @empty
-                <p class="insight-empty">Belum ada pemakaian bahan.</p>
+                <p class="insight-empty">{{ __('ui.no_material_usage') }}</p>
             @endforelse
         </div>
         <div class="component-counts">
             @foreach($jumlahKomponenMaster as $label => $total)
-                <span>{{ $label }} <strong>{{ $total }}</strong></span>
+                <span>{{ (['Bahan' => __('ui.fabric_label'), 'Ukuran' => __('ui.copy_160'), 'Jenis sablon' => __('ui.print_type')])[$label] ?? $label }} <strong>{{ $total }}</strong></span>
             @endforeach
         </div>
     </section>
@@ -278,19 +285,19 @@
     <section class="dashboard-chart-card insight-card" aria-labelledby="customers-chart-title">
         <div class="chart-heading">
             <div>
-                <h2 id="customers-chart-title">Pelanggan &amp; member</h2>
-                <p>Komposisi pelanggan dengan pesanan</p>
+                <h2 id="customers-chart-title">{{ __('ui.customer_members') }}</h2>
+                <p>{{ __('ui.customers_with_orders') }}</p>
             </div>
-            <a class="chart-link" href="{{ route('customer.index') }}" aria-label="Buka pelanggan dan member">↗</a>
+            <a class="chart-link" href="{{ route('customer.index') }}" aria-label="{{ __('ui.copy_165') }}">↗</a>
         </div>
         <div class="insight-pie-row">
-            <div class="insight-pie" role="img" aria-label="{{ $memberCount }} member dan {{ $nonMemberCount }} non-member"
+            <div class="insight-pie" role="img" aria-label="{{ $memberCount }} {{ __('ui.member') }} · {{ $nonMemberCount }} {{ __('ui.non_member') }}"
                  style="--pie-share:{{ $memberShare }}%; --pie-primary:var(--color-brand); --pie-secondary:#2563eb">
-                <span>{{ $customerTotal }}<small>orang</small></span>
+                <span>{{ $customerTotal }}<small>{{ __('ui.people') }}</small></span>
             </div>
             <ul class="insight-legend">
-                <li><i style="background:var(--color-brand)"></i><span>Member</span><strong>{{ $memberCount }}</strong></li>
-                <li><i style="background:#2563eb"></i><span>Non-member</span><strong>{{ $nonMemberCount }}</strong></li>
+                <li><i style="background:var(--color-brand)"></i><span>{{ __('ui.member') }}</span><strong>{{ $memberCount }}</strong></li>
+                <li><i style="background:#2563eb"></i><span>{{ __('ui.non_member') }}</span><strong>{{ $nonMemberCount }}</strong></li>
             </ul>
         </div>
     </section>
