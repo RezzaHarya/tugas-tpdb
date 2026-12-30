@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
+<html lang="{{ str_replace("_", "-", app()->getLocale()) }}" @if(app()->getLocale() === "ar") dir="rtl" @endif>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
     @vite(['resources/css/landing.css'])
 </head>
 <body class="member-page">
-    @include('components.member-header')
+    @include('components.site-header')
 
     <main class="member-main">
         <div class="container-x member-grid">

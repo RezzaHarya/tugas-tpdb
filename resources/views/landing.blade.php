@@ -18,67 +18,7 @@
         $searchIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
     @endphp
 
-    {{-- ─── HEADER ─── --}}
-    <header class="site-header" id="site-header">
-        <div class="container-x">
-            <div class="navbar">
-                <a href="#beranda" class="nav-brand" aria-label="{{ __('ui.copy_97') }}">
-                    <img class="nav-brand-logo" src="{{ asset('images/duta-media-logo.webp') }}" alt="" width="46" height="46" fetchpriority="high">
-                    <span class="nav-brand-name">Duta Media Digital</span>
-                </a>
-
-                <nav class="navbar-nav" aria-label="{{ __('ui.copy_98') }}">
-                    <a href="#tentang" class="nav-link">{{ __('ui.landing_about') }}</a>
-                    <a href="#layanan" class="nav-link">{{ __('ui.landing_services') }}</a>
-                    <a href="#karya" class="nav-link">{{ __('ui.landing_work') }}</a>
-                    <a href="#katalog" class="nav-link">{{ __('ui.landing_catalog') }}</a>
-                    <a href="#estimasi" class="nav-link">{{ __('ui.landing_estimate') }}</a>
-                </nav>
-
-                <button type="button" id="open-search-btn" class="nav-search-btn" aria-label="{{ __('ui.quick_search') }}">
-                    {!! $searchIcon !!}
-                </button>
-
-                <div class="navbar-actions">
-                    @include('components.language-picker', ['id' => 'landing-locale-picker'])
-                    <span class="desktop-actions items-center gap-2">
-                        <a href="{{ route('member.create') }}" class="btn btn-secondary btn-sm whitespace-nowrap">
-                            {{ __('ui.join') }}
-                        </a>
-                        <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm whitespace-nowrap">
-                            {{ __('ui.order') }}
-                        </a>
-                    </span>
-
-                    <button id="mobile-menu-toggle" type="button" aria-label="{{ __('ui.mobile_menu_open') }}" aria-expanded="false" aria-controls="mobile-menu" class="menu-toggle">
-                        <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
-                        <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="mobile-menu">
-            <div class="px-4 pt-3">@include('components.language-picker', ['id' => 'landing-mobile-locale-picker'])</div>
-            <nav aria-label="{{ __('ui.copy_99') }}">
-                <a href="#tentang" class="mobile-link">{{ __('ui.landing_about') }}</a>
-                <a href="#layanan" class="mobile-link">{{ __('ui.landing_services') }}</a>
-                <a href="#karya" class="mobile-link">{{ __('ui.landing_work') }}</a>
-                <a href="#katalog" class="mobile-link">{{ __('ui.catalog_title') }}</a>
-                <a href="#estimasi" class="mobile-link">{{ __('ui.landing_estimate') }}</a>
-                <a href="{{ route('galeri.index') }}" class="mobile-link">{{ __('ui.gallery_title') }}</a>
-                <a href="#alur" class="mobile-link">{{ __('ui.order_steps_title') }}</a>
-                <a href="#member" class="mobile-link">{{ __('ui.member_register') }}</a>
-                <a href="#faq" class="mobile-link">{{ __('ui.faq_title') }}</a>
-                <a href="{{ route('member.create') }}" class="btn btn-secondary mt-2 w-full">
-                    {{ __('ui.member_register') }}
-                </a>
-                <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn-primary mt-1.5 w-full">
-                    {{ __('ui.hero_order') }}
-                </a>
-            </nav>
-        </div>
-    </header>
+    @include('components.site-header')
 
     {{-- ─── QUICK SEARCH OVERLAY (Ctrl+K / Klik Cari) ─── --}}
     <div id="search-overlay" class="search-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ __('ui.copy_100') }}">
@@ -1102,6 +1042,7 @@
         };
 
         openSearchBtn?.addEventListener('click', () => setSearchOpen(true));
+        if (window.location.hash === '#search') setSearchOpen(true);
         closeSearchBtn?.addEventListener('click', () => setSearchOpen(false));
         searchOverlay?.addEventListener('click', (e) => { if (e.target === searchOverlay) setSearchOpen(false); });
         searchInput?.addEventListener('input', (e) => renderSearchResults(e.target.value));

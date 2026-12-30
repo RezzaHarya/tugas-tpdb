@@ -2198,10 +2198,10 @@ select.field-input {
 
 .member-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.8vw, 2.8rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1.03;
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
     color: var(--color-ink);
     text-wrap: balance;
 }
