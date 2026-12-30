@@ -19,18 +19,45 @@
 
 <section class="bg-white rounded-2xl border border-black/[0.06] shadow-sm mb-4 p-4" aria-labelledby="map-heading">
     <h2 id="map-heading" class="text-lg font-bold text-gray-900">Peta cabang</h2>
-    <p class="text-sm text-gray-500 mb-3">Pilih cabang untuk melihat pin. Gunakan Ubah untuk mengatur titik lokasi.</p>
-    <div id="branch-map" class="rounded-xl border border-gray-200" style="height:340px; isolation:isolate" aria-label="Peta lokasi cabang"></div>
-    <div class="flex flex-wrap gap-2 mt-3">
-        @foreach($mapBranches as $branch)
-            @if($branch->latitude !== null && $branch->longitude !== null)
-                <button type="button" data-map-branch="{{ $branch->id_cabang }}" class="rounded-full border border-gray-200 px-3 py-1.5 text-xs font-semibold text-accent-700 hover:bg-accent-50">{{ $branch->nama_cabang }}</button>
-            @else
-                <button type="button" onclick="editCabangById({{ $branch->id_cabang }})" class="rounded-full border border-gray-200 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50">Atur pin · {{ $branch->nama_cabang }}</button>
-            @endif
-        @endforeach
-    </div>
-    <p class="text-xs text-gray-500 mt-2">Peta memerlukan koneksi internet. Cabang tanpa koordinat belum memiliki pin.</p>
+    <p class="text-sm text-gray-500 mb-3">Pilih satu lokasi publik untuk memusatkan peta. Alamat dan tautan Google Maps mengikuti data landing page.</p>
+    @php($selectedPublicBranch = $publicBranches[0] ?? null)
+    @if($selectedPublicBranch)
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,1fr)] gap-4">
+            <div class="overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+                <iframe id="public-branch-map"
+                        class="block w-full border-0"
+                        style="height:340px"
+                        title="Peta {{ $selectedPublicBranch['name'] }}"
+                        src="https://maps.google.com/maps?q={{ urlencode($selectedPublicBranch['query']) }}&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen></iframe>
+            </div>
+            <div class="flex min-h-[340px] flex-col rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <div class="mb-3">
+                    <p id="public-branch-name" class="font-bold text-gray-900">{{ $selectedPublicBranch['name'] }}</p>
+                    <p id="public-branch-area" class="mt-1 text-sm font-semibold text-accent-700">{{ $selectedPublicBranch['area'] }}</p>
+                    <p id="public-branch-address" class="mt-2 text-sm leading-relaxed text-gray-600">{{ $selectedPublicBranch['address'] }}</p>
+                    <a id="public-branch-link" href="{{ $selectedPublicBranch['maps'] }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 hover:underline">
+                        Buka di Google Maps <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <p class="mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Lokasi dari landing page</p>
+                <div class="grid gap-2 overflow-y-auto pr-1" style="max-height:170px">
+                    @foreach($publicBranches as $index => $branch)
+                        <button type="button"
+                                data-public-branch="{{ $index }}"
+                                aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
+                                class="rounded-lg border px-3 py-2 text-left text-xs transition-colors {{ $index === 0 ? 'border-accent-500 bg-accent-50 text-accent-800' : 'border-gray-200 bg-white text-gray-700 hover:border-accent-300' }}">
+                            <span class="block font-semibold">{{ $branch['name'] }}</span>
+                            <span class="mt-0.5 block text-gray-500">{{ $branch['area'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    @endif
+    <p class="text-xs text-gray-500 mt-2">Peta memerlukan koneksi internet. Pin berasal dari pencarian alamat Google Maps; gunakan tombol untuk membuka lokasi atau petunjuk arah.</p>
 </section>
 
 <div class="bg-white rounded-2xl border border-black/[0.06] shadow-sm mb-4 px-4 py-3 animate-slide-up">
@@ -178,6 +205,29 @@
 @push('scripts')
 <script>
     const branchLocations = window.branchLocations = @json($mapBranches);
+    const publicBranchLocations = @json($publicBranches);
+    document.querySelectorAll('[data-public-branch]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const branch = publicBranchLocations[Number(button.dataset.publicBranch)];
+            if (!branch) return;
+            document.querySelectorAll('[data-public-branch]').forEach((item) => {
+                const active = item === button;
+                item.setAttribute('aria-pressed', active ? 'true' : 'false');
+                item.classList.toggle('border-accent-500', active);
+                item.classList.toggle('bg-accent-50', active);
+                item.classList.toggle('text-accent-800', active);
+                item.classList.toggle('border-gray-200', !active);
+                item.classList.toggle('bg-white', !active);
+                item.classList.toggle('text-gray-700', !active);
+            });
+            document.getElementById('public-branch-map').src = `https://maps.google.com/maps?q=${encodeURIComponent(branch.query)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+            document.getElementById('public-branch-map').title = `Peta ${branch.name}`;
+            document.getElementById('public-branch-name').textContent = branch.name;
+            document.getElementById('public-branch-area').textContent = branch.area;
+            document.getElementById('public-branch-address').textContent = branch.address;
+            document.getElementById('public-branch-link').href = branch.maps;
+        });
+    });
     function editCabangById(id) {
         const branch = branchLocations.find(c => Number(c.id_cabang) === Number(id));
         if (branch) editCabang(branch);

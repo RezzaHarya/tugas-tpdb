@@ -2,18 +2,17 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const mapElement = document.getElementById('branch-map');
     const pickerElement = document.getElementById('branch-picker');
-    if (!mapElement || !pickerElement) return;
+    if (!pickerElement) return;
 
-    const defaultCenter = [-2.5, 118];
+    const defaultCenter = [-7.7956, 110.3695];
     const icon = L.divIcon({
         className: 'branch-pin',
         html: '<svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path fill="#7c3aed" stroke="white" stroke-width="2" d="M14 1C6.8 1 1 6.8 1 14c0 9 13 20 13 20s13-11 13-20C27 6.8 21.2 1 14 1Z"/><circle cx="14" cy="13" r="4.5" fill="white"/></svg>',
         iconSize: [28, 36], iconAnchor: [14, 35], popupAnchor: [0, -34],
     });
     const createMap = (element) => {
-        const map = L.map(element).setView(defaultCenter, 5);
+        const map = L.map(element).setView(defaultCenter, 12);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -25,34 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const a = Number(lat), b = Number(lng);
         return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : null;
     };
-
-    const map = createMap(mapElement);
-    const markers = new Map();
-    const points = [];
-    (window.branchLocations || []).forEach((branch) => {
-        const point = coordinates(branch.latitude, branch.longitude);
-        if (!point) return;
-        const popup = document.createElement('div');
-        const name = document.createElement('strong');
-        name.textContent = branch.nama_cabang;
-        const address = document.createElement('p');
-        address.textContent = branch.alamat;
-        popup.append(name, address);
-        const marker = L.marker(point, { icon, title: branch.nama_cabang }).addTo(map).bindPopup(popup);
-        markers.set(String(branch.id_cabang), marker);
-        points.push(point);
-    });
-    if (points.length === 1) map.setView(points[0], 14);
-    else if (points.length > 1) map.fitBounds(points, { padding: [32, 32], maxZoom: 15 });
-    document.querySelectorAll('[data-map-branch]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const marker = markers.get(button.dataset.mapBranch);
-            if (marker) {
-                map.setView(marker.getLatLng(), 15);
-                marker.openPopup();
-            }
-        });
-    });
 
     const latInput = document.getElementById('c-latitude');
     const lngInput = document.getElementById('c-longitude');
@@ -107,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             requestAnimationFrame(() => {
                 picker.invalidateSize();
-                picker.setView(point || defaultCenter, point ? 15 : 5);
+                picker.setView(point || defaultCenter, point ? 15 : 12);
                 showPin(point);
             });
         },

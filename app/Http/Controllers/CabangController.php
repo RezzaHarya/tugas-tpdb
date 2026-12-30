@@ -22,8 +22,9 @@ class CabangController extends Controller
         $mapBranches = Cabang::orderBy('id_cabang')->get([
             'id_cabang', 'nama_cabang', 'alamat', 'no_telp', 'latitude', 'longitude', 'status_aktif',
         ]);
+        $publicBranches = config('public_branches', []);
 
-        return view('cabang.index', compact('cabangs', 'q', 'mapBranches'));
+        return view('cabang.index', compact('cabangs', 'q', 'mapBranches', 'publicBranches'));
     }
 
     public function store(Request $request): RedirectResponse
