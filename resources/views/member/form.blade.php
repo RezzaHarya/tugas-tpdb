@@ -14,19 +14,21 @@
 <body class="member-page">
     <header class="member-header">
         <div class="container-x member-header-inner">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3" aria-label="Duta Media Digital — Beranda">
+            <a href="{{ route('home') }}#beranda" class="flex shrink-0 items-center gap-3" aria-label="Duta Media Digital — Beranda">
                 <img class="brand-logo" src="{{ asset('images/duta-media-logo.webp') }}" alt="Logo Duta Media Digital" width="40" height="40">
                 <span class="flex flex-col leading-none">
                     <span class="brand-wordmark">Duta Media Digital</span>
                     <span class="brand-tag hidden sm:block">Sablon kaos &amp; konveksi Jogja</span>
                 </span>
             </a>
-            <a href="{{ route('home') }}#member" class="member-back">
-                <span class="btn-arrow" aria-hidden="true" style="transform: rotate(180deg); margin-right: 0.35rem;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </span>
-                <span class="hidden sm:inline">Kembali ke&nbsp;</span>Beranda
-            </a>
+            <nav class="member-nav" aria-label="Navigasi utama">
+                <a href="{{ route('home') }}#tentang">Tentang</a>
+                <a href="{{ route('home') }}#layanan">Layanan</a>
+                <a href="{{ route('home') }}#karya">Karya</a>
+                <a href="{{ route('home') }}#katalog">Katalog</a>
+                <a href="{{ route('home') }}#estimasi">Estimasi</a>
+            </nav>
+            <a href="{{ route('home') }}#beranda" class="member-back">Kembali ke Beranda</a>
         </div>
     </header>
 
@@ -118,17 +120,7 @@
         </div>
     </main>
 
-    <footer class="member-footer">
-        <div class="container-x flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span>&copy; {{ date('Y') }} Duta Media Digital Sablon, All Rights Reserved</span>
-            <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span>Dibuat dengan <strong class="font-semibold text-[var(--color-ink)]">PrintCraft</strong></span>
-                <span>Jl. Wates Km. 7, Yogyakarta</span>
-                <a class="legal-inline-link" href="{{ route('legal.privacy') }}">Kebijakan privasi</a>
-                <a class="legal-inline-link" href="{{ route('legal.terms') }}">Ketentuan layanan</a>
-            </span>
-        </div>
-    </footer>
+    @include('components.site-footer')
 
 </body>
 </html>

@@ -1915,7 +1915,34 @@ select.field-input {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    height: 68px;
+    min-height: 70px;
+    padding-block: 0.5rem;
+}
+
+.member-nav {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    margin-inline: auto;
+}
+
+.member-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 9999px;
+    color: var(--color-ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.member-nav a:hover,
+.member-nav a:focus-visible {
+    color: var(--color-ink);
+    background: rgba(15, 23, 42, 0.045);
 }
 
 .brand-mark {
@@ -1962,16 +1989,49 @@ select.field-input {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: 0.35rem;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    background: var(--color-paper);
     font-size: 13.5px;
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
     color: var(--color-ink-soft);
-    transition: color 140ms var(--ease);
+    transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 
 .member-back:hover {
-    color: var(--color-brand);
+    color: #ffffff;
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    box-shadow: 0 8px 20px -12px rgba(124, 58, 237, 0.65);
+    transform: translateY(-1px);
+}
+
+.member-back:active {
+    transform: translateY(0);
+}
+
+@media (min-width: 1100px) {
+    .member-nav {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .member-header-inner {
+        gap: 0.5rem;
+    }
+
+    .member-back {
+        padding-inline: 0.7rem;
+        font-size: 12px;
+    }
+
+    .brand-tag {
+        display: none;
+    }
 }
 
 .member-main {
