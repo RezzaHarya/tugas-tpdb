@@ -8,4 +8,7 @@
             <option value="{{ $code }}" @selected(app()->getLocale() === $code)>{{ $name }}</option>
         @endforeach
     </select>
+    <span class="language-picker-chevron" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
 </form>

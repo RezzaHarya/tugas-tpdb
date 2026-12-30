@@ -17,25 +17,7 @@
         $waLink = 'https://wa.me/6283104278639?text=' . rawurlencode($waMessage);
     @endphp
 
-    <header class="member-header">
-        <div class="container-x member-header-inner">
-            <a href="{{ route('home') }}#beranda" class="flex shrink-0 items-center gap-3" aria-label="Duta Media Digital — Beranda">
-                <img class="brand-logo" src="{{ asset('images/duta-media-logo.png') }}" alt="Logo Duta Media Digital" width="40" height="40">
-                <span class="flex flex-col leading-none">
-                    <span class="brand-wordmark">Duta Media Digital</span>
-                    <span class="brand-tag hidden sm:block">Sablon kaos &amp; konveksi Jogja</span>
-                </span>
-            </a>
-            <nav class="member-nav" aria-label="Navigasi utama">
-                <a href="{{ route('home') }}#tentang">Tentang</a>
-                <a href="{{ route('home') }}#layanan">Layanan</a>
-                <a href="{{ route('home') }}#karya">Karya</a>
-                <a href="{{ route('home') }}#katalog">Katalog</a>
-                <a href="{{ route('home') }}#estimasi">Estimasi</a>
-            </nav>
-            <a href="{{ route('home') }}#beranda" class="member-back">Kembali ke Beranda</a>
-        </div>
-    </header>
+    @include('components.member-header')
 
     <main class="member-main">
         <div class="container-x member-grid">

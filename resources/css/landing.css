@@ -2,13 +2,36 @@
 
 @source '../../resources/views/landing.blade.php';
 @source '../../resources/views/member/*.blade.php';
+@source '../../resources/views/components/*.blade.php';
 @source '../../resources/views/legal/*.blade.php';
 
 @media (max-width: 767px) {
     .navbar-actions > .language-picker { display: none; }
 }
 
-.language-picker select { max-width: 100%; }
+.language-picker {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+}
+
+.language-picker select {
+    max-width: 100%;
+    appearance: none;
+    padding-inline-end: 2.25rem !important;
+}
+
+.language-picker-chevron {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink-soft);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
 
 @theme {
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -1926,6 +1949,7 @@ select.field-input {
 }
 
 .member-header-inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1934,12 +1958,28 @@ select.field-input {
     padding-block: 0.5rem;
 }
 
+.member-brand {
+    display: inline-flex;
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.member-brand-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
 .member-nav {
     display: none;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.2rem;
-    margin-inline: auto;
+    margin-left: clamp(1.25rem, 4vw, 3.5rem);
+    margin-right: auto;
 }
 
 .member-nav a {
@@ -1958,6 +1998,84 @@ select.field-input {
 .member-nav a:focus-visible {
     color: var(--color-ink);
     background: rgba(15, 23, 42, 0.045);
+}
+
+.member-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 0 0 auto;
+}
+
+.member-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: color 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.member-menu-toggle:hover,
+.member-menu-toggle:focus-visible {
+    color: var(--color-brand-dark);
+    border-color: rgba(124, 58, 237, 0.4);
+    background: var(--color-brand-soft);
+}
+
+.member-menu-icon-close {
+    display: none;
+}
+
+.member-menu-toggle[aria-expanded='true'] .member-menu-icon-open {
+    display: none;
+}
+
+.member-menu-toggle[aria-expanded='true'] .member-menu-icon-close {
+    display: block;
+}
+
+.member-mobile-nav {
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    z-index: 45;
+    display: grid;
+    width: min(calc(100% - 2rem), 1440px);
+    gap: 0.15rem;
+    padding: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.36);
+    transform: translateX(-50%);
+}
+
+.member-mobile-nav[hidden] {
+    display: none;
+}
+
+.member-mobile-nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    color: var(--color-ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.member-mobile-nav a:hover,
+.member-mobile-nav a:focus-visible {
+    color: var(--color-brand-dark);
+    background: var(--color-brand-soft);
 }
 
 .brand-mark {
@@ -2032,6 +2150,14 @@ select.field-input {
     .member-nav {
         display: flex;
     }
+
+    .member-menu-toggle {
+        display: none;
+    }
+}
+
+.member-back-short {
+    display: none;
 }
 
 @media (max-width: 480px) {
@@ -2042,6 +2168,14 @@ select.field-input {
     .member-back {
         padding-inline: 0.7rem;
         font-size: 12px;
+    }
+
+    .member-back-full {
+        display: none;
+    }
+
+    .member-back-short {
+        display: inline;
     }
 
     .brand-tag {
