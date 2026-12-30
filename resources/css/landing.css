@@ -75,7 +75,7 @@
 /* ───────────── Layout helpers ───────────── */
 .container-x {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: 1.25rem;
 }
@@ -257,6 +257,7 @@
 }
 
 .mobile-menu {
+    display: block;
     pointer-events: auto;
     position: absolute;
     top: calc(100% - 2px);
@@ -315,7 +316,7 @@
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
     .navbar {
         height: 70px;
         gap: 1.25rem;
@@ -334,11 +335,17 @@
     .mobile-menu {
         display: none;
     }
+
+    .navbar-actions > .language-picker,
+    .navbar-actions > .desktop-actions {
+        display: inline-flex;
+    }
 }
 
-@media (min-width: 1280px) {
-    .nav-link--xl {
-        display: inline-flex;
+@media (max-width: 1279px) {
+    .navbar-actions > .language-picker,
+    .navbar-actions > .desktop-actions {
+        display: none;
     }
 }
 
@@ -2193,7 +2200,7 @@ select.field-input {
 }
 
 .footer-card {
-    max-width: 1280px;
+    max-width: 1440px;
     margin-inline: auto;
     border-radius: 20px 20px 0 0;
     background: #14171f;

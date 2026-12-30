@@ -41,7 +41,7 @@
 
                 <div class="navbar-actions">
                     @include('components.language-picker', ['id' => 'landing-locale-picker'])
-                    <span class="hidden sm:inline-flex items-center gap-2">
+                    <span class="desktop-actions items-center gap-2">
                         <a href="{{ route('member.create') }}" class="btn btn-secondary btn-sm whitespace-nowrap">
                             {{ __('ui.join') }}
                         </a>
@@ -58,7 +58,7 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="mobile-menu lg:hidden">
+        <div id="mobile-menu" class="mobile-menu">
             <div class="px-4 pt-3">@include('components.language-picker', ['id' => 'landing-mobile-locale-picker'])</div>
             <nav aria-label="Navigasi mobile">
                 <a href="#tentang" class="mobile-link">Tentang</a>
