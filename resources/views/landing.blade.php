@@ -1164,8 +1164,8 @@
 
             const visible = visibleFabricIndexes();
             const pos = visible.indexOf(index);
-            if (fabricPrev) fabricPrev.disabled = pos <= 0;
-            if (fabricNext) fabricNext.disabled = pos < 0 || pos >= visible.length - 1;
+            if (fabricPrev) fabricPrev.disabled = visible.length < 2 || pos < 0;
+            if (fabricNext) fabricNext.disabled = visible.length < 2 || pos < 0;
         };
 
         const scrollRailToFabric = (index) => {
@@ -1229,8 +1229,8 @@
         const stepFabric = (dir) => {
             const visible = visibleFabricIndexes();
             const pos = visible.indexOf(activeFabricIndex);
-            if (pos < 0) return;
-            const nextPos = Math.min(visible.length - 1, Math.max(0, pos + dir));
+            if (pos < 0 || visible.length < 2) return;
+            const nextPos = (pos + dir + visible.length) % visible.length;
             pickFabric(visible[nextPos]);
         };
 
@@ -1285,6 +1285,38 @@
         });
 
         if (fabricLooks.length) selectFabric(0);
+
+        const lookbook = document.querySelector('.lookbook');
+        let fabricAutoTimer = null;
+        const stopFabricAuto = () => {
+            if (fabricAutoTimer) window.clearInterval(fabricAutoTimer);
+            fabricAutoTimer = null;
+        };
+        const startFabricAuto = () => {
+            stopFabricAuto();
+            if (prefersReduced || fabricLooks.length < 2) return;
+            fabricAutoTimer = window.setInterval(() => {
+                if (document.hidden || !visibleFabricIndexes().length) return;
+                stepFabric(1);
+            }, 1000);
+        };
+        if (lookbook) {
+            lookbook.addEventListener('pointerenter', (event) => {
+                if (event.pointerType === 'mouse') stopFabricAuto();
+            });
+            lookbook.addEventListener('pointerleave', startFabricAuto);
+            lookbook.addEventListener('focusin', stopFabricAuto);
+            lookbook.addEventListener('focusout', () => {
+                window.setTimeout(() => {
+                    if (!lookbook.contains(document.activeElement)) startFabricAuto();
+                }, 0);
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopFabricAuto();
+                else startFabricAuto();
+            });
+            startFabricAuto();
+        }
 
         // ─── Service Card & Category "Pesan Sekarang" → WhatsApp ───
         document.querySelectorAll('[data-order-prefill]').forEach((btn) => {
